@@ -1,0 +1,31 @@
+{
+  "name": "instrum-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Instrum — every instrument, every movement, every environment. A programmable music engine for humans and AI agents.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm build:libs && pnpm --filter @instrum/web build",
+    "build:libs": "pnpm --filter @instrum/core build && pnpm --filter @instrum/instruments build && pnpm --filter instrum build",
+    "dev": "pnpm --filter @instrum/web dev",
+    "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter instrum test",
+    "typecheck": "pnpm -r typecheck",
+    "instrum": "node packages/cli/dist/index.js",
+    "verify:instruments": "pnpm --filter @instrum/instruments verify",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "@types/node": "^24.10.1",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

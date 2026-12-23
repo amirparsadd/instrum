@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.venv/
+*.wav
+!docs/audio/*.wav
+.env
+.env.*
+apps/web/dist/
+apps/web/.vite/

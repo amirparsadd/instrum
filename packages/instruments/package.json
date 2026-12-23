@@ -1,0 +1,43 @@
+{
+  "name": "@instrum/instruments",
+  "version": "0.1.0",
+  "description": "The Instrum instrument library: synthesised pianos, guitars, strings, brass, winds, drums, mallets, synths and more — every one with articulations, variables and demo riffs.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "dependencies": {
+    "@instrum/core": "workspace:*"
+  },
+  "keywords": [
+    "instrum",
+    "instruments",
+    "synthesizer",
+    "sound-design",
+    "music",
+    "audio"
+  ]
+}

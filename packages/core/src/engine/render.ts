@@ -1,0 +1,485 @@
+import { applyStereoFade } from '../dsp/effects';
+import { clamp, panGains } from '../dsp/math';
+import { createRng } from '../dsp/rng';
+import { getEnvironment } from './environment-registry';
+import { getInstrument } from '../instruments/registry';
+import { resolveParams } from '../params';
+import { noteToMidi } from '../notes';
+import type {
+  Composition,
+  CompositionInput,
+  EnvironmentContext,
+  EnvironmentDefinition,
+  EnvironmentRef,
+  InstrumentDefinition,
+  MixOptions,
+  NoteEvent,
+  ParamOverrides,
+  RenderedAudio,
+  RenderOptions,
+  ResolvedParams,
+  Rng,
+  StereoBuffer,
+  Track,
+  VoiceContext,
+} from '../types';
+
+const DEFAULT_SAMPLE_RATE = 48000;
+const DEFAULT_TAIL = 1.5;
+
+function isComposition(input: CompositionInput): input is Composition {
+  return !!input && typeof input === 'object' && Array.isArray((input as Composition).tracks);
+}
+
+/** Convert a single-instrument Score or full Composition into a Composition. */
+export function normalizeComposition(input: CompositionInput): Composition {
+  if (!input || typeof input !== 'object') {
+    throw new Error('Composition input must be an object (a Composition with `tracks` or a Score with `instrument` + `events`)');
+  }
+  if (isComposition(input)) {
+    if (input.tracks.length === 0) throw new Error('Composition has no tracks');
+    for (let i = 0; i < input.tracks.length; i++) {
+      const t = input.tracks[i]!;
+      if (!t || typeof t.instrument !== 'string') {
+        throw new Error(`Track ${i} is missing an "instrument" id`);
+      }
+      if (!Array.isArray(t.events)) throw new Error(`Track ${i} (${t.instrument}) needs an "events" array`);
+    }
+    return input;
+  }
+  const score = input as { instrument?: unknown; events?: unknown };
+  if (typeof score.instrument !== 'string' || !Array.isArray(score.events)) {
+    throw new Error(
+      'Unrecognized composition. Provide { tracks: [...] } or a single-instrument score { instrument, events: [...] }',
+    );
+  }
+  const s = input as Exclude<CompositionInput, Composition>;
+  return {
+    title: s.title,
+    bpm: s.bpm,
+    a4: s.a4,
+    environment: s.environment,
+    tracks: [
+      {
+        instrument: s.instrument,
+        params: s.params,
+        articulation: s.articulation,
+        gain: s.gain,
+        pan: s.pan,
+        events: s.events,
+      },
+    ],
+  };
+}
+
+interface ResolvedEnv {
+  def: EnvironmentDefinition;
+  params: ResolvedParams;
+}
+
+function resolveEnvRef(
+  comp: Composition,
+  options: RenderOptions,
+): ResolvedEnv | undefined {
+  const ref: EnvironmentRef | null | undefined =
+    options.environment === undefined ? comp.environment : options.environment;
+  if (ref === null || ref === undefined) return undefined;
+  const id = typeof ref === 'string' ? ref : ref?.id;
+  if (typeof id !== 'string' || !id) {
+    throw new Error('Invalid environment reference. Use a string id like "hall" or { id, params }.');
+  }
+  if (id === 'none' || id === 'dry') return undefined;
+  const def = getEnvironment(id);
+  let params: ResolvedParams;
+  try {
+    params = resolveParams(def.params, typeof ref === 'string' ? undefined : ref.params);
+  } catch (err) {
+    throw new Error(`Environment "${id}": ${(err as Error).message}`, { cause: err });
+  }
+  return { def, params };
+}
+
+interface PreparedEvent {
+  index: number;
+  note: number;
+  startSec: number;
+  gate: number;
+  tail: number;
+  voiceSamples: number;
+  velocity: number;
+  articulation: string;
+  params: ResolvedParams;
+  pan: number;
+  gain: number;
+  bend: number;
+  detune: number;
+}
+
+interface PreparedTrack {
+  trackIndex: number;
+  def: InstrumentDefinition;
+  events: PreparedEvent[];
+}
+
+function prepareTrack(
+  track: Track,
+  trackIndex: number,
+  spb: number,
+  sampleRate: number,
+): { prepared: PreparedTrack; musicEnd: number } {
+  const def = getInstrument(track.instrument);
+  const articulationIds = new Set(def.articulations.map((a) => a.id));
+  const defaultArticulation =
+    def.defaultArticulation ?? def.articulations[0]?.id ?? 'natural';
+  const tail = def.tail ?? DEFAULT_TAIL;
+
+  let trackParams: ResolvedParams;
+  try {
+    trackParams = resolveParams(def.params, track.params);
+  } catch (err) {
+    throw new Error(`Track ${trackIndex} (${def.id}): ${(err as Error).message}`, { cause: err });
+  }
+
+  const events: PreparedEvent[] = [];
+  let musicEnd = 0;
+
+  for (let eventIndex = 0; eventIndex < track.events.length; eventIndex++) {
+    const ev: NoteEvent = track.events[eventIndex]!;
+    const where = `Track ${trackIndex} (${def.id}) event ${eventIndex}`;
+    try {
+      if (!ev || typeof ev !== 'object') throw new Error('event must be an object');
+      const note = noteToMidi(ev.note);
+      if (!Number.isFinite(note) || note < -24 || note > 180) {
+        throw new Error(`note ${String(ev.note)} is out of range (MIDI -24..180)`);
+      }
+
+      const startSec = ev.time !== undefined ? ev.time : (ev.at ?? 0) * spb;
+      if (!Number.isFinite(startSec)) throw new Error('start time must be a finite number');
+      if (startSec < 0) throw new Error(`start time cannot be negative (got ${startSec})`);
+
+      const rawGate = ev.durationSec !== undefined ? ev.durationSec : (ev.duration ?? 1) * spb;
+      if (!Number.isFinite(rawGate)) throw new Error('duration must be a finite number');
+      if (rawGate < 0) throw new Error(`duration cannot be negative (got ${rawGate})`);
+      const gate = Math.max(0.01, rawGate);
+
+      const rawVelocity = ev.velocity ?? 0.8;
+      if (!Number.isFinite(rawVelocity)) throw new Error('velocity must be a finite number');
+      const velocity = clamp(rawVelocity > 1 ? rawVelocity / 127 : rawVelocity, 0, 1);
+
+      const articulation = ev.articulation ?? track.articulation ?? defaultArticulation;
+      if (!articulationIds.has(articulation)) {
+        throw new Error(
+          `unknown articulation "${articulation}". Available: ${[...articulationIds].join(', ')}`,
+        );
+      }
+
+      const params = resolveParams(def.params, trackParams, ev.params);
+
+      const bend = ev.bend ?? 0;
+      const detune = ev.detune ?? 0;
+      const gain = ev.gain ?? 1;
+      if (![bend, detune, gain].every((v) => typeof v === 'number' && Number.isFinite(v))) {
+        throw new Error('bend, detune and gain must be finite numbers');
+      }
+      const pan = clamp(ev.pan ?? track.pan ?? 0, -1, 1);
+
+      const voiceSamples = Math.max(1, Math.ceil((gate + tail) * sampleRate));
+      const end = startSec + voiceSamples / sampleRate;
+      if (end > musicEnd) musicEnd = end;
+
+      events.push({
+        index: eventIndex,
+        note,
+        startSec,
+        gate,
+        tail,
+        voiceSamples,
+        velocity,
+        articulation,
+        params,
+        pan,
+        gain,
+        bend,
+        detune,
+      });
+    } catch (err) {
+      throw new Error(`${where}: ${(err as Error).message}`, { cause: err });
+    }
+  }
+
+  return { prepared: { trackIndex, def, events }, musicEnd };
+}
+
+function makeParamReaders(params: ResolvedParams): Pick<VoiceContext, 'p' | 's' | 'b'> {
+  return {
+    p(key: string, fallback = 0): number {
+      const v = params[key];
+      return typeof v === 'number' ? v : fallback;
+    },
+    s(key: string, fallback = ''): string {
+      const v = params[key];
+      return typeof v === 'string' ? v : fallback;
+    },
+    b(key: string, fallback = false): boolean {
+      const v = params[key];
+      return typeof v === 'boolean' ? v : fallback;
+    },
+  };
+}
+
+function createVoiceContext(args: {
+  sampleRate: number;
+  event: PreparedEvent;
+  articulation: string;
+  def: InstrumentDefinition;
+  a4: number;
+  rng: Rng;
+}): { ctx: VoiceContext; out: StereoBuffer } {
+  const { sampleRate, event, def, a4, rng } = args;
+  const samples = event.voiceSamples;
+  const out: StereoBuffer = {
+    left: new Float32Array(samples),
+    right: new Float32Array(samples),
+  };
+  const work = new Float32Array(samples);
+  const frequency = a4 * Math.pow(2, (event.note + event.bend + event.detune / 100 - 69) / 12);
+  const readers = makeParamReaders(event.params);
+  const ctx: VoiceContext = {
+    sampleRate,
+    note: event.note,
+    frequency,
+    a4,
+    velocity: event.velocity,
+    gate: event.gate,
+    duration: samples / sampleRate,
+    samples,
+    articulation: event.articulation,
+    params: event.params,
+    rng,
+    out,
+    work,
+    ...readers,
+    mix(layer: ArrayLike<number>, opts?: MixOptions): void {
+      const gain = opts?.gain ?? 1;
+      const offset = Math.max(0, Math.floor(opts?.offset ?? 0));
+      const layerLen = Math.min(layer.length, opts?.length ?? layer.length);
+      const outLen = samples;
+      const pan = clamp(opts?.pan ?? 0, -1, 1);
+      let gl = 1;
+      let gr = 1;
+      if (pan !== 0) {
+        [gl, gr] = panGains(pan);
+      }
+      const end = Math.min(outLen, offset + layerLen);
+      const left = out.left;
+      const right = out.right;
+      for (let i = offset; i < end; i++) {
+        const v = layer[i - offset]! * gain;
+        left[i]! += v * gl;
+        right[i]! += v * gr;
+      }
+    },
+  };
+  return { ctx, out };
+}
+
+/**
+ * Render a composition (or single-instrument score) to stereo float audio.
+ *
+ * The render is deterministic: same input + options → identical samples.
+ */
+export function renderComposition(
+  input: CompositionInput,
+  options: RenderOptions = {},
+): RenderedAudio {
+  const comp = normalizeComposition(input);
+
+  const sampleRate = options.sampleRate ?? DEFAULT_SAMPLE_RATE;
+  if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) {
+    throw new Error(`sampleRate must be between 8000 and 192000 Hz (got ${sampleRate})`);
+  }
+  const sr = Math.round(sampleRate);
+
+  const bpm = comp.bpm ?? 120;
+  if (!Number.isFinite(bpm) || bpm <= 0) throw new Error(`bpm must be a positive number (got ${comp.bpm})`);
+  const a4 = comp.a4 ?? 440;
+  if (!Number.isFinite(a4) || a4 <= 0) throw new Error(`a4 must be a positive frequency (got ${comp.a4})`);
+  const spb = 60 / bpm;
+
+  const masterGain = options.masterGain ?? 1;
+  if (!Number.isFinite(masterGain) || masterGain < 0) throw new Error('masterGain must be a finite number >= 0');
+  const tailExtra = options.tail ?? 0.25;
+  if (!Number.isFinite(tailExtra) || tailExtra < 0) throw new Error('tail must be a finite number >= 0');
+  const seed = options.seed ?? 1;
+  const maxDuration = options.maxDuration ?? 900;
+  if (!Number.isFinite(maxDuration) || maxDuration <= 0) throw new Error('maxDuration must be > 0');
+
+  // Resolve environment first: its tail contributes to the bus length.
+  const env = resolveEnvRef(comp, options);
+  const envTail = env?.def.tail ?? 0;
+
+  // Prepare all tracks/events and find the end of the musical content.
+  const preparedTracks: PreparedTrack[] = [];
+  let musicEnd = 0;
+  for (let ti = 0; ti < comp.tracks.length; ti++) {
+    const { prepared, musicEnd: end } = prepareTrack(comp.tracks[ti]!, ti, spb, sr);
+    preparedTracks.push(prepared);
+    if (end > musicEnd) musicEnd = end;
+  }
+  if (comp.duration !== undefined) {
+    if (!Number.isFinite(comp.duration) || comp.duration < 0) {
+      throw new Error('composition duration must be a finite number of beats >= 0');
+    }
+    musicEnd = Math.max(musicEnd, comp.duration * spb);
+  }
+
+  const totalSeconds = musicEnd + tailExtra + envTail;
+  if (totalSeconds > maxDuration) {
+    throw new Error(
+      `Rendered duration ${totalSeconds.toFixed(1)}s exceeds maxDuration ${maxDuration}s (raise options.maxDuration or shorten the piece)`,
+    );
+  }
+  const masterSamples = Math.max(1, Math.ceil(totalSeconds * sr));
+  let masterL = new Float32Array(masterSamples);
+  let masterR = new Float32Array(masterSamples);
+
+  // Render every note.
+  for (const pt of preparedTracks) {
+    const { def } = pt;
+    const track = comp.tracks[pt.trackIndex]!;
+    const trackGain = track.gain ?? 1;
+    if (typeof trackGain !== 'number' || !Number.isFinite(trackGain)) {
+      throw new Error(`Track ${pt.trackIndex} (${def.id}): gain must be a finite number`);
+    }
+
+    for (const event of pt.events) {
+      const rng = createRng(`${seed}:${pt.trackIndex}:${event.index}:${event.note}:${event.articulation}`);
+      const { ctx, out } = createVoiceContext({ sampleRate: sr, event, articulation: event.articulation, def, a4, rng });
+      try {
+        def.render(ctx);
+      } catch (err) {
+        throw new Error(
+          `Instrument "${def.id}" failed on event ${event.index} (note ${event.note}, articulation "${event.articulation}"): ${(err as Error).message}`,
+          { cause: err },
+        );
+      }
+
+      const gain = trackGain * event.gain * (def.gain ?? 1);
+      const pan = event.pan;
+      // Stereo balance: attenuate the far channel, no boost.
+      const gl = gain * (pan > 0 ? 1 - pan : 1);
+      const gr = gain * (pan < 0 ? 1 + pan : 1);
+      const start = Math.round(event.startSec * sr);
+      const end = Math.min(event.voiceSamples, masterSamples - start);
+      const left = out.left;
+      const right = out.right;
+      let nonFinite = false;
+      for (let i = 0; i < end; i++) {
+        const l = left[i]!;
+        const r = right[i]!;
+        if (!Number.isFinite(l) || !Number.isFinite(r)) {
+          nonFinite = true;
+          continue;
+        }
+        masterL[start + i]! += l * gl;
+        masterR[start + i]! += r * gr;
+      }
+      if (nonFinite) {
+        throw new Error(
+          `Instrument "${def.id}" produced non-finite samples on event ${event.index} (note ${event.note}, articulation "${event.articulation}")`,
+        );
+      }
+    }
+  }
+
+  // Environment post-processing on the full stereo mix (including its tail).
+  if (env) {
+    const envRng = createRng(`${seed}:env:${env.def.id}`);
+    const readers = makeParamReaders(env.params);
+    const envCtx: EnvironmentContext = {
+      sampleRate: sr,
+      params: env.params,
+      rng: envRng,
+      ...readers,
+    };
+    try {
+      env.def.process({ left: masterL, right: masterR }, envCtx);
+    } catch (err) {
+      throw new Error(`Environment "${env.def.id}" failed: ${(err as Error).message}`, { cause: err });
+    }
+    for (let i = 0; i < masterSamples; i++) {
+      if (!Number.isFinite(masterL[i]!) || !Number.isFinite(masterR[i]!)) {
+        throw new Error(`Environment "${env.def.id}" produced non-finite samples`);
+      }
+    }
+  }
+
+  // Master gain.
+  if (masterGain !== 1) {
+    for (let i = 0; i < masterSamples; i++) {
+      masterL[i]! *= masterGain;
+      masterR[i]! *= masterGain;
+    }
+  }
+
+  // Trim trailing near-silence (-80 dB relative to peak) to keep files tight.
+  let peak = 0;
+  for (let i = 0; i < masterSamples; i++) {
+    const a = Math.abs(masterL[i]!);
+    const b = Math.abs(masterR[i]!);
+    if (a > peak) peak = a;
+    if (b > peak) peak = b;
+  }
+  let keepSamples = masterSamples;
+  if (peak > 1e-7) {
+    const threshold = peak * 1e-4;
+    let last = masterSamples - 1;
+    while (last > 0 && Math.abs(masterL[last]!) <= threshold && Math.abs(masterR[last]!) <= threshold) {
+      last--;
+    }
+    keepSamples = Math.min(masterSamples, Math.max(1, last + 1 + Math.floor(0.06 * sr)));
+  }
+  if (keepSamples < masterSamples) {
+    masterL = masterL.slice(0, keepSamples);
+    masterR = masterR.slice(0, keepSamples);
+  }
+
+  // Safety fade-out so the file never ends on a click.
+  applyStereoFade(masterL, masterR, sr, 0, 0.008);
+
+  // Optional peak normalization.
+  const normalize = options.normalize ?? true;
+  const normalizeTarget = options.normalizeTarget ?? 0.891;
+  if (!Number.isFinite(normalizeTarget) || normalizeTarget <= 0 || normalizeTarget > 4) {
+    throw new Error('normalizeTarget must be a finite number in (0, 4]');
+  }
+  peak = 0;
+  for (let i = 0; i < masterL.length; i++) {
+    const a = Math.abs(masterL[i]!);
+    const b = Math.abs(masterR[i]!);
+    if (a > peak) peak = a;
+    if (b > peak) peak = b;
+  }
+  if (normalize && peak > 1e-9) {
+    const scale = normalizeTarget / peak;
+    for (let i = 0; i < masterL.length; i++) {
+      masterL[i]! *= scale;
+      masterR[i]! *= scale;
+    }
+    peak = normalizeTarget;
+  }
+
+  return {
+    left: masterL,
+    right: masterR,
+    sampleRate: sr,
+    channels: 2,
+    duration: masterL.length / sr,
+    peak,
+  };
+}
+
+/** Convenience alias for rendering a single-instrument score. */
+export function renderScore(score: CompositionInput, options: RenderOptions = {}): RenderedAudio {
+  return renderComposition(score, options);
+}
