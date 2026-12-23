@@ -12,3 +12,4 @@ coverage/
 .env.*
 apps/web/dist/
 apps/web/.vite/
+packages/cli/skills/

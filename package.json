@@ -15,10 +15,10 @@
     "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter instrum test",
     "typecheck": "pnpm -r typecheck",
     "instrum": "node packages/cli/dist/index.js",
+    "verify": "pnpm verify:instruments",
     "verify:instruments": "pnpm --filter @instrum/instruments verify",
     "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "version-packages": "changeset version"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",

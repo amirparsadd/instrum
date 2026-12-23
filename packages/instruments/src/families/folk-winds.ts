@@ -1,4 +1,17 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { bagpipes } from '../woodwinds/bagpipes';
+import { didgeridoo } from '../woodwinds/didgeridoo';
+import { harmonica } from '../woodwinds/harmonica';
+import { panFlute } from '../woodwinds/pan-flute';
+import { recorder } from '../woodwinds/recorder';
+import { shakuhachi } from '../woodwinds/shakuhachi';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const folkWindsInstruments: InstrumentDefinition[] = [];
+// Folk & world winds: recorder, pan flute, harmonica, shakuhachi, didgeridoo, bagpipes.
+export const folkWindsInstruments: InstrumentDefinition[] = [
+  recorder,
+  panFlute,
+  harmonica,
+  shakuhachi,
+  didgeridoo,
+  bagpipes,
+];

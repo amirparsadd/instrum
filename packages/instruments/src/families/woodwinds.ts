@@ -1,4 +1,8 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { flute } from '../woodwinds/flute';
+import { oboe } from '../woodwinds/oboe';
+import { clarinet } from '../woodwinds/clarinet';
+import { bassoon } from '../woodwinds/bassoon';
+import { saxophone } from '../woodwinds/saxophone';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const woodwindsInstruments: InstrumentDefinition[] = [];
+export const woodwindsInstruments: InstrumentDefinition[] = [flute, oboe, clarinet, bassoon, saxophone];

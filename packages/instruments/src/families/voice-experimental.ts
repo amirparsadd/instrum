@@ -1,4 +1,16 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { choir } from '../voice/choir';
+import { voicePad } from '../voice/voice-pad';
+import { vocoder } from '../voice/vocoder';
+import { glassHarmonica } from '../experimental/glass-harmonica';
+import { musicBox } from '../experimental/music-box';
+import { singingBowl } from '../experimental/singing-bowl';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const voiceExperimentalInstruments: InstrumentDefinition[] = [];
+export const voiceExperimentalInstruments: InstrumentDefinition[] = [
+  choir,
+  voicePad,
+  vocoder,
+  glassHarmonica,
+  musicBox,
+  singingBowl,
+];

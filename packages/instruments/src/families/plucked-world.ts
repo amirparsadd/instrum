@@ -1,4 +1,7 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { koto } from '../plucked/koto';
+import { guzheng } from '../plucked/guzheng';
+import { oud } from '../plucked/oud';
+import { shamisen } from '../plucked/shamisen';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const pluckedWorldInstruments: InstrumentDefinition[] = [];
+export const pluckedWorldInstruments: InstrumentDefinition[] = [koto, guzheng, oud, shamisen];

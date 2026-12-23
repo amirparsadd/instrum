@@ -1,4 +1,8 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { viola } from '../strings/viola';
+import { cello } from '../strings/cello';
+import { contrabass } from '../strings/contrabass';
+import { erhu } from '../strings/erhu';
+import { stringEnsemble } from '../strings/string-ensemble';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const stringsInstruments: InstrumentDefinition[] = [];
+export const stringsInstruments: InstrumentDefinition[] = [viola, cello, contrabass, erhu, stringEnsemble];

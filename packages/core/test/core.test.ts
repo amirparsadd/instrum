@@ -503,9 +503,9 @@ describe('composition engine', () => {
           },
         ],
       },
-      { normalize: false, sampleRate: SR, bpm: 120 },
+      { normalize: false, sampleRate: SR },
     );
-    // First note: gate 0.25s + tail 0.1s; starts at 0. Second note starts at 1.0s.
+    // First note: gate 0.25s + tail 0.1s; starts at 0. Second note starts at 1.0s (2 beats at 120 bpm).
     const f1 = approxFreqFromCrossings(audio.left, SR, 0.05, 0.22);
     expect(f1).toBeGreaterThan(860);
     expect(f1).toBeLessThan(900);
@@ -596,7 +596,7 @@ describe('composition engine', () => {
           { instrument: 'test-tone', events: [{ note: 'E4', duration: 1, at: 4 }], pan: 0.5 },
         ],
       },
-      { normalize: true, sampleRate: SR, bpm: 120 },
+      { normalize: true, sampleRate: SR },
     );
     expect(normalized.peak).toBeCloseTo(0.891, 5);
     // The second note starts at 2.0s; at 0.1–0.2s only the first track is audible.
@@ -640,6 +640,9 @@ describe('composition engine', () => {
       { sampleRate: SR, normalize: false, environment: null },
     );
     assertFinite(hall.left);
+    // Reported duration must always agree with the actual buffer length.
+    expect(hall.duration).toBeCloseTo(hall.left.length / SR, 9);
+    expect(hall.duration).toBeCloseTo((hall.right?.length ?? 0) / SR, 9);
     expect(hall.duration).toBeGreaterThan(dry.duration + 1);
     expect(Math.abs(overridden.duration - dry.duration)).toBeLessThan(1e-6);
     expect(rmsOf(hall.left, SR, SR + 12000)).toBeGreaterThan(1e-4);

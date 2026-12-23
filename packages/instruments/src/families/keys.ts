@@ -1,4 +1,16 @@
 import type { InstrumentDefinition } from '@instrum/core';
+import { rhodes } from '../keys/rhodes';
+import { harpsichord } from '../keys/harpsichord';
+import { pipeOrgan } from '../keys/pipe-organ';
+import { accordion } from '../keys/accordion';
+import { celesta } from '../keys/celesta';
+import { clavinet } from '../keys/clavinet';
 
-// Placeholder — this family is filled in by its assigned agent.
-export const keysInstruments: InstrumentDefinition[] = [];
+export const keysInstruments: InstrumentDefinition[] = [
+  rhodes,
+  harpsichord,
+  pipeOrgan,
+  accordion,
+  celesta,
+  clavinet,
+];

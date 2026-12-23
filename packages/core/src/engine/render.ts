@@ -340,8 +340,8 @@ export function renderComposition(
     );
   }
   const masterSamples = Math.max(1, Math.ceil(totalSeconds * sr));
-  let masterL = new Float32Array(masterSamples);
-  let masterR = new Float32Array(masterSamples);
+  const bufferL = new Float32Array(masterSamples);
+  const bufferR = new Float32Array(masterSamples);
 
   // Render every note.
   for (const pt of preparedTracks) {
@@ -381,8 +381,8 @@ export function renderComposition(
           nonFinite = true;
           continue;
         }
-        masterL[start + i]! += l * gl;
-        masterR[start + i]! += r * gr;
+        bufferL[start + i]! += l * gl;
+        bufferR[start + i]! += r * gr;
       }
       if (nonFinite) {
         throw new Error(
@@ -403,12 +403,12 @@ export function renderComposition(
       ...readers,
     };
     try {
-      env.def.process({ left: masterL, right: masterR }, envCtx);
+      env.def.process({ left: bufferL, right: bufferR }, envCtx);
     } catch (err) {
       throw new Error(`Environment "${env.def.id}" failed: ${(err as Error).message}`, { cause: err });
     }
     for (let i = 0; i < masterSamples; i++) {
-      if (!Number.isFinite(masterL[i]!) || !Number.isFinite(masterR[i]!)) {
+      if (!Number.isFinite(bufferL[i]!) || !Number.isFinite(bufferR[i]!)) {
         throw new Error(`Environment "${env.def.id}" produced non-finite samples`);
       }
     }
@@ -417,16 +417,16 @@ export function renderComposition(
   // Master gain.
   if (masterGain !== 1) {
     for (let i = 0; i < masterSamples; i++) {
-      masterL[i]! *= masterGain;
-      masterR[i]! *= masterGain;
+      bufferL[i]! *= masterGain;
+      bufferR[i]! *= masterGain;
     }
   }
 
   // Trim trailing near-silence (-80 dB relative to peak) to keep files tight.
   let peak = 0;
   for (let i = 0; i < masterSamples; i++) {
-    const a = Math.abs(masterL[i]!);
-    const b = Math.abs(masterR[i]!);
+    const a = Math.abs(bufferL[i]!);
+    const b = Math.abs(bufferR[i]!);
     if (a > peak) peak = a;
     if (b > peak) peak = b;
   }
@@ -434,18 +434,18 @@ export function renderComposition(
   if (peak > 1e-7) {
     const threshold = peak * 1e-4;
     let last = masterSamples - 1;
-    while (last > 0 && Math.abs(masterL[last]!) <= threshold && Math.abs(masterR[last]!) <= threshold) {
+    while (last > 0 && Math.abs(bufferL[last]!) <= threshold && Math.abs(bufferR[last]!) <= threshold) {
       last--;
     }
     keepSamples = Math.min(masterSamples, Math.max(1, last + 1 + Math.floor(0.06 * sr)));
   }
-  if (keepSamples < masterSamples) {
-    masterL = masterL.slice(0, keepSamples);
-    masterR = masterR.slice(0, keepSamples);
-  }
+  // Do not reassign the buffers filled above; slice into fresh bindings so the
+  // final length is unambiguous.
+  const outL = keepSamples < masterSamples ? bufferL.slice(0, keepSamples) : bufferL;
+  const outR = keepSamples < masterSamples ? bufferR.slice(0, keepSamples) : bufferR;
 
   // Safety fade-out so the file never ends on a click.
-  applyStereoFade(masterL, masterR, sr, 0, 0.008);
+  applyStereoFade(outL, outR, sr, 0, 0.008);
 
   // Optional peak normalization.
   const normalize = options.normalize ?? true;
@@ -454,28 +454,43 @@ export function renderComposition(
     throw new Error('normalizeTarget must be a finite number in (0, 4]');
   }
   peak = 0;
-  for (let i = 0; i < masterL.length; i++) {
-    const a = Math.abs(masterL[i]!);
-    const b = Math.abs(masterR[i]!);
+  for (let i = 0; i < outL.length; i++) {
+    const a = Math.abs(outL[i]!);
+    const b = Math.abs(outR[i]!);
     if (a > peak) peak = a;
     if (b > peak) peak = b;
   }
   if (normalize && peak > 1e-9) {
     const scale = normalizeTarget / peak;
-    for (let i = 0; i < masterL.length; i++) {
-      masterL[i]! *= scale;
-      masterR[i]! *= scale;
+    for (let i = 0; i < outL.length; i++) {
+      outL[i]! *= scale;
+      outR[i]! *= scale;
     }
     peak = normalizeTarget;
   }
 
+  // `duration` and `peak` are derived from the final buffers on access. This
+  // keeps them consistent with the actual samples at all times.
   return {
-    left: masterL,
-    right: masterR,
+    left: outL,
+    right: outR,
     sampleRate: sr,
     channels: 2,
-    duration: masterL.length / sr,
-    peak,
+    get duration(): number {
+      return this.left.length / this.sampleRate;
+    },
+    get peak(): number {
+      let p = 0;
+      const l = this.left;
+      const r = this.right;
+      for (let i = 0; i < l.length; i++) {
+        const a = l[i]! < 0 ? -l[i]! : l[i]!;
+        const b = r[i]! < 0 ? -r[i]! : r[i]!;
+        if (a > p) p = a;
+        if (b > p) p = b;
+      }
+      return p;
+    },
   };
 }
 

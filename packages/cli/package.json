@@ -1,0 +1,45 @@
+{
+  "name": "instrum",
+  "version": "0.1.0",
+  "description": "Instrum CLI — render sample-free music from JSON, explore 70+ synthesized instruments and install agent skills. Give your AI agent the power to generate music.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "instrum": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "skills",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/copy-skills.mjs && tsup",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/copy-skills.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@instrum/core": "workspace:*",
+    "@instrum/instruments": "workspace:*",
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  },
+  "keywords": [
+    "instrum",
+    "music",
+    "cli",
+    "ai-agents",
+    "skills",
+    "audio",
+    "synthesis",
+    "wav",
+    "npx"
+  ]
+}
