@@ -176,6 +176,7 @@ function renderVoices(
   vibRate: number,
   vibDelay: number,
   vibRamp: number,
+  ctx: VoiceContext,
 ): [Float32Array, Float32Array] {
   const left = new Float32Array(n);
   const right = new Float32Array(n);
@@ -191,6 +192,10 @@ function renderVoices(
     let phase = v.phase - Math.floor(v.phase);
     if (!hasVib) {
       for (let i = 0; i < n; i++) {
+        if (ctx.gesture && vi===0 && i===Math.floor(ctx.gate*sr)) {
+          ctx.gesture.phase = phase;
+          ctx.gesture.vibrato = v.lfoPhase + i*vibRate/sr;
+        }
         const p = phase * TS;
         const idx = p | 0;
         const a = table[idx]!;
@@ -206,6 +211,10 @@ function renderVoices(
       const lfoInc = vibRate * invSr;
       const vibEnd = vibDelay + vibRamp;
       for (let i = 0; i < n; i++) {
+        if (ctx.gesture && vi===0 && i===Math.floor(ctx.gate*sr)) {
+          ctx.gesture.phase = phase;
+          ctx.gesture.vibrato = v.lfoPhase + i*vibRate/sr;
+        }
         const p = phase * TS;
         const idx = p | 0;
         const a = table[idx]!;
@@ -323,9 +332,9 @@ function renderCello(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const sr = ctx.sampleRate;
   const f = clamp(ctx.frequency, 20, sr * 0.42);
-  const brightness = clamp01(ctx.p('brightness', 0.5));
-  const bodyAmt = clamp01(ctx.p('body', 0.64));
-  const rosin = clamp01(ctx.p('rosin', 0.48));
+  const brightness = clamp01(ctx.p('brightness', 0.34));
+  const bodyAmt = clamp01(ctx.p('body', 0.8));
+  const rosin = clamp01(ctx.p('rosin', 0.32));
   const growl = clamp01(ctx.p('growl', 0.22));
   const vibRate = clamp(ctx.p('vibratoRate', 5.2), 4, 9);
   const vibCents = clamp(ctx.p('vibratoDepth', 24), 0, 80);
@@ -367,11 +376,15 @@ function renderCello(ctx: VoiceContext): void {
 
   const vibAmount = Math.pow(2, (vibCents * art.vibDepthMul) / 1200) - 1;
   const rate = clamp(vibRate + art.vibRateAdd, 3.2, 9.5);
+  const carry = connection(ctx);
+  const prior = carry ? ctx.previousNote?.gesture : undefined;
+  const phase = prior?.phase ?? ctx.rng.range(0,1);
+  const vibrato = prior?.vibrato ?? ctx.rng.range(0,1);
   const voices: VoiceSpec[] = [
-    { ratio: 0.9985, pan: -0.22, gain: 0.53, lfoPhase: 0, phase: ctx.rng.range(0, 1) },
-    { ratio: 1.0015, pan: 0.22, gain: 0.47, lfoPhase: 0.41, phase: ctx.rng.range(0, 1) },
+    { ratio: 1, pan: -0.09, gain: 0.78, lfoPhase: vibrato, phase },
+    { ratio: 1.00035, pan: 0.31, gain: 0.22, lfoPhase: vibrato, phase: phase+.035 },
   ];
-  const built = renderVoices(n, sr, table, f, voices, vibAmount, rate, art.vibDelay, 0.3);
+  const built = renderVoices(n, sr, table, f, voices, vibAmount, rate, art.vibDelay*(1-carry), 0.3*(1-.8*carry), ctx);
   const L = built[0];
   const R = built[1];
   bowStroke(ctx, L, R);
@@ -457,7 +470,7 @@ export const cello = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — dark and woody (0) to bright and intense (1)',
     },
@@ -486,7 +499,7 @@ export const cello = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.48,
+      default: 0.32,
       step: 0.01,
       description: 'Amount of bow-hair noise and bite under the bowed tone',
     },
@@ -495,7 +508,7 @@ export const cello = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.64,
+      default: 0.8,
       step: 0.01,
       description: 'Strength of the cello body modes (98 Hz air, 176/258 Hz wood modes, 1.95 kHz bridge hill)',
     },

@@ -167,12 +167,12 @@ function renderFlute(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // ---- variables -----------------------------------------------------------
-  const breath = clamp01(ctx.p('breath', 0.45));
-  const tone = clamp01(ctx.p('tone', 0.5));
+  const breath = clamp01(ctx.p('breath', 0.29));
+  const tone = clamp01(ctx.p('tone', 0.34));
   const attackParam = clamp(ctx.p('attack', 0.055), 0.008, 0.2);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 14), 0, 80);
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.2) + art.vibratoRateAdd, 3, 9);
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.6) * 0.22 + art.brightnessAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.6) * 0.22 + art.brightnessAdd);
 
   const f = clamp(ctx.frequency, 80, sr * 0.35);
   const nyq = sr * 0.5;
@@ -293,7 +293,7 @@ function renderFlute(ctx: VoiceContext): void {
   const velGain = (0.16 + 0.84 * Math.pow(vel, 1.25)) * art.gainMul;
   const noiseGain = (0.05 + 0.36 * breath) * art.breathMul * (0.45 + 0.55 * vel);
   const pan = clamp((ctx.note - 68) / 180, -0.18, 0.18);
-  radiate(ctx, buf, pressure);
+  radiate(ctx, buf, pressure, 'jet');
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.6 });
 }
@@ -355,7 +355,7 @@ export const flute = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Amount of moving air around the tone — from a focused, clear flute to a windy whisper',
     },
@@ -364,7 +364,7 @@ export const flute = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Upper-harmonic energy and air-band presence — mellow and hollow (0) to brilliant and silvery (1)',
     },
@@ -373,7 +373,7 @@ export const flute = defineInstrument({
       label: 'Tone Colour',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Pure wooden pipe (0) to metallic silver edge with brighter, higher air noise (1)',
     },

@@ -146,8 +146,8 @@ function renderVibraphone(ctx: VoiceContext): void {
 
   const motorRate = clamp(ctx.p('motorRate', 5.2), 0.5, 12);
   const tremoloDepth = clamp01(ctx.p('tremoloDepth', 0.55));
-  const hardness = clamp01(ctx.p('hardness', 0.5));
-  const sustain = clamp01(ctx.p('sustain', 0.55));
+  const hardness = clamp01(ctx.p('hardness', 0.34));
+  const sustain = clamp01(ctx.p('sustain', 0.71));
   const overtone = clamp01(ctx.p('overtone', 0.5));
   const mallet = clamp01(ctx.p('mallet', 0.4));
   const width = clamp01(ctx.p('width', 0.55));
@@ -358,7 +358,7 @@ export const vibraphone = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Harder mallets excite the 4th and 10th bar partials and sharpen the strike',
     },
@@ -367,7 +367,7 @@ export const vibraphone = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Length of the glowing metallic ring',
     },

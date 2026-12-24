@@ -1,3 +1,4 @@
+import { assignStrings } from '../performance';
 import { applyStereoFade } from '../dsp/effects';
 import { clamp, panGains } from '../dsp/math';
 import { createRng } from '../dsp/rng';
@@ -100,6 +101,9 @@ function resolveEnvRef(
 }
 
 interface PreparedEvent {
+  gesture?: VoiceContext['gesture'];
+  pedalDown?: boolean;
+  explicitFret?: boolean;
   previousNote?: VoiceContext['previousNote'];
   dampAt?: number;
   index: number;
@@ -191,6 +195,7 @@ function prepareTrack(
 
       events.push({
         index: eventIndex,
+        explicitFret: ev.params?.fret !== undefined || track.params?.fret !== undefined,
         note,
         startSec,
         gate,
@@ -213,8 +218,15 @@ function prepareTrack(
   // chord members must never be treated as legato transitions.
   const history = new Map<number, PreparedEvent>();
   events.sort((a, b) => a.startSec - b.startSec);
+  if (def.id === 'guitar-acoustic' || def.id === 'guitar-nylon') assignStrings(events);
+  let pedalUntil = -Infinity;
   for (const event of events) {
     if (!event.velocity || !event.gain) continue;
+    if (def.id === 'piano-grand' && event.articulation === 'pedal') {
+      event.pedalDown = event.startSec > pedalUntil + .001;
+      pedalUntil = Math.max(pedalUntil, event.startSec + event.gate);
+    }
+    event.gesture = {};
     const string = def.family === 'plucked' && Number(event.params.string) > 0;
     const keyed = ['keys', 'percussion', 'plucked', 'experimental', 'electronic'].includes(def.family);
     const lane = string ? Number(event.params.string) : keyed ? event.note : 0;
@@ -222,7 +234,7 @@ function prepareTrack(
     if (previous && event.startSec > previous.startSec) {
       const { note, velocity, articulation, params } = previous;
       const elapsed = event.startSec - previous.startSec;
-      event.previousNote = { note, velocity, articulation, params, gap: elapsed - previous.gate };
+      event.previousNote = { gesture: previous.gesture, note, velocity, articulation, params, gap: elapsed - previous.gate };
       if (string) previous.dampAt = elapsed;
     }
     history.set(lane, event);
@@ -266,6 +278,8 @@ function createVoiceContext(args: {
   const readers = makeParamReaders(event.params);
   const ctx: VoiceContext = {
     sampleRate,
+    gesture: event.gesture,
+    pedalDown: event.pedalDown,
     previousNote: event.previousNote,
     note: event.note,
     frequency,

@@ -149,8 +149,8 @@ function renderChip(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? ARTICULATIONS.pulse;
 
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 25), 0, 100);
-  const decay = clamp(ctx.p('decay', 0.25), 0.04, 1.2);
-  const crush = clamp01(ctx.p('crush', 0.15));
+  const decay = clamp(ctx.p('decay', 0.06), 0.04, 1.2);
+  const crush = clamp01(ctx.p('crush', 0));
   const detune = clamp(ctx.p('detune', 6), 0, 30);
   const arpSpeed = clamp(ctx.p('arpSpeed', 14), 4, 30);
 
@@ -400,7 +400,7 @@ export const chipSynth = defineInstrument({
       label: 'Decay',
       min: 0.04,
       max: 1.2,
-      default: 0.25,
+      default: 0.06,
       step: 0.01,
       unit: 's',
       description: 'Decay time of the chip envelope after the instant attack (and length of noise hits)',
@@ -410,7 +410,7 @@ export const chipSynth = defineInstrument({
       label: 'Crush',
       min: 0,
       max: 1,
-      default: 0.15,
+      default: 0,
       step: 0.01,
       description: 'Sample-rate hold and bit-depth reduction — from a crisp 8-bit sheen (0) to crunchy 2-bit mayhem (1)',
     },

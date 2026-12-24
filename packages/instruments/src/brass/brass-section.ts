@@ -303,12 +303,12 @@ function renderBrassSection(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 35, sr * 0.38);
   const nyquist = sr * 0.5;
 
-  const brightness = clamp01(ctx.p('brightness', 0.55));
+  const brightness = clamp01(ctx.p('brightness', 0.71));
   const width = clamp01(ctx.p('width', 0.6));
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 12), 0, 100);
   const breath = clamp01(ctx.p('breath', 0.3));
   const balance = clamp01(ctx.p('balance', 0.5));
-  const bloom = clamp01(ctx.p('bloom', 0.55));
+  const bloom = clamp01(ctx.p('bloom', 0.71));
 
   const balanceHigh = 0.42 + 0.86 * balance;
   const balanceLow = 0.42 + 0.86 * (1 - balance);
@@ -508,7 +508,7 @@ function renderBrassSection(ctx: VoiceContext): void {
     if (art.sat > 0) {
       for (let i = 0; i < voiceLen; i++) tone[i] = shape(tone[i]!, art.sat);
     }
-    radiate(ctx, tone, pressure);
+    radiate(ctx, tone, pressure, 'lip');
     const fadeN = Math.min(voiceLen, Math.floor(0.006 * sr));
     for (let i = 0; i < fadeN; i++) tone[voiceLen - 1 - i]! *= i / fadeN;
 
@@ -601,7 +601,7 @@ export const brassSection = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Overall brilliance of the section — warm and covered (0) to blazing and cutting (1)',
     },
@@ -647,7 +647,7 @@ export const brassSection = defineInstrument({
       label: 'Brass Bloom',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'How strongly the section overtones open up after each attack',
     },

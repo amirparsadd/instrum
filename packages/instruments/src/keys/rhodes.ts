@@ -139,10 +139,10 @@ function renderRhodes(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const bell = clamp01(ctx.p('bell', 0.5));
+  const bell = clamp01(ctx.p('bell', 0.34));
   const drive = clamp01(ctx.p('drive', 0.3));
-  const tone = clamp01(ctx.p('tone', 0.55));
-  const decay = clamp01(ctx.p('decay', 0.55));
+  const tone = clamp01(ctx.p('tone', 0.39));
+  const decay = clamp01(ctx.p('decay', 0.71));
   const tremRate = clamp(ctx.p('tremoloRate', 4.6), 0.5, 10);
   const tremDepth = clamp01(ctx.p('tremoloDepth', 0.35));
   const width = clamp01(ctx.p('width', 0.5));
@@ -331,7 +331,7 @@ export const rhodes = defineInstrument({
       label: 'Tine / Bell',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Level of the glassy inharmonic tine partials — from mellow body (0) to bright bell (1)',
     },
@@ -349,7 +349,7 @@ export const rhodes = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Pickup low-pass — dark and smoky (0) to open and biting (1)',
     },
@@ -358,7 +358,7 @@ export const rhodes = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'How long the tines ring before fading — short stabs (0) to long singing chords (1)',
     },

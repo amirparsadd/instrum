@@ -1,0 +1,1531 @@
+{
+  "accordion": {
+    "original": {
+      "brightness": 0.55,
+      "air": 0.35,
+      "attack": 0.06
+    },
+    "candidate": {
+      "brightness": 0.55,
+      "air": 0.19,
+      "attack": 0.1
+    },
+    "fit": [
+      8.182105208126528,
+      6.4935270840383446
+    ],
+    "check": [
+      10.131060397885747,
+      8.095734723778502
+    ],
+    "accepted": true
+  },
+  "bagpipes": {
+    "original": {
+      "brightness": 0.5,
+      "blow": 0.55,
+      "chanter": 0.75
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "blow": 0.39,
+      "chanter": 0.91
+    },
+    "fit": [
+      14.05505349949344,
+      13.339459340993892
+    ],
+    "check": [
+      13.571529801622626,
+      12.823348799623192
+    ],
+    "accepted": true
+  },
+  "bass-electric": {
+    "original": {
+      "tone": 0.5,
+      "damping": 0.3,
+      "pickup": 0.25
+    },
+    "candidate": {
+      "tone": 0.34,
+      "damping": 0.46,
+      "pickup": 0.25
+    },
+    "fit": [
+      8.942044388721259,
+      7.375140502818425
+    ],
+    "check": [
+      10.199923534295625,
+      8.533833898563126
+    ],
+    "accepted": true
+  },
+  "bassoon": {
+    "original": {
+      "brightness": 0.45,
+      "reed": 0.65,
+      "breath": 0.3
+    },
+    "candidate": {
+      "brightness": 0.29,
+      "reed": 0.49,
+      "breath": 0.14
+    },
+    "fit": [
+      10.658176703365768,
+      9.058072866026857
+    ],
+    "check": [
+      11.380182577872858,
+      9.649559011354864
+    ],
+    "accepted": true
+  },
+  "cajon": {
+    "original": {
+      "body": 0.55,
+      "snare": 0.6,
+      "decay": 1
+    },
+    "candidate": {
+      "body": 0.39,
+      "snare": 0.44,
+      "decay": 0.81
+    },
+    "fit": [
+      9.976126361505509,
+      9.124682625024422
+    ],
+    "check": [
+      10.095208641396757,
+      9.535921503399798
+    ],
+    "accepted": true
+  },
+  "cello": {
+    "original": {
+      "brightness": 0.5,
+      "rosin": 0.48,
+      "body": 0.64
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "rosin": 0.32,
+      "body": 0.8
+    },
+    "fit": [
+      6.6338599730915,
+      6.13069173558226
+    ],
+    "check": [
+      6.716090996610602,
+      5.875296130825747
+    ],
+    "accepted": true
+  },
+  "clarinet": {
+    "original": {
+      "brightness": 0.5,
+      "breath": 0.25,
+      "hollowness": 0.78
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "breath": 0.09,
+      "hollowness": 0.94
+    },
+    "fit": [
+      7.647755121725075,
+      6.685666919676778
+    ],
+    "check": [
+      7.32903182624934,
+      6.621057893253324
+    ],
+    "accepted": true
+  },
+  "contrabass": {
+    "original": {
+      "brightness": 0.45,
+      "rosin": 0.4,
+      "body": 0.65
+    },
+    "candidate": {
+      "brightness": 0.61,
+      "rosin": 0.24,
+      "body": 0.49
+    },
+    "fit": [
+      7.029454413031055,
+      6.504631936533027
+    ],
+    "check": [
+      8.814805574237369,
+      8.179080057552069
+    ],
+    "accepted": true
+  },
+  "drum-kit": {
+    "original": {
+      "snareTone": 0.55,
+      "punch": 0.55
+    },
+    "candidate": {
+      "snareTone": 0.39,
+      "punch": 0.55
+    },
+    "fit": [
+      6.82411276958549,
+      5.659748361509813
+    ],
+    "check": [
+      9.634668962078328,
+      9.002856912909758
+    ],
+    "accepted": true
+  },
+  "flute": {
+    "original": {
+      "brightness": 0.5,
+      "breath": 0.45,
+      "tone": 0.5
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "breath": 0.29,
+      "tone": 0.34
+    },
+    "fit": [
+      7.126264333503221,
+      5.740658690477656
+    ],
+    "check": [
+      7.345117209503055,
+      5.856612767026223
+    ],
+    "accepted": true
+  },
+  "fm-keys": {
+    "original": {
+      "tone": 0.55,
+      "tine": 0.5,
+      "decay": 0.55
+    },
+    "candidate": {
+      "tone": 0.71,
+      "tine": 0.66,
+      "decay": 0.55
+    },
+    "fit": [
+      8.148087027365504,
+      7.96388571267872
+    ],
+    "check": [
+      8.596844979633675,
+      8.42097700441643
+    ],
+    "accepted": true
+  },
+  "french-horn": {
+    "original": {
+      "brightness": 0.42,
+      "breath": 0.28,
+      "bloom": 0.55
+    },
+    "candidate": {
+      "brightness": 0.26,
+      "breath": 0.12,
+      "bloom": 0.55
+    },
+    "fit": [
+      7.371380862240362,
+      7.036465503922244
+    ],
+    "check": [
+      7.812236918689603,
+      7.503241644415976
+    ],
+    "accepted": true
+  },
+  "glockenspiel": {
+    "original": {
+      "hardness": 0.55,
+      "decay": 0.5,
+      "shimmer": 0.3
+    },
+    "candidate": {
+      "hardness": 0.71,
+      "decay": 0.66,
+      "shimmer": 0.14
+    },
+    "fit": [
+      3.6147230604834624,
+      3.26696612379289
+    ],
+    "check": [
+      4.0943733311463255,
+      3.532694594087717
+    ],
+    "accepted": true
+  },
+  "guitar-acoustic": {
+    "original": {
+      "brightness": 0.62,
+      "body": 0.55,
+      "damping": 0.42
+    },
+    "candidate": {
+      "brightness": 0.78,
+      "body": 0.71,
+      "damping": 0.26
+    },
+    "fit": [
+      5.812835021844595,
+      5.656282428394705
+    ],
+    "check": [
+      5.518086778383055,
+      5.544027569176264
+    ],
+    "accepted": false
+  },
+  "guitar-electric": {
+    "original": {
+      "tone": 0.6,
+      "presence": 0.5,
+      "damping": 0.35
+    },
+    "candidate": {
+      "tone": 0.44,
+      "presence": 0.34,
+      "damping": 0.35
+    },
+    "fit": [
+      9.060688139582643,
+      8.630866707491306
+    ],
+    "check": [
+      8.085344368257939,
+      7.825216404705751
+    ],
+    "accepted": true
+  },
+  "guitar-nylon": {
+    "original": {
+      "brightness": 0.62,
+      "body": 0.55,
+      "damping": 0.42
+    },
+    "candidate": {
+      "brightness": 0.46,
+      "body": 0.71,
+      "damping": 0.58
+    },
+    "fit": [
+      5.997026526020526,
+      5.70509084620235
+    ],
+    "check": [
+      4.554213660820631,
+      4.343764643003093
+    ],
+    "accepted": true
+  },
+  "handpan": {
+    "original": {
+      "brightness": 0.5,
+      "sustain": 0.55,
+      "overtone": 0.5
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "sustain": 0.39,
+      "overtone": 0.5
+    },
+    "fit": [
+      4.798323140655051,
+      4.5889398443538445
+    ],
+    "check": [
+      4.429115405664021,
+      4.121298120736988
+    ],
+    "accepted": true
+  },
+  "harmonica": {
+    "original": {
+      "brightness": 0.5,
+      "drive": 0.4,
+      "breath": 0.35
+    },
+    "candidate": {
+      "brightness": 0.5,
+      "drive": 0.56,
+      "breath": 0.19
+    },
+    "fit": [
+      8.253264932158055,
+      6.7877529245463135
+    ],
+    "check": [
+      8.79349729432671,
+      7.383345675659175
+    ],
+    "accepted": true
+  },
+  "harp": {
+    "original": {
+      "brightness": 0.55,
+      "body": 0.6,
+      "sustain": 0.6
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "body": 0.76,
+      "sustain": 0.44
+    },
+    "fit": [
+      9.09320367170274,
+      8.339888020635275
+    ],
+    "check": [
+      6.834294811712425,
+      6.953262462456523
+    ],
+    "accepted": false
+  },
+  "harpsichord": {
+    "original": {
+      "brightness": 0.62,
+      "quill": 0.45,
+      "decay": 0.5
+    },
+    "candidate": {
+      "brightness": 0.46,
+      "quill": 0.45,
+      "decay": 0.66
+    },
+    "fit": [
+      8.11347685121993,
+      7.88200109269755
+    ],
+    "check": [
+      8.39824925283234,
+      8.518143404536048
+    ],
+    "accepted": false
+  },
+  "kalimba": {
+    "original": {
+      "tine": 0.5,
+      "decay": 0.5,
+      "body": 0.5
+    },
+    "candidate": {
+      "tine": 0.34,
+      "decay": 0.34,
+      "body": 0.66
+    },
+    "fit": [
+      4.745496460080572,
+      4.43031138484237
+    ],
+    "check": [
+      6.543667789424008,
+      6.327337578967534
+    ],
+    "accepted": true
+  },
+  "marimba": {
+    "original": {
+      "hardness": 0.5,
+      "decay": 0.55,
+      "resonator": 0.55
+    },
+    "candidate": {
+      "hardness": 0.34,
+      "decay": 0.71,
+      "resonator": 0.71
+    },
+    "fit": [
+      4.686766714338964,
+      3.9181417877313494
+    ],
+    "check": [
+      3.7328005944497527,
+      3.1762831362325477
+    ],
+    "accepted": true
+  },
+  "oboe": {
+    "original": {
+      "brightness": 0.55,
+      "reed": 0.65,
+      "breath": 0.3
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "reed": 0.49,
+      "breath": 0.14
+    },
+    "fit": [
+      10.83974757414962,
+      9.553485647626706
+    ],
+    "check": [
+      11.725106496966374,
+      10.467327279456919
+    ],
+    "accepted": true
+  },
+  "piano-grand": {
+    "original": {
+      "brightness": 0.5,
+      "tone": 0.55,
+      "hammer": 0.45
+    },
+    "candidate": {
+      "brightness": 0.66,
+      "tone": 0.71,
+      "hammer": 0.45
+    },
+    "fit": [
+      4.898637375122644,
+      4.823591849927474
+    ],
+    "check": [
+      5.747732492865873,
+      5.786542483454192
+    ],
+    "accepted": false
+  },
+  "pipe-organ": {
+    "original": {
+      "brightness": 0.55,
+      "air": 0.3,
+      "chiff": 0.4
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "air": 0.3,
+      "chiff": 0.24
+    },
+    "fit": [
+      6.718502725805492,
+      6.583019722675721
+    ],
+    "check": [
+      7.796423514024202,
+      7.981305647187112
+    ],
+    "accepted": false
+  },
+  "recorder": {
+    "original": {
+      "brightness": 0.45,
+      "breath": 0.4,
+      "chiff": 0.5
+    },
+    "candidate": {
+      "brightness": 0.29,
+      "breath": 0.24,
+      "chiff": 0.34
+    },
+    "fit": [
+      11.68473173649186,
+      8.588521096726728
+    ],
+    "check": [
+      9.528391506682567,
+      7.044466727141812
+    ],
+    "accepted": true
+  },
+  "rhodes": {
+    "original": {
+      "tone": 0.55,
+      "bell": 0.5,
+      "decay": 0.55
+    },
+    "candidate": {
+      "tone": 0.39,
+      "bell": 0.34,
+      "decay": 0.71
+    },
+    "fit": [
+      3.6162231627038537,
+      3.1837645859078787
+    ],
+    "check": [
+      5.07443342185494,
+      4.611266193949346
+    ],
+    "accepted": true
+  },
+  "saxophone": {
+    "original": {
+      "brightness": 0.55,
+      "breath": 0.35,
+      "body": 0.65
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "breath": 0.19,
+      "body": 0.65
+    },
+    "fit": [
+      4.8655324291641255,
+      3.799185626265295
+    ],
+    "check": [
+      5.599404920491203,
+      4.284830376220024
+    ],
+    "accepted": true
+  },
+  "sitar": {
+    "original": {
+      "brightness": 0.55,
+      "resonance": 0.5,
+      "jawari": 0.55
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "resonance": 0.34,
+      "jawari": 0.55
+    },
+    "fit": [
+      8.574912548365,
+      8.437794935112874
+    ],
+    "check": [
+      7.46111073644754,
+      7.1689931285733115
+    ],
+    "accepted": true
+  },
+  "string-ensemble": {
+    "original": {
+      "brightness": 0.5,
+      "bowNoise": 0.35,
+      "attack": 0.12
+    },
+    "candidate": {
+      "brightness": 0.5,
+      "bowNoise": 0.19,
+      "attack": 0.18
+    },
+    "fit": [
+      5.829193864380162,
+      5.651136089543538
+    ],
+    "check": [
+      6.154301259310643,
+      5.921136206270356
+    ],
+    "accepted": true
+  },
+  "timpani": {
+    "original": {
+      "hardness": 0.5,
+      "resonance": 0.55,
+      "sustain": 0.55
+    },
+    "candidate": {
+      "hardness": 0.66,
+      "resonance": 0.39,
+      "sustain": 0.39
+    },
+    "fit": [
+      6.033940525428833,
+      5.553224420287733
+    ],
+    "check": [
+      7.703765315651577,
+      7.211634874438817
+    ],
+    "accepted": true
+  },
+  "trombone": {
+    "original": {
+      "brightness": 0.5,
+      "body": 0.62,
+      "breath": 0.3
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "body": 0.78,
+      "breath": 0.14
+    },
+    "fit": [
+      6.742903909487388,
+      6.08044095882543
+    ],
+    "check": [
+      6.326041119885729,
+      5.779460828683481
+    ],
+    "accepted": true
+  },
+  "trumpet": {
+    "original": {
+      "brightness": 0.6,
+      "bell": 0.5,
+      "breath": 0.35
+    },
+    "candidate": {
+      "brightness": 0.44,
+      "bell": 0.34,
+      "breath": 0.35
+    },
+    "fit": [
+      5.461365719297279,
+      4.920273881882053
+    ],
+    "check": [
+      6.648894388342575,
+      5.933929871134791
+    ],
+    "accepted": true
+  },
+  "tuba": {
+    "original": {
+      "brightness": 0.4,
+      "sub": 0.55,
+      "breath": 0.32
+    },
+    "candidate": {
+      "brightness": 0.24,
+      "sub": 0.55,
+      "breath": 0.16
+    },
+    "fit": [
+      5.908032761822888,
+      5.706990181696626
+    ],
+    "check": [
+      7.182005176631781,
+      7.738530116958049
+    ],
+    "accepted": false
+  },
+  "tubular-bells": {
+    "original": {
+      "brightness": 0.55,
+      "strike": 0.45,
+      "decay": 0.55
+    },
+    "candidate": {
+      "brightness": 0.71,
+      "strike": 0.61,
+      "decay": 0.71
+    },
+    "fit": [
+      9.316419811846355,
+      8.808062749193493
+    ],
+    "check": [
+      6.787834119783369,
+      6.725704633290826
+    ],
+    "accepted": false
+  },
+  "ukulele": {
+    "original": {
+      "brightness": 0.7,
+      "body": 0.55,
+      "damping": 0.35
+    },
+    "candidate": {
+      "brightness": 0.54,
+      "body": 0.71,
+      "damping": 0.19
+    },
+    "fit": [
+      7.06657018100377,
+      5.314204445712733
+    ],
+    "check": [
+      3.996594491407286,
+      4.009620459625628
+    ],
+    "accepted": false
+  },
+  "vibraphone": {
+    "original": {
+      "hardness": 0.5,
+      "sustain": 0.55,
+      "overtone": 0.5
+    },
+    "candidate": {
+      "hardness": 0.34,
+      "sustain": 0.71,
+      "overtone": 0.5
+    },
+    "fit": [
+      3.0473463864294223,
+      2.945327323939603
+    ],
+    "check": [
+      5.828470043108878,
+      5.6911264793667495
+    ],
+    "accepted": true
+  },
+  "viola": {
+    "original": {
+      "brightness": 0.5,
+      "body": 0.62,
+      "rosin": 0.45
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "body": 0.78,
+      "rosin": 0.29
+    },
+    "fit": [
+      6.807392879430481,
+      6.297690332812962
+    ],
+    "check": [
+      5.754083716887969,
+      5.44152952395063
+    ],
+    "accepted": true
+  },
+  "violin": {
+    "original": {
+      "brightness": 0.55,
+      "body": 0.6,
+      "rosin": 0.45
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "body": 0.76,
+      "rosin": 0.61
+    },
+    "fit": [
+      7.254505695589572,
+      7.035052485742427
+    ],
+    "check": [
+      8.131368683051155,
+      7.835669297424415
+    ],
+    "accepted": true
+  },
+  "banjo": {
+    "original": {
+      "brightness": 0.65,
+      "decay": 0.45,
+      "body": 0.5
+    },
+    "candidate": {
+      "brightness": 0.49,
+      "decay": 0.29,
+      "body": 0.5
+    },
+    "fit": [
+      7.088291614055812,
+      6.176129791219786
+    ],
+    "check": [
+      9.890717147406466,
+      9.098244426559138
+    ],
+    "accepted": true
+  },
+  "music-box": {
+    "original": {
+      "brightness": 0.55,
+      "decay": 0.5,
+      "mechanism": 0.35
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "decay": 0.34,
+      "mechanism": 0.35
+    },
+    "fit": [
+      5.198882987804093,
+      4.935850682395233
+    ],
+    "check": [
+      3.452879331178197,
+      4.222740006854238
+    ],
+    "accepted": false
+  },
+  "singing-bowl": {
+    "original": {
+      "brightness": 0.5,
+      "partials": 0.5,
+      "mallet": 0.4
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "partials": 0.66,
+      "mallet": 0.56
+    },
+    "fit": [
+      8.738291051546103,
+      8.6472796942697
+    ],
+    "check": [
+      7.189440649982323,
+      6.979233316649312
+    ],
+    "accepted": true
+  },
+  "glass-harmonica": {
+    "original": {
+      "brightness": 0.5,
+      "shimmer": 0.35,
+      "attack": 0.35
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "shimmer": 0.19,
+      "attack": 0.19
+    },
+    "fit": [
+      5.364900328707732,
+      4.55471829132142
+    ],
+    "check": [
+      5.1221632126847,
+      4.353499331912165
+    ],
+    "accepted": true
+  },
+  "erhu": {
+    "original": {
+      "brightness": 0.5,
+      "bowNoise": 0.4,
+      "resonance": 0.6
+    },
+    "candidate": {
+      "brightness": 0.34,
+      "bowNoise": 0.24,
+      "resonance": 0.76
+    },
+    "fit": [
+      6.06615338414784,
+      5.365128384084592
+    ],
+    "check": [
+      6.541287430947881,
+      5.770737341589043
+    ],
+    "accepted": true
+  },
+  "brass-section": {
+    "original": {
+      "brightness": 0.55,
+      "breath": 0.3,
+      "bloom": 0.55
+    },
+    "candidate": {
+      "brightness": 0.71,
+      "breath": 0.3,
+      "bloom": 0.71
+    },
+    "fit": [
+      6.802164494985881,
+      5.94270413182971
+    ],
+    "check": [
+      5.351781465325735,
+      5.148660838504384
+    ],
+    "accepted": true
+  },
+  "theremin": {
+    "original": {
+      "timbre": 0.4,
+      "breath": 0.3,
+      "body": 0.45
+    },
+    "candidate": {
+      "timbre": 0.24,
+      "breath": 0.14,
+      "body": 0.29
+    },
+    "fit": [
+      12.990458717394143,
+      10.734904011839738
+    ],
+    "check": [
+      12.326009948402863,
+      10.786670274809346
+    ],
+    "accepted": true
+  },
+  "chip-synth": {
+    "original": {
+      "decay": 0.25,
+      "crush": 0.15,
+      "detune": 6
+    },
+    "candidate": {
+      "decay": 0.06,
+      "crush": 0,
+      "detune": 6
+    },
+    "fit": [
+      7.982898660909039,
+      7.2303096699930025
+    ],
+    "check": [
+      7.254902623863626,
+      5.666477405368461
+    ],
+    "accepted": true
+  },
+  "fm-bass": {
+    "original": {
+      "index": 0.5,
+      "decay": 0.45,
+      "tone": 0.5
+    },
+    "candidate": {
+      "index": 0.66,
+      "decay": 0.61,
+      "tone": 0.34
+    },
+    "fit": [
+      15.036574820592769,
+      14.57222656750712
+    ],
+    "check": [
+      14.455841383321022,
+      14.046196682678918
+    ],
+    "accepted": true
+  },
+  "wobble-bass": {
+    "original": {
+      "cutoff": 0.45,
+      "resonance": 0.55,
+      "drive": 0.55
+    },
+    "candidate": {
+      "cutoff": 0.61,
+      "resonance": 0.39,
+      "drive": 0.71
+    },
+    "fit": [
+      10.660390752094537,
+      9.490956586428261
+    ],
+    "check": [
+      8.91423034354767,
+      7.770261243661373
+    ],
+    "accepted": true
+  },
+  "fm-bell": {
+    "original": {
+      "brightness": 0.55,
+      "decay": 0.6,
+      "overtone": 0.35
+    },
+    "candidate": {
+      "brightness": 0.39,
+      "decay": 0.44,
+      "overtone": 0.19
+    },
+    "fit": [
+      11.776535829948372,
+      10.823405938207522
+    ],
+    "check": [
+      13.356035445016593,
+      12.866875660983908
+    ],
+    "accepted": true
+  },
+  "synth-bass": {
+    "original": {
+      "cutoff": 420,
+      "filterEnv": 0.6,
+      "drive": 0.25
+    },
+    "candidate": {
+      "cutoff": 275,
+      "filterEnv": 0.44,
+      "drive": 0.41
+    },
+    "fit": [
+      8.86025763578168,
+      6.5053191555674585
+    ],
+    "check": [
+      9.372924462142098,
+      7.12188857112165
+    ],
+    "accepted": true
+  },
+  "synth-brass": {
+    "original": {
+      "cutoff": 0.5,
+      "filterEnv": 0.6,
+      "attack": 0.5
+    },
+    "candidate": {
+      "cutoff": 0.66,
+      "filterEnv": 0.6,
+      "attack": 0.34
+    },
+    "fit": [
+      5.244783385170938,
+      4.900560832159008
+    ],
+    "check": [
+      5.587642009328468,
+      6.477567496428215
+    ],
+    "accepted": false
+  },
+  "synth-pad": {
+    "original": {
+      "cutoff": 1100,
+      "detune": 14,
+      "attack": 0.65
+    },
+    "candidate": {
+      "cutoff": 1100,
+      "detune": 20.5,
+      "attack": 0.65
+    },
+    "fit": [
+      6.2944177280049844,
+      5.997306158402335
+    ],
+    "check": [
+      6.0822188367336425,
+      5.743259856603882
+    ],
+    "accepted": true
+  },
+  "synth-lead": {
+    "original": {
+      "cutoff": 2200,
+      "resonance": 3.5,
+      "filterEnv": 0.55
+    },
+    "candidate": {
+      "cutoff": 2970,
+      "resonance": 1.3,
+      "filterEnv": 0.71
+    },
+    "fit": [
+      9.769797237708971,
+      8.860640039151168
+    ],
+    "check": [
+      9.87178867681817,
+      8.700906110078623
+    ],
+    "accepted": true
+  },
+  "synth-pluck": {
+    "original": {
+      "cutoff": 1300,
+      "decay": 0.3,
+      "filterEnv": 0.55
+    },
+    "candidate": {
+      "cutoff": 1750,
+      "decay": 0.15,
+      "filterEnv": 0.71
+    },
+    "fit": [
+      7.708734389600157,
+      6.937133526500647
+    ],
+    "check": [
+      8.393476480336671,
+      7.429567787852941
+    ],
+    "accepted": true
+  },
+  "pad-ambient": {
+    "original": {
+      "brightness": 0.45,
+      "shimmer": 0.35,
+      "attack": 0.4
+    },
+    "candidate": {
+      "brightness": 0.29,
+      "shimmer": 0.51,
+      "attack": 0.56
+    },
+    "fit": [
+      10.903856111455173,
+      10.485753387070758
+    ],
+    "check": [
+      11.643464393775211,
+      11.286894895660959
+    ],
+    "accepted": true
+  },
+  "steel-drum": {
+    "original": {
+      "brightness": 0.55,
+      "decay": 0.5,
+      "harmonics": 0.55
+    },
+    "candidate": {
+      "brightness": 0.71,
+      "decay": 0.34,
+      "harmonics": 0.55
+    },
+    "fit": [
+      6.033837344404851,
+      5.436479799076813
+    ],
+    "check": [
+      5.050118577648524,
+      4.28419558782448
+    ],
+    "accepted": true
+  },
+  "tabla": {
+    "original": {
+      "ring": 1,
+      "brightness": 0.5,
+      "resonance": 0.55
+    },
+    "candidate": {
+      "ring": 1.19,
+      "brightness": 0.34,
+      "resonance": 0.55
+    },
+    "fit": [
+      11.03406246763543,
+      10.910416723206483
+    ],
+    "check": [
+      12.333892075241346,
+      13.049097738404452
+    ],
+    "accepted": false
+  },
+  "taiko": {
+    "original": {
+      "skinBright": 0.5,
+      "decay": 1,
+      "resonance": 0.6
+    },
+    "candidate": {
+      "skinBright": 0.66,
+      "decay": 1.21,
+      "resonance": 0.76
+    },
+    "fit": [
+      6.172948340219961,
+      5.735335560474655
+    ],
+    "check": [
+      6.318578321019249,
+      5.860235706914106
+    ],
+    "accepted": true
+  },
+  "djembe": {
+    "original": {
+      "skinBright": 0.5,
+      "decay": 1,
+      "resonance": 0.55
+    },
+    "candidate": {
+      "skinBright": 0.66,
+      "decay": 1,
+      "resonance": 0.39
+    },
+    "fit": [
+      8.309405796804521,
+      8.19132035712804
+    ],
+    "check": [
+      8.02698887700754,
+      8.105580558140412
+    ],
+    "accepted": false
+  },
+  "drum-808": {
+    "original": {
+      "kickDecay": 0.5,
+      "drive": 0.35
+    },
+    "candidate": {
+      "kickDecay": 0.34,
+      "drive": 0.19
+    },
+    "fit": [
+      9.845089786027234,
+      8.225406652385812
+    ],
+    "check": [
+      13.087827995649283,
+      11.566159420002325
+    ],
+    "accepted": true
+  },
+  "choir": {
+    "original": {
+      "detune": 0.42,
+      "breath": 0.35,
+      "brightness": 0.5
+    },
+    "candidate": {
+      "detune": 0.42,
+      "breath": 0.19,
+      "brightness": 0.34
+    },
+    "fit": [
+      7.267462098134068,
+      5.975343363024384
+    ],
+    "check": [
+      6.9418424606990365,
+      5.673655659501615
+    ],
+    "accepted": true
+  },
+  "voice-pad": {
+    "original": {
+      "breath": 0.45,
+      "brightness": 0.5,
+      "warmth": 0.6
+    },
+    "candidate": {
+      "breath": 0.29,
+      "brightness": 0.34,
+      "warmth": 0.76
+    },
+    "fit": [
+      7.678986660680522,
+      6.397192605835018
+    ],
+    "check": [
+      9.985858539182354,
+      8.396379155269742
+    ],
+    "accepted": true
+  },
+  "vocoder": {
+    "original": {
+      "sibilance": 0.35,
+      "detune": 0.4,
+      "drive": 0.35
+    },
+    "candidate": {
+      "sibilance": 0.19,
+      "detune": 0.24,
+      "drive": 0.51
+    },
+    "fit": [
+      12.25649142983762,
+      11.790009295440402
+    ],
+    "check": [
+      14.963769712478673,
+      14.07394292502188
+    ],
+    "accepted": true
+  },
+  "didgeridoo": {
+    "original": {
+      "brightness": 0.45,
+      "dirt": 0.4,
+      "drive": 0.5
+    },
+    "candidate": {
+      "brightness": 0.29,
+      "dirt": 0.24,
+      "drive": 0.34
+    },
+    "fit": [
+      9.779746812390893,
+      8.95558192664922
+    ],
+    "check": [
+      11.596325666611406,
+      10.841754623507276
+    ],
+    "accepted": true
+  },
+  "shakuhachi": {
+    "original": {
+      "breath": 0.55,
+      "brightness": 0.48,
+      "resonance": 0.55
+    },
+    "candidate": {
+      "breath": 0.39,
+      "brightness": 0.32,
+      "resonance": 0.39
+    },
+    "fit": [
+      15.553070453581611,
+      13.162107904661147
+    ],
+    "check": [
+      18.137120019264852,
+      15.58226072933455
+    ],
+    "accepted": true
+  },
+  "pan-flute": {
+    "original": {
+      "breath": 0.6,
+      "brightness": 0.42,
+      "tube": 0.55
+    },
+    "candidate": {
+      "breath": 0.44,
+      "brightness": 0.26,
+      "tube": 0.71
+    },
+    "fit": [
+      13.022406912543772,
+      11.00965166030332
+    ],
+    "check": [
+      16.190331101439224,
+      13.863940221951486
+    ],
+    "accepted": true
+  },
+  "guzheng": {
+    "original": {
+      "brightness": 0.68,
+      "resonance": 0.6,
+      "pluckNoise": 0.45
+    },
+    "candidate": {
+      "brightness": 0.84,
+      "resonance": 0.76,
+      "pluckNoise": 0.45
+    },
+    "fit": [
+      5.745505267540411,
+      5.602861253716632
+    ],
+    "check": [
+      10.094694265657907,
+      10.00575028506413
+    ],
+    "accepted": false
+  },
+  "shamisen": {
+    "original": {
+      "sawari": 0.45,
+      "brightness": 0.6,
+      "decay": 0.42
+    },
+    "candidate": {
+      "sawari": 0.29,
+      "brightness": 0.76,
+      "decay": 0.58
+    },
+    "fit": [
+      6.144022839536868,
+      5.397858018491614
+    ],
+    "check": [
+      9.512047614448017,
+      8.493823705472746
+    ],
+    "accepted": true
+  },
+  "oud": {
+    "original": {
+      "brightness": 0.45,
+      "sustain": 0.45,
+      "body": 0.62
+    },
+    "candidate": {
+      "brightness": 0.29,
+      "sustain": 0.61,
+      "body": 0.78
+    },
+    "fit": [
+      7.013912658082118,
+      6.2513935510377365
+    ],
+    "check": [
+      7.020046151783659,
+      6.072294777515697
+    ],
+    "accepted": true
+  },
+  "koto": {
+    "original": {
+      "brightness": 0.62,
+      "sustain": 0.55,
+      "body": 0.55
+    },
+    "candidate": {
+      "brightness": 0.78,
+      "sustain": 0.39,
+      "body": 0.39
+    },
+    "fit": [
+      5.987267889894254,
+      5.6142782292405435
+    ],
+    "check": [
+      6.999271355849878,
+      6.959260951531296
+    ],
+    "accepted": false
+  },
+  "celesta": {
+    "original": {
+      "hardness": 0.45,
+      "decay": 0.5,
+      "resonator": 0.5
+    },
+    "candidate": {
+      "hardness": 0.45,
+      "decay": 0.66,
+      "resonator": 0.66
+    },
+    "fit": [
+      4.453005422171718,
+      4.173262147547361
+    ],
+    "check": [
+      4.109261745796438,
+      3.874524533813812
+    ],
+    "accepted": true
+  },
+  "clavinet": {
+    "original": {
+      "decay": 0.45,
+      "damping": 0.45,
+      "tone": 0.6
+    },
+    "candidate": {
+      "decay": 0.61,
+      "damping": 0.29,
+      "tone": 0.6
+    },
+    "fit": [
+      15.478186235094764,
+      13.581182730534703
+    ],
+    "check": [
+      11.768592293317033,
+      10.144908670358744
+    ],
+    "accepted": true
+  }
+}

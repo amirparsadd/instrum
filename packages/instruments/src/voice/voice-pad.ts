@@ -127,11 +127,11 @@ function renderVoicePad(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
 
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
-  const breath = clamp01(ctx.p('breath', 0.45));
+  const breath = clamp01(ctx.p('breath', 0.29));
   const vibRate = clamp(ctx.p('vibratoRate', 4.8), 3.2, 7.5);
   const vibDepthCents = clamp(ctx.p('vibratoDepth', 16), 0, 50);
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.6) * 0.22 + art.brightAdd);
-  const warmth = clamp01(ctx.p('warmth', 0.6));
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.6) * 0.22 + art.brightAdd);
+  const warmth = clamp01(ctx.p('warmth', 0.76));
   const glide = clamp01(ctx.p('glide', 0.4));
 
   const f0 = clamp(ctx.frequency, 60, 1500);
@@ -288,7 +288,7 @@ export const voicePad = defineInstrument({
       label: 'Breath',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Amount of airy breath noise woven into the formants and the stereo air layer',
     },
@@ -317,7 +317,7 @@ export const voicePad = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Upper-formant presence and air-noise colour — veiled (0) to clear and luminous (1)',
     },
@@ -326,7 +326,7 @@ export const voicePad = defineInstrument({
       label: 'Warmth',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.76,
       step: 0.01,
       description: 'Chest resonance and mellow body — thin and airy (0) to full, close and warm (1)',
     },

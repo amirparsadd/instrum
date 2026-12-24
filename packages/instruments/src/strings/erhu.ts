@@ -272,11 +272,11 @@ function renderErhu(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const sr = ctx.sampleRate;
   const f = clamp(ctx.frequency, 24, sr * 0.42);
-  const brightness = clamp01(ctx.p('brightness', 0.5));
+  const brightness = clamp01(ctx.p('brightness', 0.34));
   const vibRate = clamp(ctx.p('vibratoRate', 6), 4, 8.5);
   const vibCents = clamp(ctx.p('vibratoDepth', 28), 0, 70);
-  const bowNoise = clamp01(ctx.p('bowNoise', 0.4));
-  const resonance = clamp01(ctx.p('resonance', 0.6));
+  const bowNoise = clamp01(ctx.p('bowNoise', 0.24));
+  const resonance = clamp01(ctx.p('resonance', 0.76));
   const slideTime = clamp(ctx.p('slideTime', 0.11), 0.03, 0.3);
 
   // Velocity drives bow pressure: louder = brighter and more nasal.
@@ -417,7 +417,7 @@ export const erhu = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — mellow and reedy (0) to sharp, buzzing and brilliant (1)',
     },
@@ -446,7 +446,7 @@ export const erhu = defineInstrument({
       label: 'Bow Noise',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Amount of bow-hair hiss and breathy bow bite around the tone',
     },
@@ -455,7 +455,7 @@ export const erhu = defineInstrument({
       label: 'Snakeskin Resonance',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.76,
       step: 0.01,
       description: 'Strength of the small resonator and its nasal 1.1–1.8 kHz cluster — thin and open (0) to honky and vocal (1)',
     },

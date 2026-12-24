@@ -32,3 +32,5 @@ export * from './engine/environments';
 export { normalizeComposition, renderComposition, renderScore } from './engine/render';
 export { encodeWav } from './engine/wav';
 export * from './engine/analyze';
+
+export { auditionStart, inRegister, phraseTrack } from './performance';

@@ -62,12 +62,12 @@ function renderPad(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const brightness = clamp01(ctx.p('brightness', 0.45));
+  const brightness = clamp01(ctx.p('brightness', 0.29));
   const movement = clamp01(ctx.p('movement', 0.5));
-  const shimmerVar = clamp01(ctx.p('shimmer', 0.35));
+  const shimmerVar = clamp01(ctx.p('shimmer', 0.51));
   const detuneVar = clamp01(ctx.p('detune', 0.45));
   const airVar = clamp01(ctx.p('air', 0.35));
-  const attackVar = clamp01(ctx.p('attack', 0.4));
+  const attackVar = clamp01(ctx.p('attack', 0.56));
   const widthVar = clamp01(ctx.p('width', 0.65));
 
   const total = ctx.samples;
@@ -334,7 +334,7 @@ export const padAmbient = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Base low-pass cutoff and air band: dark, veiled drones (0) to bright, open skies (1)',
     },
@@ -352,7 +352,7 @@ export const padAmbient = defineInstrument({
       label: 'Shimmer',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.51,
       step: 0.01,
       description: 'Level of the glassy high octave and twelfth partial layer floating above the drone',
     },
@@ -379,7 +379,7 @@ export const padAmbient = defineInstrument({
       label: 'Attack',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.56,
       step: 0.01,
       description: 'How slowly the pad blooms in, from a quick quarter-second fade to a long multi-second swell',
     },

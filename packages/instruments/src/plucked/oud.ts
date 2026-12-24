@@ -131,9 +131,9 @@ function renderOud(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // Every declared variable is read on every render (per-note overrides).
-  const brightnessVar = clamp01(ctx.p('brightness', 0.45));
-  const sustain = clamp01(ctx.p('sustain', 0.45));
-  const body = clamp01(ctx.p('body', 0.62));
+  const brightnessVar = clamp01(ctx.p('brightness', 0.29));
+  const sustain = clamp01(ctx.p('sustain', 0.61));
+  const body = clamp01(ctx.p('body', 0.78));
   const pickNoise = clamp01(ctx.p('pickNoise', 0.5));
   const chorus = clamp01(ctx.p('chorus', 0.55));
   const slideDepth = clamp(ctx.p('slideDepth', 1.25), 0, 3);
@@ -351,7 +351,7 @@ export const oud = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'String brightness and top-end — dark and mellow (0) to bright and open (1)',
     },
@@ -360,7 +360,7 @@ export const oud = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'How long the courses ring — short and dry (0) to long and singing (1)',
     },
@@ -369,7 +369,7 @@ export const oud = defineInstrument({
       label: 'Bowl Resonance',
       min: 0,
       max: 1,
-      default: 0.62,
+      default: 0.78,
       step: 0.01,
       description: 'Warmth and hollow woody character of the pear-shaped bowl body',
     },

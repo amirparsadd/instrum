@@ -34,7 +34,11 @@ Play any of 73 instruments in the [browser studio](https://amirparsadd.github.io
 
 Instrum makes sounds on your device. You can use the studio and command line without an account, API key or sample library.
 
+The local audition keyboard follows the instrument register. Adjust Touch or use pen pressure, hold several keys for up to four seconds, and toggle Room independently of the exported mix. Drum kits in Auto mode map successive keys to different pieces. Key release fades the preview. Render a score to hear the full modeled release and transitions.
+
 ## Go further
+
+- [Acoustic calibration and blind testing](tools/README.md) with local isolated notes
 
 - [Command guide](packages/cli/README.md) for styles, custom bands and export options
 - [Instrument catalog](packages/instruments/README.md) for playing techniques and controls

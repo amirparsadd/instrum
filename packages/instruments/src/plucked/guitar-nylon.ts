@@ -8,5 +8,13 @@ export const guitarNylon = defineInstrument({
   name: 'Nylon-String Guitar',
   description: 'Nylon trebles and wound basses with finger, nail, tap and harmonic attacks.',
   tags: ['nylon', 'classical', 'fingerstyle', 'flamenco'],
+  params: guitarAcoustic.params?.map((param) => {
+    switch (param.key) {
+      case 'brightness': return { ...param, default: 0.46 };
+      case 'body': return { ...param, default: 0.71 };
+      case 'damping': return { ...param, default: 0.58 };
+      default: return param;
+    }
+  }),
   render: (ctx) => renderString(ctx, true),
 });

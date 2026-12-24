@@ -1,6 +1,6 @@
 {
   "name": "@instrum/instruments",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Instrum instrument library: synthesised pianos, guitars, strings, brass, winds, drums, mallets, synths and more — every one with articulations, variables and demo riffs.",
   "license": "MIT",
   "type": "module",

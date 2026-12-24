@@ -184,13 +184,13 @@ function renderSax(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // ---- variables -----------------------------------------------------------
-  const breath = clamp01(ctx.p('breath', 0.35));
+  const breath = clamp01(ctx.p('breath', 0.19));
   const body = clamp01(ctx.p('body', 0.65));
   const bite = clamp01(ctx.p('attackBite', 0.45));
   const attackParam = clamp(ctx.p('attack', 0.03), 0.005, 0.14);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 10), 0, 60);
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.2) + art.vibratoRateAdd, 3.5, 8.5);
-  const brightness = clamp01(ctx.p('brightness', 0.55) + (vel - 0.6) * 0.22 + art.brightnessAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.39) + (vel - 0.6) * 0.22 + art.brightnessAdd);
 
   const f = clamp(ctx.frequency, 55, sr * 0.3);
   const nyq = sr * 0.5;
@@ -324,7 +324,7 @@ function renderSax(ctx: VoiceContext): void {
   const noiseGain =
     (0.04 + 0.3 * breath) * art.breathMul * art.chiffMul * (0.42 + 0.58 * vel) * (1 + 0.35 * lowReg);
   const pan = clamp((ctx.note - 65) / 190, -0.14, 0.14);
-  radiate(ctx, buf, pressure);
+  radiate(ctx, buf, pressure, 'reed');
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }
@@ -385,7 +385,7 @@ export const saxophone = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Upper-harmonic edge and 3.2 kHz presence — dark, velvety (0) to bright and cutting (1)',
     },
@@ -394,7 +394,7 @@ export const saxophone = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of air noise riding on the tone — from dry and focused to airy and smoky',
     },

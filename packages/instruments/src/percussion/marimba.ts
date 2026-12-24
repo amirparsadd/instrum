@@ -124,10 +124,10 @@ function renderMarimba(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const hardness = clamp01(ctx.p('hardness', 0.5));
-  const decay = clamp01(ctx.p('decay', 0.55));
+  const hardness = clamp01(ctx.p('hardness', 0.34));
+  const decay = clamp01(ctx.p('decay', 0.71));
   const overtone = clamp01(ctx.p('overtone', 0.5));
-  const resonator = clamp01(ctx.p('resonator', 0.55));
+  const resonator = clamp01(ctx.p('resonator', 0.71));
   const mallet = clamp01(ctx.p('mallet', 0.45));
   const width = clamp01(ctx.p('width', 0.45));
 
@@ -332,7 +332,7 @@ export const marimba = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Harder mallets excite more of the 4th and 10th bar partials and sharpen the click',
     },
@@ -341,7 +341,7 @@ export const marimba = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'How long the rosewood bar rings before fading',
     },
@@ -359,7 +359,7 @@ export const marimba = defineInstrument({
       label: 'Resonator Tubes',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Resonant bloom at the bar pitch and extra fundamental sustain from the tubes',
     },

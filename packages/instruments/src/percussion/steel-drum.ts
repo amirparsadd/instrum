@@ -128,8 +128,8 @@ function renderSteelDrum(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const brightness = clamp01(ctx.p('brightness', 0.55));
-  const decay = clamp01(ctx.p('decay', 0.5));
+  const brightness = clamp01(ctx.p('brightness', 0.71));
+  const decay = clamp01(ctx.p('decay', 0.34));
   const harmonics = clamp01(ctx.p('harmonics', 0.55));
   const shimmer = clamp01(ctx.p('shimmer', 0.45));
   const mallet = clamp01(ctx.p('mallet', 0.45));
@@ -320,7 +320,7 @@ export const steelDrum = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Mallet hardness and energy in the high metallic pan partials',
     },
@@ -329,7 +329,7 @@ export const steelDrum = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'How long the pan rings after the stroke',
     },

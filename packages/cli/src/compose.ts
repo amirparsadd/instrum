@@ -1,4 +1,4 @@
-import { createRng, getInstrument, type Composition, type Track } from '@instrum/core';
+import { inRegister, phraseTrack, createRng, getInstrument, type Composition, type Track } from '@instrum/core';
 
 export const moods = ['warm', 'bright', 'dreamy', 'dark', 'energetic'] as const;
 type Style = {
@@ -249,7 +249,7 @@ export function arrange(brief: Brief) {
         const swing = Math.abs(offset % 1 - .5) < .1 ? preset.swing : 0;
         const at = Math.max(0, i * 4 + offset + swing + rng.range(-0.009, 0.009));
         track.events.push({
-          note,
+          note: inRegister(instrument, note),
           at: +at.toFixed(4),
           duration: +Math.max(0.05, Math.min(length, bars * 4 - at)).toFixed(4),
           velocity: +Math.min(0.99, velocity * strength * rng.range(0.95, 1.04)).toFixed(3),
@@ -372,7 +372,10 @@ export function arrange(brief: Brief) {
     }
     return track;
   });
-  for (const track of tracks) track.events.sort((a, b) => a.at! - b.at!);
+  for (const track of tracks) {
+    track.events.sort((a, b) => a.at! - b.at!);
+    if (track.name === 'Melody') phraseTrack(track, getInstrument(track.instrument), bpm, longNote >= .8);
+  }
   const title = mood + ' ' + style;
   const score: Composition = { title, bpm, tracks, environment: airy ? 'hall' : preset.room };
   return {

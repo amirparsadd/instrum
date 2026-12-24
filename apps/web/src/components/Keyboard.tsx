@@ -1,63 +1,99 @@
-import { clamp } from '../lib/instrum';
+import { useEffect, useRef, useState } from 'react';
+import { auditionStart } from '../lib/instrum';
 
-const BLACK_PCS = new Set([1, 3, 6, 8, 10]);
-const NOTE_LABELS: Record<number, string> = { 60: 'C4', 72: 'C5', 84: 'C6' };
+const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const label = (n: number) => names[n % 12] + (Math.floor(n / 12) - 1);
 
-const NOTES: number[] = [];
-for (let n = 60; n <= 84; n++) NOTES.push(n);
-const WHITE_NOTES = NOTES.filter((n) => !BLACK_PCS.has(n % 12));
-const BLACK_NOTES = NOTES.filter((n) => BLACK_PCS.has(n % 12));
-
-/**
- * Two-octave on-screen keyboard (C4–C6) for auditioning the selected
- * instrument with the current variables, articulation and no reverb (fast).
- */
-export function Keyboard({ onNote, disabled = false }: { onNote: (midi: number) => void; disabled?: boolean }) {
-  const whiteWidth = 100 / WHITE_NOTES.length;
-  const blackWidth = whiteWidth * 0.62;
+export function Keyboard({
+  instrument,
+  onNote,
+}: {
+  instrument: string;
+  onNote: (midi: number, velocity: number, room: boolean) => (() => void) | undefined;
+}) {
+  const [velocity, setVelocity] = useState(74);
+  const [room, setRoom] = useState(true);
+  const held = useRef(new Map<number, () => void>());
+  const start = auditionStart(instrument);
+  const notes = Array.from({ length: 25 }, (_, i) => start + i);
+  const white = notes.filter((n) => !label(n).includes('♯'));
+  const black = notes.filter((n) => !white.includes(n));
+  const width = 100 / white.length;
+  function release(id: number) {
+    held.current.get(id)?.();
+    held.current.delete(id);
+  }
+  useEffect(() => {
+    const clear = () => {
+      for (const id of held.current.keys()) release(id);
+    };
+    window.addEventListener('blur', clear);
+    return () => {
+      clear();
+      window.removeEventListener('blur', clear);
+    };
+  }, [instrument]);
+  function press(id: number, note: number, pressure = 0) {
+    if (held.current.has(id)) return;
+    const end = onNote(note, pressure || velocity / 100, room);
+    if (end) held.current.set(id, end);
+  }
+  function key(n: number, dark: boolean) {
+    const left = (white.filter((w) => w < n).length - 0.31) * width;
+    return (
+      <button
+        key={n}
+        type="button"
+        className={dark ? 'key key-black' : 'key key-white'}
+        style={{ touchAction: 'none', ...(dark ? { left: left + '%', width: width * 0.62 + '%' } : {}) }}
+        aria-label={label(n)}
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          press(e.pointerId, n, e.pointerType === 'pen' ? e.pressure : 0);
+        }}
+        onLostPointerCapture={(e) => release(e.pointerId)}
+        onPointerCancel={(e) => release(e.pointerId)}
+        onPointerUp={(e) => release(e.pointerId)}
+        onKeyDown={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (!e.repeat) press(-n, n);
+          }
+        }}
+        onKeyUp={() => release(-n)}
+        onBlur={() => release(-n)}
+        onClick={(e) => {
+          if (!e.detail && !held.current.has(-n)) onNote(n, velocity / 100, room)?.();
+        }}
+      >
+        {!dark && n % 12 === 0 && <span className="key-label">{label(n)}</span>}
+      </button>
+    );
+  }
   return (
-    <div className={`keyboard ${disabled ? 'is-disabled' : ''}`} role="group" aria-label="Audition keys C4 to C6">
-      <div className="keyboard-whites">
-        {WHITE_NOTES.map((note) => (
-          <button
-            key={note}
-            type="button"
-            className="key key-white"
-            aria-label={`Note ${NOTE_LABELS[note] ?? note}`}
-            disabled={disabled}
-            onClick={(e) => {
-              if (e.detail === 0) onNote(note);
-            }}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              onNote(note);
-            }}
-          >
-            {NOTE_LABELS[note] && <span className="key-label">{NOTE_LABELS[note]}</span>}
-          </button>
-        ))}
+    <>
+      <div className="audition-controls">
+        <label>
+          Touch{' '}
+          <input
+            aria-label="Velocity"
+            type="range"
+            min="15"
+            max="100"
+            value={velocity}
+            onChange={(e) => setVelocity(Number(e.target.value))}
+          />{' '}
+          {velocity}%
+        </label>
+        <label>
+          <input type="checkbox" checked={room} onChange={(e) => setRoom(e.target.checked)} /> Room
+        </label>
       </div>
-      {BLACK_NOTES.map((note) => {
-        const whitesBefore = WHITE_NOTES.filter((w) => w < note).length;
-        const left = clamp(whitesBefore * whiteWidth - blackWidth / 2, 0, 100 - blackWidth);
-        return (
-          <button
-            key={note}
-            type="button"
-            className="key key-black"
-            style={{ left: `${left}%`, width: `${blackWidth}%` }}
-            aria-label={`Note ${note}`}
-            disabled={disabled}
-            onClick={(e) => {
-              if (e.detail === 0) onNote(note);
-            }}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              onNote(note);
-            }}
-          />
-        );
-      })}
-    </div>
+      <div className="keyboard" role="group" aria-label={label(start) + ' to ' + label(start + 24)}>
+        <div className="keyboard-whites">{white.map((n) => key(n, false))}</div>
+        {black.map((n) => key(n, true))}
+      </div>
+    </>
   );
 }

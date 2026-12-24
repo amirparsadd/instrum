@@ -146,12 +146,12 @@ function renderPanFlute(ctx: VoiceContext): void {
   const n = ctx.samples;
   const gate = ctx.gate;
 
-  const breath = clamp01(ctx.p('breath', 0.6));
-  const brightness = clamp01(ctx.p('brightness', 0.42) + 0.24 * (vel - 0.6) + art.brightAdd);
+  const breath = clamp01(ctx.p('breath', 0.44));
+  const brightness = clamp01(ctx.p('brightness', 0.26) + 0.24 * (vel - 0.6) + art.brightAdd);
   const vibDepth = clamp(ctx.p('vibratoDepth', 24), 0, 90);
   const vibRate = clamp(ctx.p('vibratoRate', 4.9), 3, 7);
   const attackParam = clamp(ctx.p('attack', 0.055), 0.008, 0.2);
-  const tube = clamp01(ctx.p('tube', 0.55));
+  const tube = clamp01(ctx.p('tube', 0.71));
 
   const attack = clamp(attackParam * art.attackMul, 0.004, 0.3);
   const releaseTau = Math.max(0.006, art.release / 4.5);
@@ -331,7 +331,7 @@ export const panFlute = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'How much breath air surrounds and precedes the tone',
     },
@@ -340,7 +340,7 @@ export const panFlute = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.42,
+      default: 0.26,
       step: 0.01,
       description: 'Warm and hollow (0) to open and projecting (1) upper partials',
     },
@@ -379,7 +379,7 @@ export const panFlute = defineInstrument({
       label: 'Tube Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Strength of the bamboo tube resonance and how hollowly the even partials are suppressed',
     },

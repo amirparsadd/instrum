@@ -64,10 +64,10 @@ function renderWobble(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const cutoffVar = clamp01(ctx.p('cutoff', 0.45));
-  const resonanceVar = clamp01(ctx.p('resonance', 0.55));
+  const cutoffVar = clamp01(ctx.p('cutoff', 0.61));
+  const resonanceVar = clamp01(ctx.p('resonance', 0.39));
   const rateVar = clamp01(ctx.p('rate', 0.5));
-  const driveVar = clamp01(ctx.p('drive', 0.55));
+  const driveVar = clamp01(ctx.p('drive', 0.71));
   const depthVar = clamp01(ctx.p('depth', 0.65));
   const subVar = clamp01(ctx.p('sub', 0.55));
   const grit = clamp01(ctx.p('grit', 0.25));
@@ -220,7 +220,7 @@ export const wobbleBass = defineInstrument({
       label: 'Base Cutoff',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'Centre frequency of the wobbling low-pass, from a dark rumble (0) to a bright, nasal sweep (1)',
     },
@@ -229,7 +229,7 @@ export const wobbleBass = defineInstrument({
       label: 'Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Amount of filter feedback at the cutoff; high values give the squelchy talking peak',
     },
@@ -247,7 +247,7 @@ export const wobbleBass = defineInstrument({
       label: 'Drive',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Saturation into the tanh drive stage: from clean and round to distorted and screaming',
     },

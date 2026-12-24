@@ -167,8 +167,8 @@ function renderAccordion(ctx: VoiceContext): void {
 
   const detune = clamp01(ctx.p('detune', 0.45));
   const brightnessIn = clamp01(ctx.p('brightness', 0.55));
-  const air = clamp01(ctx.p('air', 0.35));
-  const attackParam = clamp(ctx.p('attack', 0.06), 0.008, 0.3);
+  const air = clamp01(ctx.p('air', 0.19));
+  const attackParam = clamp(ctx.p('attack', 0.1), 0.008, 0.3);
   const tremolo = clamp01(ctx.p('tremolo', 0.15));
   const tone = clamp01(ctx.p('tone', 0.55));
   const octave = clamp01(ctx.p('octave', 0.2));
@@ -329,7 +329,7 @@ export const accordion = defineInstrument({
       label: 'Bellows Air',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Breathy air noise from the bellows and reed valves',
     },
@@ -338,7 +338,7 @@ export const accordion = defineInstrument({
       label: 'Attack',
       min: 0.01,
       max: 0.25,
-      default: 0.06,
+      default: 0.1,
       step: 0.005,
       unit: 's',
       description: 'How quickly the bellows bring the reeds up to pitch and level',

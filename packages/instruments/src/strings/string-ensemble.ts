@@ -358,8 +358,8 @@ function renderEnsemble(ctx: VoiceContext): void {
   const brightness = clamp01(ctx.p('brightness', 0.5));
   const ensemble = clamp01(ctx.p('ensemble', 0.6));
   const vibCents = clamp(ctx.p('vibratoDepth', 12), 0, 40);
-  const bowNoise = clamp01(ctx.p('bowNoise', 0.35));
-  const attackParam = clamp(ctx.p('attack', 0.12), 0.02, 0.4);
+  const bowNoise = clamp01(ctx.p('bowNoise', 0.19));
+  const attackParam = clamp(ctx.p('attack', 0.18), 0.02, 0.4);
   const width = clamp01(ctx.p('width', 0.75));
 
   if (art.pizz) {
@@ -522,7 +522,7 @@ export const stringEnsemble = defineInstrument({
       label: 'Bow Noise',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of collective bow-hair hiss and air around the section',
     },
@@ -531,7 +531,7 @@ export const stringEnsemble = defineInstrument({
       label: 'Attack / Response',
       min: 0.02,
       max: 0.4,
-      default: 0.12,
+      default: 0.18,
       step: 0.005,
       unit: 's',
       description: 'How quickly the section speaks — crisp, immediate bow onset (0.02 s) to a slow, blooming attack (0.4 s)',

@@ -314,9 +314,9 @@ function renderCajon(ctx: VoiceContext): void {
   const meta = VOICES[voice] ?? DEFAULT_VOICE;
 
   const pitch = Math.pow(2, (clamp(ctx.p('pitch', 1), 0.6, 1.7) - 1) * 1.2) * ctx.rng.range(.988, 1.012);
-  const snare = clamp01(ctx.p('snare', 0.6));
-  const body = clamp01(ctx.p('body', 0.55) + (vel - 0.6) * 0.2);
-  const decay = Math.pow(2, (clamp(ctx.p('decay', 1), 0.4, 1.8) - 1) * 1.4);
+  const snare = clamp01(ctx.p('snare', 0.44));
+  const body = clamp01(ctx.p('body', 0.39) + (vel - 0.6) * 0.2);
+  const decay = Math.pow(2, (clamp(ctx.p('decay', 0.81), 0.4, 1.8) - 1) * 1.4);
   const handNoise = clamp01(ctx.p('handNoise', 0.5));
   const wireBright = clamp01(ctx.p('wireBright', 0.55) + (vel - 0.6) * 0.25);
 
@@ -429,7 +429,7 @@ export const cajon = defineInstrument({
       label: 'Snare Wires',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'Amount of buzzing snare wires against the tapa in slaps and ghosts',
     },
@@ -438,7 +438,7 @@ export const cajon = defineInstrument({
       label: 'Box Body / Tone',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Woody resonance and mid-range presence of the box',
     },
@@ -447,7 +447,7 @@ export const cajon = defineInstrument({
       label: 'Decay',
       min: 0.4,
       max: 1.6,
-      default: 1.0,
+      default: 0.81,
       step: 0.01,
       description: 'How long bass thumps, tones and wire buzz ring',
     },

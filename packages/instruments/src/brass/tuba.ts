@@ -368,7 +368,7 @@ function renderTuba(ctx: VoiceContext): void {
   if (art.sat > 0) {
     for (let i = 0; i < needed; i++) tone[i] = shape(tone[i]!, art.sat);
   }
-  radiate(ctx, tone, pressure);
+  radiate(ctx, tone, pressure, 'lip');
   const fadeN = Math.min(needed, Math.floor(0.006 * sr));
   for (let i = 0; i < fadeN; i++) tone[needed - 1 - i]! *= i / fadeN;
 

@@ -168,8 +168,8 @@ function renderHarmonica(ctx: VoiceContext): void {
   const gate = ctx.gate;
 
   const brightness = clamp01(ctx.p('brightness', 0.5));
-  const driveParam = clamp01(ctx.p('drive', 0.4));
-  const breath = clamp01(ctx.p('breath', 0.35));
+  const driveParam = clamp01(ctx.p('drive', 0.56));
+  const breath = clamp01(ctx.p('breath', 0.19));
   const vibDepth = clamp01(ctx.p('vibratoDepth', 0.5));
   const vibRate = clamp(ctx.p('vibratoRate', 5.2), 2.5, 8);
   const attackParam = clamp(ctx.p('attack', 0.012), 0.0015, 0.1);
@@ -384,7 +384,7 @@ export const harmonica = defineInstrument({
       label: 'Reed Drive',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.56,
       step: 0.01,
       description: 'How hard the reed is pushed: adds brassy overdrive and growl',
     },
@@ -393,7 +393,7 @@ export const harmonica = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of breath noise and throat rasp around the reed',
     },

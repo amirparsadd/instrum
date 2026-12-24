@@ -245,10 +245,10 @@ function renderTaiko(ctx: VoiceContext): void {
   const meta = VOICES[voice] ?? DEFAULT_VOICE;
 
   const pitch = Math.pow(2, (clamp(ctx.p('pitch', 1), 0.6, 1.6) - 1) * 1.2);
-  const decay = Math.pow(2, (clamp(ctx.p('decay', 1), 0.4, 2) - 1) * 1.6);
-  const skinBright = clamp01(ctx.p('skinBright', 0.5));
+  const decay = Math.pow(2, (clamp(ctx.p('decay', 1.21), 0.4, 2) - 1) * 1.6);
+  const skinBright = clamp01(ctx.p('skinBright', 0.66));
   const stickAttack = clamp01(ctx.p('stickAttack', 0.6));
-  const resonance = clamp01(ctx.p('resonance', 0.6));
+  const resonance = clamp01(ctx.p('resonance', 0.76));
   const dynamics = clamp01(ctx.p('dynamics', 0.5));
 
   // Velocity interacts with the Dynamics variable: harder hits get brighter, woodier and louder.
@@ -427,7 +427,7 @@ export const taiko = defineInstrument({
       label: 'Skin Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'Energy in the upper shell and skin partials for more snap and presence',
     },
@@ -436,7 +436,7 @@ export const taiko = defineInstrument({
       label: 'Resonance Length',
       min: 0.5,
       max: 1.8,
-      default: 1.0,
+      default: 1.21,
       step: 0.01,
       description: 'How long the massive boom and rim rings sustain',
     },
@@ -454,7 +454,7 @@ export const taiko = defineInstrument({
       label: 'Shell / Air Resonance',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.76,
       step: 0.01,
       description: 'Sub-air cavity mode and barrel resonance that give the drum its enormity',
     },

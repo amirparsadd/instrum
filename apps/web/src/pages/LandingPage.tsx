@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { moods, styles } from '../../../../packages/cli/src/compose';
 import { CopyButton, Icon } from '../components/Icon';
 import { Keyboard } from '../components/Keyboard';
-import { playAudio, type PlaybackHandle } from '../lib/audio';
-import { listInstruments, listEnvironments, renderComposition } from '../lib/instrum';
+import { auditionKey, type PlaybackHandle } from '../lib/audio';
+import { listInstruments, listEnvironments } from '../lib/instrum';
 import { buildKeyboardNote, defaultInstrumentParams } from '../lib/patterns';
 import { downloadText } from '../lib/scripts';
 import { skillByName } from '../lib/skillData';
@@ -16,24 +16,21 @@ function MiniStudio() {
   const [index, setIndex] = useState(() => instruments.findIndex((i) => i.id === 'piano-grand'));
   const [active, setActive] = useState(false);
   const [error, setError] = useState('');
-  const handle = useRef<PlaybackHandle | null>(null);
+  const voices = useRef(new Set<PlaybackHandle>());
   const instrument = instruments[index] ?? instruments[0]!;
-  useEffect(() => () => handle.current?.stop(), []);
-  function audition(note: number) {
+  function stopKeys() { for (const voice of voices.current) voice.stop(); }
+  useEffect(() => stopKeys, []);
+  function audition(note: number, velocity: number, room: boolean) {
     try {
-      handle.current?.stop();
-      const input = buildKeyboardNote(instrument, defaultInstrumentParams(instrument), 'auto', note);
-      const audio = renderComposition(input, { sampleRate: 48000, tail: 0.05 });
-      handle.current = playAudio(audio, undefined, () => setActive(false));
-      setActive(true);
-      setError('');
-    } catch (e) {
-      setActive(false);
-      setError((e as Error).message);
-    }
+      const input = buildKeyboardNote(instrument, defaultInstrumentParams(instrument), 'auto', note, velocity, room);
+      return auditionKey(input, voices.current, (active, error) => {
+        setActive(active);
+        setError(error ?? '');
+      });
+    } catch (e) { setError(String(e)); }
   }
   function change(next: number) {
-    handle.current?.stop();
+    stopKeys();
     setActive(false);
     setError('');
     setIndex((next + instruments.length) % instruments.length);
@@ -81,11 +78,11 @@ function MiniStudio() {
           </div>
           <div className="speaker" aria-hidden="true" />
         </div>
-        <Keyboard onNote={audition} />
+        <Keyboard instrument={instrument.id} onNote={audition} />
       </div>
       <div className="caption">
         <span>
-          <i className={active ? 'lit' : ''} /> {error || 'Click the keys to play'}
+          <i className={active ? 'lit' : ''} /> {error || 'Hold a key to play'}
         </span>
         <a href={'#/studio?instrument=' + instrument.id}>Open in studio ↗</a>
       </div>

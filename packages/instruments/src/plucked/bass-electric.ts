@@ -252,11 +252,11 @@ function renderElectricBass(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const toneParam = clamp01(ctx.p('tone', 0.5));
+  const toneParam = clamp01(ctx.p('tone', 0.34));
   const driveParam = clamp01(ctx.p('drive', 0.18));
   const pickupParam = clamp01(ctx.p('pickup', 0.25));
   const sustain = clamp01(ctx.p('sustain', 0.55));
-  const dampingParam = clamp01(ctx.p('damping', 0.3));
+  const dampingParam = clamp01(ctx.p('damping', 0.46));
   const sub = clamp01(ctx.p('sub', 0.4));
 
   const f = clamp(ctx.frequency, 28, sr * 0.42);
@@ -440,7 +440,7 @@ export const bassElectric = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Overall brightness — fat and dark (0) to bright and articulate (1)',
     },
@@ -476,7 +476,7 @@ export const bassElectric = defineInstrument({
       label: 'String Damping',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.46,
       step: 0.01,
       description: 'High-frequency damping in the string — more damping is rounder and shorter',
     },

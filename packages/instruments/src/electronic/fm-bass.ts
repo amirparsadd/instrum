@@ -65,11 +65,11 @@ function renderBass(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   const ratio = clamp(ctx.p('ratio', 1), 0.5, 4);
-  const indexParam = clamp01(ctx.p('index', 0.5));
-  const decay = clamp01(ctx.p('decay', 0.45));
+  const indexParam = clamp01(ctx.p('index', 0.66));
+  const decay = clamp01(ctx.p('decay', 0.61));
   const drive = clamp01(ctx.p('drive', 0.35));
   const subLevel = clamp01(ctx.p('sub', 0.5));
-  const tone = clamp01(ctx.p('tone', 0.5));
+  const tone = clamp01(ctx.p('tone', 0.34));
 
   const nyq = sr * 0.5;
   const modFreq = f0 * ratio;
@@ -250,7 +250,7 @@ export const fmBass = defineInstrument({
       label: 'FM Index',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'How hard the modulator drives the carrier at the attack; decays quickly for that digital snap',
     },
@@ -259,7 +259,7 @@ export const fmBass = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'Length of the amplitude decay while the note is held',
     },
@@ -286,7 +286,7 @@ export const fmBass = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Low-pass cutoff on the FM carrier: from dark and muffled (0) to open and biting (1)',
     },

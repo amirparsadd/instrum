@@ -237,9 +237,9 @@ function renderLead(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? ARTICULATIONS.natural!;
 
-  const cutoff = clamp(ctx.p('cutoff', 2200), 120, 9000);
-  const resonance = clamp(ctx.p('resonance', 3.5), 0.5, 16);
-  const filterEnv = clamp01(ctx.p('filterEnv', 0.55));
+  const cutoff = clamp(ctx.p('cutoff', 2970), 120, 9000);
+  const resonance = clamp(ctx.p('resonance', 1.3), 0.5, 16);
+  const filterEnv = clamp01(ctx.p('filterEnv', 0.71));
   const decay = clamp(ctx.p('decay', 0.35), 0.04, 1.5);
   const detune = clamp(ctx.p('detune', 12), 0, 40);
   const subLevel = clamp01(ctx.p('subLevel', 0.35));
@@ -455,7 +455,7 @@ export const synthLead = defineInstrument({
       label: 'Cutoff',
       min: 150,
       max: 8000,
-      default: 2200,
+      default: 2970,
       step: 10,
       unit: 'Hz',
       description: 'Base low-pass frequency before the filter envelope opens it further',
@@ -465,7 +465,7 @@ export const synthLead = defineInstrument({
       label: 'Resonance',
       min: 0.5,
       max: 14,
-      default: 3.5,
+      default: 1.3,
       step: 0.1,
       description: 'Filter feedback — from round and polite to a sharp, singing resonant peak',
     },
@@ -474,7 +474,7 @@ export const synthLead = defineInstrument({
       label: 'Filter Envelope',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'How far the decaying envelope sweeps the filter open on each note',
     },

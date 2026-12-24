@@ -200,8 +200,8 @@ function renderClavinet(ctx: VoiceContext): void {
   const art = ARTICULATIONS[artId]!;
 
   const pickup = clamp01(ctx.p('pickup', 0.55));
-  const decayP = clamp01(ctx.p('decay', 0.45));
-  const dampingP = clamp01(ctx.p('damping', 0.45));
+  const decayP = clamp01(ctx.p('decay', 0.61));
+  const dampingP = clamp01(ctx.p('damping', 0.29));
   const drive = clamp01(ctx.p('drive', 0.25));
   const wah = clamp01(ctx.p('wah', 0.5));
   const tone = clamp01(ctx.p('tone', 0.6));
@@ -360,7 +360,7 @@ export const clavinet = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'String sustain before the note fades — tight snaps (0) to long ringing riffs (1)',
     },
@@ -369,7 +369,7 @@ export const clavinet = defineInstrument({
       label: 'Damping',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'High-frequency damping of the string — bright and wiry (0) to thumpy and dull (1)',
     },

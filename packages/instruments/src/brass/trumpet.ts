@@ -254,12 +254,12 @@ function renderTrumpet(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 40, sr * 0.4);
   const nyquist = sr * 0.5;
 
-  const brightness = clamp01(ctx.p('brightness', 0.6));
+  const brightness = clamp01(ctx.p('brightness', 0.44));
   const bloom = clamp01(ctx.p('bloom', 0.55));
   const breath = clamp01(ctx.p('breath', 0.35));
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 18), 0, 100);
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.5), 2.5, 9);
-  const bell = clamp01(ctx.p('bell', 0.5));
+  const bell = clamp01(ctx.p('bell', 0.34));
 
   // Velocity and the brightness control shape both tilt and the bloom amount.
   const effBright = clamp01(brightness + (vel - 0.6) * 0.38 + art.brightAdd);
@@ -430,7 +430,7 @@ function renderTrumpet(ctx: VoiceContext): void {
   if (art.sat > 0) {
     for (let i = 0; i < needed; i++) tone[i] = shape(tone[i]!, art.sat);
   }
-  radiate(ctx, tone, pressure);
+  radiate(ctx, tone, pressure, 'lip');
   const fadeN = Math.min(needed, Math.floor(0.006 * sr));
   for (let i = 0; i < fadeN; i++) tone[needed - 1 - i]! *= i / fadeN;
 
@@ -517,7 +517,7 @@ export const trumpet = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'Overall spectral tilt — warm and covered (0) to brilliant and cutting (1)',
     },
@@ -564,7 +564,7 @@ export const trumpet = defineInstrument({
       label: 'Bell Presence',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Strength of the bell resonance peaks around 2–3.5 kHz — from mellow to piercing',
     },

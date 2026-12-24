@@ -182,10 +182,20 @@ export interface MixOptions {
   length?: number;
 }
 
-/** Everything an instrument renderer receives for one note. */
+/** Performance state captured at the end of one gate. */
+export interface GestureState {
+  pressure?: number;
+  phase?: number;
+  vibrato?: number;
+}
+
 export interface VoiceContext {
+  /** Snapshot at the gate, shared only with the following event in this lane. */
+  readonly gesture?: GestureState;
+  readonly pedalDown?: boolean;
   /** Previous attack on this string, key, or melodic line. Negative gap means overlap, in seconds. */
   readonly previousNote?: {
+    gesture?: GestureState;
     note: number;
     gap: number;
     velocity: number;

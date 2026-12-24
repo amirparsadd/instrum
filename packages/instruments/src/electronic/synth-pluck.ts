@@ -164,10 +164,10 @@ function renderPluck(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? ARTICULATIONS.pluck;
 
-  const cutoff = clamp(ctx.p('cutoff', 1300), 200, 8000);
+  const cutoff = clamp(ctx.p('cutoff', 1750), 200, 8000);
   const resonance = clamp(ctx.p('resonance', 3.2), 0.5, 14);
-  const decay = clamp(ctx.p('decay', 0.3), 0.04, 1.0);
-  const filterEnv = clamp01(ctx.p('filterEnv', 0.55));
+  const decay = clamp(ctx.p('decay', 0.15), 0.04, 1.0);
+  const filterEnv = clamp01(ctx.p('filterEnv', 0.71));
   const detune = clamp(ctx.p('detune', 8), 0, 35);
   const width = clamp01(ctx.p('width', 0.5));
   const driveParam = clamp01(ctx.p('drive', 0.12));
@@ -412,7 +412,7 @@ export const synthPluck = defineInstrument({
       label: 'Cutoff',
       min: 200,
       max: 8000,
-      default: 1300,
+      default: 1750,
       step: 10,
       unit: 'Hz',
       description: 'Base low-pass frequency before the pluck envelope sweeps it open',
@@ -431,7 +431,7 @@ export const synthPluck = defineInstrument({
       label: 'Decay',
       min: 0.04,
       max: 1.0,
-      default: 0.3,
+      default: 0.15,
       step: 0.01,
       unit: 's',
       description: 'Length of the pluck — how slowly the amplitude and filter ring out',
@@ -441,7 +441,7 @@ export const synthPluck = defineInstrument({
       label: 'Filter Envelope',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'How far the fast filter envelope opens the cutoff at the attack',
     },

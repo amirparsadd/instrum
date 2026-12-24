@@ -117,6 +117,9 @@ export function renderString(c: VoiceContext, nylon: boolean): void {
   const nail = new Biquad(sr, 'bandpass', 2050 + 2400 * bright, 1.1);
   const fret = new Biquad(sr, 'bandpass', wound ? 1470 : 2680, 3.2);
   const scrape = new Biquad(sr, 'bandpass', wound ? 2750 : 4100, 2.4);
+  // Back plate motion lags the bridge and loads the top through the cavity.
+  const back = new Biquad(sr, 'bandpass', nylon ? 220 : 237, 9);
+  let backMotion = 0;
   const modes = top.map((hz, i) => new Biquad(sr, 'bandpass', hz, 14 + 2.6 * i));
   const rumble = new Biquad(sr, 'highpass', 67, 0.72);
   const noise = c.p('pickNoise');
@@ -169,7 +172,9 @@ export function renderString(c: VoiceContext, nylon: boolean): void {
       age < 0.1 ? rasp.process(delta) * Math.exp(-Math.max(0, age) / 0.018) * touch * (legato ? 0.17 : 1.7) : 0;
     const x = dry * 0.74 + delta * (0.16 + 0.31 * bright) + noise * contact * 1.73 + bark;
     let soundboard = 0;
-    for (const mode of modes) soundboard += mode.process(x);
+    for (const mode of modes) soundboard += mode.process(x - .08*body*backMotion);
+    backMotion = back.process(soundboard);
+    soundboard += .22*backMotion;
     c.work[i] = rumble.process(x + body * soundboard * 1.36) * Math.min(1, (len - 1 - i) / (0.008 * sr));
   }
   c.mix(c.work, { length: len, gain: 0.225 * v ** 1.25 * (bell ? (0.53 + 0.35 * coupling) : legato ? 0.72 + 0.22 * connected : 1) });

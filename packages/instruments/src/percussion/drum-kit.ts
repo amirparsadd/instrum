@@ -134,6 +134,7 @@ function kickLayer(
   const n = Math.min(maxN, Math.ceil(ring * sr));
   const buf = new Float32Array(n);
   const f0 = 47 * tune;
+  const frontHead = new Biquad(sr, 'bandpass', f0*rng.range(1.13,1.19), 5);
   // Starts high (beater) and settles on the shell fundamental; harder hits dig deeper.
   const depth = 1.0 + punch * 1.4 + 0.3 * vel;
   const swTau = 0.012 + 0.028 * (1 - punch);
@@ -153,6 +154,7 @@ function kickLayer(
     ph += (TAU * f0 * (1 + depth * sw)) / sr;
     const body = Math.sin(ph) + 0.17 * Math.sin(2 * ph) * sw * (0.5 + vel) + 0.05 * Math.sin(3 * ph) * sw * sw;
     let x = Math.tanh(body * 1.25 * e * (0.8 + 0.5 * vel)) * 0.92;
+    x += .18*frontHead.process(x);
     x += clickFilter.process(noise.next()) * ce * clickAmt;
     buf[i] = x * (i < attN ? i / attN : 1);
     e *= eD;
@@ -182,20 +184,26 @@ function snareLayer(
   // Shell modes drive the wires through the bottom head. Harder hits
   // increase head tension briefly before the skin relaxes.
   const modal = new ModalSynth(sr, 0.0006);
-  const bodyGain = 0.95 - 0.3 * tone;
+  const radius = rng.range(.06,.48);
+  const bodyGain = (0.95 - 0.3 * tone)*(1-.48*radius*radius);
   modal.add(181 * tune, 0.56 * bodyGain, 0.5, rng.range(0, TAU));
   modal.add(183.5 * tune, 0.2 * bodyGain, 0.34, rng.range(0, TAU));
-  modal.add(329 * tune, 0.3 * bodyGain, 0.3, rng.range(0, TAU));
-  modal.add(476 * tune, 0.16 * bodyGain, 0.2, rng.range(0, TAU));
+  modal.add(329 * tune, (.16+.48*radius) * bodyGain, 0.3, rng.range(0, TAU));
+  modal.add(476 * tune, (.08+.27*radius) * bodyGain, 0.2, rng.range(0, TAU));
   addInto(buf, modal.render(ring, { attack: 0.0006 }), 1);
 
   const shell = buf.slice();
+  const bottom = new Biquad(sr,'bandpass', 222*tune, 7);
+  let response = 0;
   let position = 0;
   let tension = .047 * vel ** 2;
   const relax = Math.exp(-1 / (.019 * sr));
   for (let i=0; i<n; i++) {
     const j = Math.floor(position);
     buf[i] = j+1 < n ? shell[j]! + (shell[j+1]! - shell[j]!) * (position-j) : 0;
+    response = bottom.process(buf[i] + .16*response);
+    shell[i] = response;
+    buf[i] += .23*response;
     position += 1 + tension;
     tension *= relax;
   }
@@ -348,7 +356,8 @@ function tomLayer(
   let e3 = 1;
   let es = 1;
   let ph = 0;
-  const hi = 0.3 + 0.95 * vel;
+  const bottomHead = new Biquad(sr, 'bandpass', f0*1.14, 6);
+  const hi = (0.3 + 0.95 * vel)*rng.range(.82,1.22);
   for (let i = 0; i < n; i++) {
     ph += (TAU * f0 * (1 + depth * sw)) / sr;
     const body =
@@ -358,6 +367,7 @@ function tomLayer(
       0.06 * hi * Math.sin(ph * 2.296) * e3;
     let x = Math.tanh(body * (1.0 + 0.4 * vel)) * 0.9 + stick.process(noise.next()) * es * stickAmt;
     buf[i] = x * (i < attN ? i / attN : 1);
+    buf[i] += .2*bottomHead.process(buf[i]);
     sw *= swD;
     e1 *= e1D;
     e2 *= e2D;
@@ -503,7 +513,7 @@ function renderKit(ctx: VoiceContext): void {
 
   const tune = clamp(ctx.p('tune', 1), 0.5, 2);
   const kickDecay = clamp01(ctx.p('kickDecay', 0.42));
-  const snareTone = clamp01(ctx.p('snareTone', 0.55));
+  const snareTone = clamp01(ctx.p('snareTone', 0.39));
   const cymBright = clamp01(ctx.p('cymbalBright', 0.55));
   const room = clamp01(ctx.p('room', 0.32));
   const punch = clamp01(ctx.p('punch', 0.55));
@@ -670,7 +680,7 @@ export const drumKit = defineInstrument({
       label: 'Snare Wires & Tone',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Balance of snare-wire sizzle and shell body; higher is brighter and more wired',
     },

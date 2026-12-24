@@ -169,9 +169,9 @@ function renderTheremin(ctx: VoiceContext): void {
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.4), 3, 8);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 22), 0, 100);
   const portamento = clamp(ctx.p('portamento', 0.22), 0, 0.8);
-  const timbreParam = clamp01(ctx.p('timbre', 0.4));
-  const breath = clamp01(ctx.p('breath', 0.3));
-  const body = clamp01(ctx.p('body', 0.45));
+  const timbreParam = clamp01(ctx.p('timbre', 0.24));
+  const breath = clamp01(ctx.p('breath', 0.14));
+  const body = clamp01(ctx.p('body', 0.29));
 
   const samples = ctx.samples;
   const gateSec = Math.max(0, ctx.gate);
@@ -439,7 +439,7 @@ export const theremin = defineInstrument({
       label: 'Timbre',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Brightness and harmonic richness — from a pure whistle to a reedy, vocal harmonic tone',
     },
@@ -448,7 +448,7 @@ export const theremin = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.14,
       step: 0.01,
       description: 'Amount of breathy band-passed air noise around the voice',
     },
@@ -457,7 +457,7 @@ export const theremin = defineInstrument({
       label: 'Body Formant',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Mix of the three vocal formant resonances that give the theremin its singing body — from raw whistle (0) to open vowel (1)',
     },

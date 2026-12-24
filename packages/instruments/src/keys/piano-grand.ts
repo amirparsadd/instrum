@@ -197,6 +197,7 @@ function renderPiano(ctx: VoiceContext): void {
       }
       ctx.mix(ctx.work,{offset,length,gain:strength*hammerAmt,pan:centerPan*.6});
     };
+    if (ctx.pedalDown) transient(.013, .21 * velGain, true);
     transient(0, .81 * velGain * art.hammerMul, false);
     // The bottoming key follows hammer escapement sooner for a fast stroke.
     transient(.006 + .011 * (1-vel), .34 * velGain * art.hammerMul, true);

@@ -6,20 +6,26 @@ import { connection } from '../air-column';
 export function bowStroke(ctx: VoiceContext, left: Float32Array, right: Float32Array) {
   const sr = ctx.sampleRate;
   const carry = connection(ctx);
-  const pivot = Math.max(350, Math.min(2800, ctx.frequency*3));
-  const l = new Biquad(sr,'lowpass',pivot,.63);
-  const r = new Biquad(sr,'lowpass',pivot,.63);
-  const close = Math.exp(-1/(sr*.037));
-  let pressure = .68*carry;
-  const strike = 1-Math.exp(-1/(sr*(.048-.033*ctx.velocity)));
-  for(let i=0;i<left.length;i++){
-    const t=i/sr;
-    const target=.72+.43*ctx.velocity-.18*Math.min(1,t/ctx.gate);
-    if(t<ctx.gate) pressure+=(target-pressure)*strike;
-    else pressure*=close;
-    const a=l.process(left[i]), b=r.process(right[i]);
-    const bite=.55 + .52*pressure;
-    left[i]=a+(left[i]-a)*bite;
-    right[i]=b+(right[i]-b)*bite;
+  const pivot = Math.max(350, Math.min(2800, ctx.frequency * 3));
+  const l = new Biquad(sr, 'lowpass', pivot, 0.63);
+  const r = new Biquad(sr, 'lowpass', pivot, 0.63);
+  const close = Math.exp(-1 / (sr * 0.037));
+  let pressure = (ctx.previousNote?.gesture?.pressure ?? 0.68) * carry;
+  const friction = new Biquad(sr, 'lowpass', 32, 0.7);
+  const drag = new Biquad(sr, 'bandpass', 1700, 1.3);
+  const strike = 1 - Math.exp(-1 / (sr * (0.048 - 0.033 * ctx.velocity)));
+  for (let i = 0; i < left.length; i++) {
+    const t = i / sr;
+    const rough = ctx.rng.range(-1, 1);
+    const target = 0.72 + friction.process(rough) * 1.6 + 0.43 * ctx.velocity - 0.18 * Math.min(1, t / ctx.gate);
+    if (t < ctx.gate) pressure += (target - pressure) * strike;
+    else pressure *= close;
+    const a = l.process(left[i]),
+      b = r.process(right[i]);
+    if (ctx.gesture && i === Math.floor(ctx.gate * sr)) ctx.gesture.pressure = pressure;
+    const slip = drag.process(rough) * pressure * Math.abs(left[i] - a) * 0.12;
+    const bite = 0.55 + 0.52 * pressure;
+    left[i] = a + (left[i] - a) * bite + slip;
+    right[i] = b + (right[i] - b) * bite + slip;
   }
 }

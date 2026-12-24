@@ -65,9 +65,9 @@ function renderKeys(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const tineVar = clamp01(ctx.p('tine', 0.5));
+  const tineVar = clamp01(ctx.p('tine', 0.66));
   const decay = clamp01(ctx.p('decay', 0.55));
-  const tone = clamp01(ctx.p('tone', 0.55));
+  const tone = clamp01(ctx.p('tone', 0.71));
   const detune = clamp01(ctx.p('detune', 0.3));
   const click = clamp01(ctx.p('click', 0.35));
   const bellVar = clamp01(ctx.p('bell', 0.35));
@@ -297,7 +297,7 @@ export const fmKeys = defineInstrument({
       label: 'Tine Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'How hard the high 14:1 tine is modulated: from soft and rounded to bright, glassy and bell-like',
     },
@@ -315,7 +315,7 @@ export const fmKeys = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Low-pass cutoff and body modulation depth: dark and mellow (0) to open and brilliant (1)',
     },

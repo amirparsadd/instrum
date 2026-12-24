@@ -166,13 +166,13 @@ function renderBassoon(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // ---- variables -----------------------------------------------------------
-  const reed = clamp01(ctx.p('reed', 0.65) + art.reedAdd);
+  const reed = clamp01(ctx.p('reed', 0.49) + art.reedAdd);
   const body = clamp01(ctx.p('body', 0.6));
-  const breath = clamp01(ctx.p('breath', 0.3));
+  const breath = clamp01(ctx.p('breath', 0.14));
   const attackParam = clamp(ctx.p('attack', 0.035), 0.006, 0.15);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 8), 0, 45);
   const vibratoRate = clamp(ctx.p('vibratoRate', 4.8) + art.vibratoRateAdd, 3.5, 7.5);
-  const brightness = clamp01(ctx.p('brightness', 0.45) + (vel - 0.6) * 0.22 + art.brightnessAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.29) + (vel - 0.6) * 0.22 + art.brightnessAdd);
 
   const f = clamp(ctx.frequency, 45, sr * 0.28);
   const nyq = sr * 0.5;
@@ -287,7 +287,7 @@ function renderBassoon(ctx: VoiceContext): void {
   const velGain = (0.17 + 0.83 * Math.pow(vel, 1.2)) * art.gainMul;
   const noiseGain = (0.03 + 0.25 * breath) * art.breathMul * (0.42 + 0.58 * vel);
   const pan = clamp((ctx.note - 48) / 200, -0.16, 0.16);
-  radiate(ctx, buf, pressure);
+  radiate(ctx, buf, pressure, 'reed');
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }
@@ -351,7 +351,7 @@ export const bassoon = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Upper-harmonic and 2.4 kHz buzz energy — dark, chocolatey bassoon (0) to bright and reedy (1)',
     },
@@ -360,7 +360,7 @@ export const bassoon = defineInstrument({
       label: 'Reed / Formant',
       min: 0,
       max: 1,
-      default: 0.65,
+      default: 0.49,
       step: 0.01,
       description: 'Strength of the double-reed formants (480 Hz hoot, 1.05 kHz nasal peak) — smooth to honky',
     },
@@ -378,7 +378,7 @@ export const bassoon = defineInstrument({
       label: 'Breath Noise',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.14,
       step: 0.01,
       description: 'Air noise and the woody tongue chiff at the start of each note',
     },

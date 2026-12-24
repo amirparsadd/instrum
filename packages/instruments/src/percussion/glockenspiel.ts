@@ -128,9 +128,9 @@ function renderGlockenspiel(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const hardness = clamp01(ctx.p('hardness', 0.55));
-  const decay = clamp01(ctx.p('decay', 0.5));
-  const shimmer = clamp01(ctx.p('shimmer', 0.3));
+  const hardness = clamp01(ctx.p('hardness', 0.71));
+  const decay = clamp01(ctx.p('decay', 0.66));
+  const shimmer = clamp01(ctx.p('shimmer', 0.14));
   const mallet = clamp01(ctx.p('mallet', 0.4));
   const partials = clamp01(ctx.p('partials', 0.55));
   const width = clamp01(ctx.p('width', 0.5));
@@ -297,7 +297,7 @@ export const glockenspiel = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.71,
       step: 0.01,
       description: 'Plastic-to-brass mallet hardness: more upper bar partials and a sharper strike',
     },
@@ -306,7 +306,7 @@ export const glockenspiel = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'How long the steel bars ring',
     },
@@ -315,7 +315,7 @@ export const glockenspiel = defineInstrument({
       label: 'Shimmer',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.14,
       step: 0.01,
       description: 'Detune and level of the chorus bar layer — from pure to twinkling beating',
     },

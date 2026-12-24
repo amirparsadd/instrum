@@ -123,8 +123,8 @@ function renderChoir(ctx: VoiceContext): void {
   const width = clamp01(ctx.p('width', 0.72));
   const vibRate = clamp(ctx.p('vibratoRate', 5.2), 3.5, 7.5);
   const vibDepthCents = clamp(ctx.p('vibratoDepth', 16), 0, 45);
-  const breath = clamp01(ctx.p('breath', 0.35));
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.6) * 0.22 + art.bright);
+  const breath = clamp01(ctx.p('breath', 0.19));
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.6) * 0.22 + art.bright);
 
   const f0 = clamp(ctx.frequency, 55, 1500);
   const samples = ctx.samples;
@@ -244,11 +244,13 @@ function renderChoir(ctx: VoiceContext): void {
       const source = oscSaw(phase, inc);
       const soft = rounding.process(source);
       const saw = soft + (source-soft) * e * (.2 + .6*vel);
-      if (previous && previous !== art && i % 16 === 0 && t <= transition + 16/sr) {
+      if (i % 64 === 0) {
+        const jaw = 1+.018*Math.sin(TAU*driftRate*t+driftPhase)-.055*(1-e);
+        const from = previous ?? art;
         const blend = carry * (1-smoothstep(0,transition,t));
-        bp1.set('bandpass', f1 + (previous.f[0]*tract-f1)*blend,6.5);
-        bp2.set('bandpass', f2 + (previous.f[1]*tract-f2)*blend,8.5);
-        bp3.set('bandpass', f3 + (previous.f[2]*tract-f3)*blend,10.5);
+        bp1.set('bandpass', (f1 + (from.f[0]*tract-f1)*blend)*jaw,6.5);
+        bp2.set('bandpass', (f2 + (from.f[1]*tract-f2)*blend)*(1.5-.5*jaw),8.5);
+        bp3.set('bandpass', f3 + (from.f[2]*tract-f3)*blend,10.5);
       }
       phase += inc;
       if (phase >= 1) phase -= 1;
@@ -295,6 +297,8 @@ function renderChoir(ctx: VoiceContext): void {
         e = nLevelAtGate * Math.exp(-(t - gate) / nRelTau);
         if (e < 1e-5) break;
       }
+      // A detached vowel opens through a short aspirated consonant.
+      if (t < .072) e += .52*(1-carry)*Math.sin(Math.PI*t/.072)**2;
       const l = hpL.process(bpL.process(nzL.next()));
       const r = hpR.process(bpR.process(nzR.next()));
       const level = e * noiseLevel;
@@ -414,7 +418,7 @@ export const choir = defineInstrument({
       label: 'Breath',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of airy breath noise and soft "h" onset blended into the choir',
     },
@@ -423,7 +427,7 @@ export const choir = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Vowel colour — dark and rounded (0) to bright, soaring upper formants (1)',
     },

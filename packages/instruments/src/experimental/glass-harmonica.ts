@@ -125,11 +125,11 @@ function renderGlass(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
 
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.55) * 0.3 + art.brightAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.55) * 0.3 + art.brightAdd);
   const beating = clamp01(ctx.p('beating', 0.4));
-  const shimmer = clamp01(ctx.p('shimmer', 0.35));
+  const shimmer = clamp01(ctx.p('shimmer', 0.19));
   const sustain = clamp01(ctx.p('sustain', 0.6));
-  const attackAmt = clamp01(ctx.p('attack', 0.35));
+  const attackAmt = clamp01(ctx.p('attack', 0.19));
   const width = clamp01(ctx.p('width', 0.65));
 
   const f = clamp(ctx.frequency, 70, sr * 0.085);
@@ -373,7 +373,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Delicate upper-partial content — almost pure sine (0) to glassy, sparkling harmonics (1)',
     },
@@ -391,7 +391,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Shimmer',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Tremolo depth and sparkle on the upper partials, plus a touch of extra beating',
     },
@@ -409,7 +409,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Swell Time',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Friction swell length — from a quick finger start (0) to a slow emerging tone (1)',
     },

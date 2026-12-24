@@ -203,12 +203,12 @@ function renderBass(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? ARTICULATIONS.acid;
 
-  const cutoff = clamp(ctx.p('cutoff', 420), 60, 4000);
+  const cutoff = clamp(ctx.p('cutoff', 275), 60, 4000);
   const resonance = clamp(ctx.p('resonance', 5), 0.5, 12);
-  const filterEnv = clamp01(ctx.p('filterEnv', 0.6));
+  const filterEnv = clamp01(ctx.p('filterEnv', 0.44));
   const decay = clamp(ctx.p('decay', 0.28), 0.04, 1.2);
   const subLevel = clamp01(ctx.p('subLevel', 0.5));
-  const driveParam = clamp01(ctx.p('drive', 0.25));
+  const driveParam = clamp01(ctx.p('drive', 0.41));
   const glideTime = clamp(ctx.p('glideTime', 0.08), 0, 0.5);
 
   const samples = ctx.samples;
@@ -402,7 +402,7 @@ export const synthBass = defineInstrument({
       label: 'Cutoff',
       min: 80,
       max: 3500,
-      default: 420,
+      default: 275,
       step: 5,
       unit: 'Hz',
       description: 'Base low-pass frequency — the starting point the filter envelope sweeps up from',
@@ -421,7 +421,7 @@ export const synthBass = defineInstrument({
       label: 'Filter Envelope',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'How far the envelope opens the filter on the attack of each note',
     },
@@ -449,7 +449,7 @@ export const synthBass = defineInstrument({
       label: 'Drive',
       min: 0,
       max: 1,
-      default: 0.25,
+      default: 0.41,
       step: 0.01,
       description: 'Pre-filter overdrive — thickens and grinds the oscillators before the filter',
     },

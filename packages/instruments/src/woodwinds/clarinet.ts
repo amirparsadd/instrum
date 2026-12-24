@@ -167,12 +167,12 @@ function renderClarinet(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // ---- variables -----------------------------------------------------------
-  const breath = clamp01(ctx.p('breath', 0.25));
-  const hollowness = clamp01(ctx.p('hollowness', 0.78));
+  const breath = clamp01(ctx.p('breath', 0.09));
+  const hollowness = clamp01(ctx.p('hollowness', 0.94));
   const attackParam = clamp(ctx.p('attack', 0.035), 0.006, 0.15);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 11), 0, 50);
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.0) + art.vibratoRateAdd, 3.5, 8);
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.6) * 0.22 + art.brightnessAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.6) * 0.22 + art.brightnessAdd);
 
   const f = clamp(ctx.frequency, 70, sr * 0.3);
   const nyq = sr * 0.5;
@@ -295,7 +295,7 @@ function renderClarinet(ctx: VoiceContext): void {
   const velGain = (0.16 + 0.84 * Math.pow(vel, 1.22)) * art.gainMul;
   const noiseGain = (0.025 + 0.24 * breath) * art.breathMul * (0.42 + 0.58 * vel);
   const pan = clamp((ctx.note - 58) / 200, -0.14, 0.14);
-  radiate(ctx, buf, pressure);
+  radiate(ctx, buf, pressure, 'reed');
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }
@@ -359,7 +359,7 @@ export const clarinet = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Upper-harmonic energy — dark chocolate chalumeau (0) to bright, penetrating clarion (1)',
     },
@@ -368,7 +368,7 @@ export const clarinet = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.25,
+      default: 0.09,
       step: 0.01,
       description: 'Amount of air noise and tongue chiff around the reed tone',
     },
@@ -377,7 +377,7 @@ export const clarinet = defineInstrument({
       label: 'Hollowness / Register Blend',
       min: 0,
       max: 1,
-      default: 0.78,
+      default: 0.94,
       step: 0.01,
       description: 'Odd-harmonic purity — from a full, reedy even+odd spectrum (0) to a hollow, cylindrical clarinet (1)',
     },

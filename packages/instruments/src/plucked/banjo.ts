@@ -191,8 +191,8 @@ function renderBanjo(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const brightness = clamp01(ctx.p('brightness', 0.65));
-  const decayParam = clamp01(ctx.p('decay', 0.45));
+  const brightness = clamp01(ctx.p('brightness', 0.49));
+  const decayParam = clamp01(ctx.p('decay', 0.29));
   const pickNoise = clamp01(ctx.p('pickNoise', 0.5));
   const metallic = clamp01(ctx.p('metallic', 0.55));
   const body = clamp01(ctx.p('body', 0.5));
@@ -370,7 +370,7 @@ export const banjo = defineInstrument({
       label: 'Head Tension / Brightness',
       min: 0,
       max: 1,
-      default: 0.65,
+      default: 0.49,
       step: 0.01,
       description: 'Head tightness and pluck brightness — loose and plunky (0) to tight and cutting (1)',
     },
@@ -379,7 +379,7 @@ export const banjo = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'How long the string and head ring before fading — short and snappy (0) to lingering (1)',
     },

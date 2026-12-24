@@ -163,9 +163,9 @@ function renderTimpani(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const hardness = clamp01(ctx.p('hardness', 0.5));
-  const sustain = clamp01(ctx.p('sustain', 0.55));
-  const resonance = clamp01(ctx.p('resonance', 0.55));
+  const hardness = clamp01(ctx.p('hardness', 0.66));
+  const sustain = clamp01(ctx.p('sustain', 0.39));
+  const resonance = clamp01(ctx.p('resonance', 0.39));
   const mallet = clamp01(ctx.p('mallet', 0.45));
   const glide = clamp01(ctx.p('glide', 0.35));
   const width = clamp01(ctx.p('width', 0.45));
@@ -384,7 +384,7 @@ export const timpani = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'Felt-to-wood mallet hardness: higher modes and a sharper strike',
     },
@@ -393,7 +393,7 @@ export const timpani = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'How long the head and kettle ring after the stroke',
     },
@@ -402,7 +402,7 @@ export const timpani = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Deep air boom, low-shelf body weight and extra principal-tone ring',
     },

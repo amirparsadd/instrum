@@ -198,9 +198,9 @@ function renderShamisen(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // Every declared variable is read on every render (per-note overrides).
-  const sawari = clamp01(ctx.p('sawari', 0.45));
-  const brightnessVar = clamp01(ctx.p('brightness', 0.6));
-  const decayVar = clamp01(ctx.p('decay', 0.42));
+  const sawari = clamp01(ctx.p('sawari', 0.29));
+  const brightnessVar = clamp01(ctx.p('brightness', 0.76));
+  const decayVar = clamp01(ctx.p('decay', 0.58));
   const body = clamp01(ctx.p('body', 0.6));
   const attackAmt = clamp01(ctx.p('attack', 0.55));
   const dampVar = clamp01(ctx.p('damping', 0.5));
@@ -330,7 +330,7 @@ export const shamisen = defineInstrument({
       label: 'Sawari Buzz',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Amount of buzzing rattle at the nut — clean string (0) to heavy sawari (1)',
     },
@@ -339,7 +339,7 @@ export const shamisen = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.76,
       step: 0.01,
       description: 'String and plectrum brightness — dark and woody (0) to cutting and sharp (1)',
     },
@@ -348,7 +348,7 @@ export const shamisen = defineInstrument({
       label: 'String Decay',
       min: 0,
       max: 1,
-      default: 0.42,
+      default: 0.58,
       step: 0.01,
       description: 'Length of the string ring — tight and staccato (0) to longer and fuller (1)',
     },

@@ -185,8 +185,8 @@ function renderCelesta(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   const hardness = clamp01(ctx.p('hardness', 0.45));
-  const decayP = clamp01(ctx.p('decay', 0.5));
-  const resonator = clamp01(ctx.p('resonator', 0.5));
+  const decayP = clamp01(ctx.p('decay', 0.66));
+  const resonator = clamp01(ctx.p('resonator', 0.66));
   const detune = clamp01(ctx.p('detune', 0.25));
   const hammer = clamp01(ctx.p('hammer', 0.35));
   const width = clamp01(ctx.p('width', 0.5));
@@ -302,7 +302,7 @@ export const celesta = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'How long the bars ring — short chime (0) to long bell-like tail (1)',
     },
@@ -311,7 +311,7 @@ export const celesta = defineInstrument({
       label: 'Resonator',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'Warmth of the tuned wooden resonator under each bar',
     },

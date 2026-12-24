@@ -162,11 +162,11 @@ function renderShakuhachi(ctx: VoiceContext): void {
   const n = ctx.samples;
   const gate = ctx.gate;
 
-  const breath = clamp01(ctx.p('breath', 0.55));
-  const brightness = clamp01(ctx.p('brightness', 0.48) + 0.24 * (vel - 0.6) + art.brightAdd);
+  const breath = clamp01(ctx.p('breath', 0.39));
+  const brightness = clamp01(ctx.p('brightness', 0.32) + 0.24 * (vel - 0.6) + art.brightAdd);
   const vibDepth = clamp(ctx.p('vibratoDepth', 34), 0, 120);
   const vibRate = clamp(ctx.p('vibratoRate', 4.6), 2.5, 7.5);
-  const resonance = clamp01(ctx.p('resonance', 0.55));
+  const resonance = clamp01(ctx.p('resonance', 0.39));
   const attackParam = clamp(ctx.p('attack', 0.05), 0.008, 0.22);
 
   const attack = clamp(attackParam * art.attackMul, 0.004, 0.36);
@@ -322,7 +322,7 @@ export const shakuhachi = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Amount of blowing air noise around the tone',
     },
@@ -331,7 +331,7 @@ export const shakuhachi = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.48,
+      default: 0.32,
       step: 0.01,
       description: 'Dark, covered tone (0) to open, bright and edgy (1)',
     },
@@ -360,7 +360,7 @@ export const shakuhachi = defineInstrument({
       label: 'Bamboo Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Strength of the bamboo bore resonances and low air body',
     },

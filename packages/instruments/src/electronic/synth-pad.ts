@@ -179,7 +179,7 @@ function renderPad(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? ARTICULATIONS.warm;
 
   const cutoff = clamp(ctx.p('cutoff', 1100), 100, 6000);
-  const detune = clamp(ctx.p('detune', 14), 0, 40);
+  const detune = clamp(ctx.p('detune', 20.5), 0, 40);
   const movement = clamp01(ctx.p('movement', 0.45));
   const attackParam = clamp(ctx.p('attack', 0.65), 0.05, 3);
   const releaseParam = clamp(ctx.p('release', 1.8), 0.2, 4.5);
@@ -484,7 +484,7 @@ export const synthPad = defineInstrument({
       label: 'Detune',
       min: 0,
       max: 40,
-      default: 14,
+      default: 20.5,
       step: 0.5,
       unit: 'cents',
       description: 'Spread of the supersaw voice stack — from tight and focused to wide and chorused',

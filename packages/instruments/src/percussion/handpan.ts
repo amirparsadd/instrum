@@ -149,8 +149,8 @@ function renderHandpan(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const brightness = clamp01(ctx.p('brightness', 0.5));
-  const sustain = clamp01(ctx.p('sustain', 0.55));
+  const brightness = clamp01(ctx.p('brightness', 0.34));
+  const sustain = clamp01(ctx.p('sustain', 0.39));
   const beating = clamp01(ctx.p('beating', 0.45));
   const overtone = clamp01(ctx.p('overtone', 0.5));
   const slap = clamp01(ctx.p('slap', 0.45));
@@ -346,7 +346,7 @@ export const handpan = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Attack hardness and energy in the upper steel-tongue partials',
     },
@@ -355,7 +355,7 @@ export const handpan = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'How long the tongues ring after the strike',
     },

@@ -241,12 +241,12 @@ function renderTrombone(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 35, sr * 0.4);
   const nyquist = sr * 0.5;
 
-  const brightness = clamp01(ctx.p('brightness', 0.5));
+  const brightness = clamp01(ctx.p('brightness', 0.34));
   const bloom = clamp01(ctx.p('bloom', 0.62));
-  const breath = clamp01(ctx.p('breath', 0.3));
+  const breath = clamp01(ctx.p('breath', 0.14));
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 16), 0, 100);
   const vibratoRate = clamp(ctx.p('vibratoRate', 4.8), 2.5, 9);
-  const body = clamp01(ctx.p('body', 0.62));
+  const body = clamp01(ctx.p('body', 0.78));
 
   const effBright = clamp01(brightness + (vel - 0.6) * 0.36 + art.brightAdd);
   const slopeDark = 2.75 - 0.7 * effBright + (1 - body) * 0.12;
@@ -433,7 +433,7 @@ function renderTrombone(ctx: VoiceContext): void {
   if (art.sat > 0) {
     for (let i = 0; i < needed; i++) tone[i] = shape(tone[i]!, art.sat);
   }
-  radiate(ctx, tone, pressure);
+  radiate(ctx, tone, pressure, 'lip');
   const fadeN = Math.min(needed, Math.floor(0.006 * sr));
   for (let i = 0; i < fadeN; i++) tone[needed - 1 - i]! *= i / fadeN;
 
@@ -517,7 +517,7 @@ export const trombone = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Spectral tilt — dark, mellow low brass (0) to a bright brassy shout (1)',
     },
@@ -535,7 +535,7 @@ export const trombone = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.14,
       step: 0.01,
       description: 'Air noise in the attack and the steady breath bed',
     },
@@ -564,7 +564,7 @@ export const trombone = defineInstrument({
       label: 'Low Body',
       min: 0,
       max: 1,
-      default: 0.62,
+      default: 0.78,
       step: 0.01,
       description: 'Warmth and weight of the 300–650 Hz body resonance',
     },

@@ -157,9 +157,9 @@ function renderRecorder(ctx: VoiceContext): void {
   const n = ctx.samples;
   const gate = ctx.gate;
 
-  const breath = clamp01(ctx.p('breath', 0.4));
-  const chiff = clamp01(ctx.p('chiff', 0.5));
-  const brightness = clamp01(ctx.p('brightness', 0.45) + 0.24 * (vel - 0.6) + art.brightAdd);
+  const breath = clamp01(ctx.p('breath', 0.24));
+  const chiff = clamp01(ctx.p('chiff', 0.34));
+  const brightness = clamp01(ctx.p('brightness', 0.29) + 0.24 * (vel - 0.6) + art.brightAdd);
   const vibDepth = clamp(ctx.p('vibratoDepth', 20), 0, 60);
   const vibRate = clamp(ctx.p('vibratoRate', 5.2), 3, 8.5);
   const attackParam = clamp(ctx.p('attack', 0.02), 0.003, 0.1);
@@ -330,7 +330,7 @@ export const recorder = defineInstrument({
       label: 'Breath Noise',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Amount of air noise around the tone',
     },
@@ -339,7 +339,7 @@ export const recorder = defineInstrument({
       label: 'Chiff',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Strength of the short noisy burst at the start of each tongued note',
     },
@@ -348,7 +348,7 @@ export const recorder = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Soft and hollow (0) to bright and reedy (1) upper harmonics',
     },

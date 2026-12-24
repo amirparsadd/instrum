@@ -225,8 +225,8 @@ function renderHorn(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 35, sr * 0.4);
   const nyquist = sr * 0.5;
 
-  const brightness = clamp01(ctx.p('brightness', 0.42));
-  const breath = clamp01(ctx.p('breath', 0.28));
+  const brightness = clamp01(ctx.p('brightness', 0.26));
+  const breath = clamp01(ctx.p('breath', 0.12));
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 14), 0, 100);
   const vibratoRate = clamp(ctx.p('vibratoRate', 4.6), 2.5, 9);
   const bloom = clamp01(ctx.p('bloom', 0.55));
@@ -390,7 +390,7 @@ function renderHorn(ctx: VoiceContext): void {
   if (art.sat > 0) {
     for (let i = 0; i < needed; i++) tone[i] = shape(tone[i]!, art.sat);
   }
-  radiate(ctx, tone, pressure);
+  radiate(ctx, tone, pressure, 'lip');
   const fadeN = Math.min(needed, Math.floor(0.006 * sr));
   for (let i = 0; i < fadeN; i++) tone[needed - 1 - i]! *= i / fadeN;
 
@@ -472,7 +472,7 @@ export const frenchHorn = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.42,
+      default: 0.26,
       step: 0.01,
       description: 'Spectral tilt — veiled and dark (0) to open and brassy (1)',
     },
@@ -481,7 +481,7 @@ export const frenchHorn = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.28,
+      default: 0.12,
       step: 0.01,
       description: 'Air noise at the attack and the gentle breath bed under the tone',
     },

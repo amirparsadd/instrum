@@ -124,9 +124,9 @@ function renderBowl(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const sustain = clamp01(ctx.p('sustain', 0.6));
   const beating = clamp01(ctx.p('beating', 0.45));
-  const brightness = clamp01(ctx.p('brightness', 0.5) + (vel - 0.55) * 0.28 + art.brightAdd);
-  const overtone = clamp01(ctx.p('partials', 0.5));
-  const mallet = clamp01(ctx.p('mallet', 0.4));
+  const brightness = clamp01(ctx.p('brightness', 0.34) + (vel - 0.55) * 0.28 + art.brightAdd);
+  const overtone = clamp01(ctx.p('partials', 0.66));
+  const mallet = clamp01(ctx.p('mallet', 0.56));
   const width = clamp01(ctx.p('width', 0.6));
   const attackAmt = clamp01(ctx.p('attack', 0.4));
 
@@ -316,7 +316,7 @@ export const singingBowl = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Balance of bright upper partials against the warm fundamental',
     },
@@ -325,7 +325,7 @@ export const singingBowl = defineInstrument({
       label: 'Overtone Balance',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'Level of the inharmonic overtones (the metallic, bell-like cloud above the hum tone)',
     },
@@ -334,7 +334,7 @@ export const singingBowl = defineInstrument({
       label: 'Mallet Noise',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.56,
       step: 0.01,
       description: 'Soft felt mallet contact noise (and ring-washer friction when rubbed)',
     },

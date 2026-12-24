@@ -369,11 +369,11 @@ function render808(ctx: VoiceContext): void {
 
   const tune = clamp(ctx.p('tune', 1), 0.5, 1.6);
   const kickTune = clamp(ctx.p('kickTune', 1), 0.5, 1.6);
-  const kickDecay = clamp01(ctx.p('kickDecay', 0.5));
+  const kickDecay = clamp01(ctx.p('kickDecay', 0.34));
   const snareSnap = clamp01(ctx.p('snareSnap', 0.55));
   const hatDecay = clamp01(ctx.p('hatDecay', 0.45));
   const metallic = clamp01(ctx.p('metallic', 0.7));
-  const drive = clamp01(ctx.p('drive', 0.35));
+  const drive = clamp01(ctx.p('drive', 0.19));
 
   const velGain = 0.16 + 0.84 * Math.pow(vel, 1.22);
   const rng = ctx.rng;
@@ -511,7 +511,7 @@ export const drum808 = defineInstrument({
       label: 'Kick Decay',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Length of the kick boom — tight punch (0) to long sub tail (1)',
     },
@@ -547,7 +547,7 @@ export const drum808 = defineInstrument({
       label: 'Drive',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Transistor-style saturation that adds grit, warmth and level',
     },

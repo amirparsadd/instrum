@@ -157,12 +157,12 @@ function renderOboe(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   // ---- variables -----------------------------------------------------------
-  const reed = clamp01(ctx.p('reed', 0.65) + art.reedAdd);
-  const breath = clamp01(ctx.p('breath', 0.3));
+  const reed = clamp01(ctx.p('reed', 0.49) + art.reedAdd);
+  const breath = clamp01(ctx.p('breath', 0.14));
   const attackParam = clamp(ctx.p('attack', 0.04), 0.006, 0.15);
   const vibratoDepth = clamp(ctx.p('vibratoDepth', 16), 0, 70);
   const vibratoRate = clamp(ctx.p('vibratoRate', 5.5) + art.vibratoRateAdd, 3.5, 9);
-  const brightness = clamp01(ctx.p('brightness', 0.55) + (vel - 0.6) * 0.22 + art.brightnessAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.39) + (vel - 0.6) * 0.22 + art.brightnessAdd);
 
   const f = clamp(ctx.frequency, 90, sr * 0.32);
   const nyq = sr * 0.5;
@@ -263,7 +263,7 @@ function renderOboe(ctx: VoiceContext): void {
   const velGain = (0.17 + 0.83 * Math.pow(vel, 1.2)) * art.gainMul;
   const noiseGain = (0.03 + 0.24 * breath) * art.breathMul * (0.42 + 0.58 * vel);
   const pan = clamp((ctx.note - 70) / 180, -0.15, 0.15);
-  radiate(ctx, buf, pressure);
+  radiate(ctx, buf, pressure, 'reed');
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }
@@ -327,7 +327,7 @@ export const oboe = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Upper harmonic energy — dark, covered oboe (0) to bright, cutting and brilliant (1)',
     },
@@ -336,7 +336,7 @@ export const oboe = defineInstrument({
       label: 'Reed / Nasal Formant',
       min: 0,
       max: 1,
-      default: 0.65,
+      default: 0.49,
       step: 0.01,
       description: 'Strength of the double-reed formant peaks around 1.1 kHz and 2.7 kHz — from smooth to deeply nasal',
     },
@@ -345,7 +345,7 @@ export const oboe = defineInstrument({
       label: 'Breath / Reed Noise',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.14,
       step: 0.01,
       description: 'Air and reed buzz riding on the tone, plus the chiff at the start of each note',
     },

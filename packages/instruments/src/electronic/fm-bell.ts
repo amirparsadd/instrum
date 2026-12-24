@@ -57,10 +57,10 @@ function renderBell(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   const ratioVar = clamp(ctx.p('ratio', 1.41), 0.25, 8);
-  const brightness = clamp01(ctx.p('brightness', 0.55));
-  const decay = clamp01(ctx.p('decay', 0.6));
+  const brightness = clamp01(ctx.p('brightness', 0.39));
+  const decay = clamp01(ctx.p('decay', 0.44));
   const detune = clamp01(ctx.p('detune', 0.3));
-  const overtone = clamp01(ctx.p('overtone', 0.35));
+  const overtone = clamp01(ctx.p('overtone', 0.19));
   const shimmer = clamp01(ctx.p('shimmer', 0.3));
   const width = clamp01(ctx.p('width', 0.6));
 
@@ -247,7 +247,7 @@ export const fmBell = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Initial modulation index and how fast the strike opens up: higher means brighter, more clangorous',
     },
@@ -256,7 +256,7 @@ export const fmBell = defineInstrument({
       label: 'Ring Time',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'How long the bell is allowed to ring before fading to silence',
     },
@@ -274,7 +274,7 @@ export const fmBell = defineInstrument({
       label: 'Overtone Modulator',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of the second, higher-ratio modulator pair — adds dense inharmonic overtones',
     },

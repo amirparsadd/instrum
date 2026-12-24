@@ -197,7 +197,7 @@ function renderPizzicato(ctx: VoiceContext, art: ViolinArt, vel: number, brightn
     out[i] = x;
   }
   fadeOutTail(out, sr, 0.25);
-  const velGain = (0.18 + 0.82 * Math.pow(vel, 1.2)) * art.gainMul;
+  const velGain = .66 * (0.18 + 0.82 * Math.pow(vel, 1.2)) * art.gainMul;
   ctx.mix(out, { gain: velGain, pan: clamp((ctx.note - 62) / 120, -0.2, 0.2) });
 
   // Bow/string snap noise.
@@ -254,17 +254,21 @@ function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness:
   const settle=Math.exp(-1/(grip*sr));
   const force = new Float32Array(samples);
   const cycles = new Float32Array(samples);
-  let phase=0;
-  let vibrato=ctx.rng.range(0,TAU);
+  const prior = carry ? ctx.previousNote?.gesture : undefined;
+  let phase=prior?.phase ?? 0;
+  let vibrato=prior?.vibrato ?? ctx.rng.range(0,TAU);
   const friction = new Biquad(sr,'lowpass',38,.65);
   const noise = new Noise('white',ctx.rng);
   for(let i=0;i<samples;i++){
     const t=i/sr;
     const grain=friction.process(noise.next());
-    const contact=1-(1-carry)*Math.exp(-t/(grip*4));
+    const contact=1-(1-carry*(prior?.pressure ?? 1))*Math.exp(-t/(grip*4));
     const pressure=contact*(1+.13*smoothstep(.04,.31,t)-.15*smoothstep(.5,1,t/gateSec))+grain;
+    if (ctx.gesture && i===Math.floor(gateSec*sr)) {
+      Object.assign(ctx.gesture, {phase, vibrato, pressure:contact});
+    }
     force[i]=pressure*Math.exp(-Math.max(0,t-gateSec)/.043);
-    const depth=art.percussiveTau ? 0 : smoothstep(vibDelay,vibDelay+.23,t);
+    const depth=art.percussiveTau ? 0 : carry*.65+(1-carry*.65)*smoothstep(vibDelay,vibDelay+.23,t);
     vibrato+=TAU*vibRate*(.938+.082*depth+.18*grain)/sr;
     cycles[i]=phase;
     phase+=f/sr*(1+slip+vibAmount*depth*Math.sin(vibrato)+.016*grain);
@@ -312,9 +316,9 @@ function renderViolin(ctx: VoiceContext): void {
   const vel = clamp01(ctx.velocity);
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
-  const brightness = clamp01(ctx.p('brightness', 0.55) + (vel - 0.6) * 0.22);
-  const body = clamp01(ctx.p('body', 0.6));
-  const rosin = clamp01(ctx.p('rosin', 0.45));
+  const brightness = clamp01(ctx.p('brightness', 0.39) + (vel - 0.6) * 0.22);
+  const body = clamp01(ctx.p('body', 0.76));
+  const rosin = clamp01(ctx.p('rosin', 0.61));
 
   if (art.pizz) {
     renderPizzicato(ctx, art, vel, brightness, body);
@@ -392,7 +396,7 @@ export const violin = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — dark and sweet (0) to brilliant and edgy (1)',
     },
@@ -421,7 +425,7 @@ export const violin = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'Amount of bow-hair noise and bite in the attack',
     },
@@ -430,7 +434,7 @@ export const violin = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.76,
       step: 0.01,
       description: 'Strength of the wooden body modes and bridge-hill resonance',
     },

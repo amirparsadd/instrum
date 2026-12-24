@@ -1,3 +1,4 @@
+import { auditionKey } from '../lib/audio';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CodeBlock } from '../components/CodeBlock';
 import { Icon } from '../components/Icon';
@@ -353,21 +354,10 @@ export function StudioPage({ query }: { query: URLSearchParams }) {
     downloadBinary(scripts.wavName, bytes, 'audio/wav');
   };
 
-  const handleNote = (note: number): void => {
+  const handleNote = (note: number, velocity: number, room: boolean) => {
     try {
-      const composition = buildKeyboardNote(def, resolvedParams, sound.articulation, note);
-      const audio = renderComposition(composition, { sampleRate: 48000, tail: 0.05 });
-      if (keyHandlesRef.current.size >= 10) {
-        const oldest = keyHandlesRef.current.values().next().value as PlaybackHandle | undefined;
-        if (oldest) {
-          oldest.stop();
-          keyHandlesRef.current.delete(oldest);
-        }
-      }
-      const handle = playAudio(audio, undefined, () => {
-        keyHandlesRef.current.delete(handle);
-      });
-      keyHandlesRef.current.add(handle);
+      const score = buildKeyboardNote(def, resolvedParams, sound.articulation, note, velocity, room);
+      return auditionKey(score, keyHandlesRef.current, (_, error) => setError(error ?? null));
     } catch (err) {
       setError((err as Error).message);
     }
@@ -756,11 +746,10 @@ export function StudioPage({ query }: { query: URLSearchParams }) {
             <div className="card-head">
               <h3 className="card-title">Audition keys</h3>
               <p className="card-hint">
-                C4–C6. Plays the current variables and movement dry, so single notes respond quickly. Click several
-                keys to hear chords.
+                Hold keys for up to four seconds. Touch controls playing strength. Room affects auditions only.
               </p>
             </div>
-            <Keyboard onNote={handleNote} />
+            <Keyboard instrument={def.id} onNote={handleNote} />
           </div>
         </section>
 

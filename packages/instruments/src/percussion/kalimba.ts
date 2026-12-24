@@ -146,10 +146,10 @@ function renderKalimba(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const tine = clamp01(ctx.p('tine', 0.5));
-  const decay = clamp01(ctx.p('decay', 0.5));
+  const tine = clamp01(ctx.p('tine', 0.34));
+  const decay = clamp01(ctx.p('decay', 0.34));
   const buzz = clamp01(ctx.p('buzz', 0.25));
-  const body = clamp01(ctx.p('body', 0.5));
+  const body = clamp01(ctx.p('body', 0.66));
   const inharm = clamp01(ctx.p('inharmonic', 0.5));
   const clickAmt = clamp01(ctx.p('click', 0.45));
   const width = clamp01(ctx.p('width', 0.4));
@@ -331,7 +331,7 @@ export const kalimba = defineInstrument({
       label: 'Tine Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Energy in the upper inharmonic tine partials',
     },
@@ -340,7 +340,7 @@ export const kalimba = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'How long the tines sing',
     },
@@ -358,7 +358,7 @@ export const kalimba = defineInstrument({
       label: 'Box Resonance',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.66,
       step: 0.01,
       description: 'Warmth and level of the hollow wooden box resonances',
     },

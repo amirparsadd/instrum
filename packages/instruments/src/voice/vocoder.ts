@@ -186,10 +186,10 @@ function renderVocoder(ctx: VoiceContext): void {
 
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const carrier = clamp01(ctx.p('carrier', 0.55) + (vel - 0.6) * 0.25 + art.brightAdd);
-  const sibilance = clamp01(ctx.p('sibilance', 0.35));
-  const detune = clamp01(ctx.p('detune', 0.4));
+  const sibilance = clamp01(ctx.p('sibilance', 0.19));
+  const detune = clamp01(ctx.p('detune', 0.24));
   const formantShift = clamp(ctx.p('formant', 1), 0.7, 1.4) * art.fShift;
-  const drive = clamp01(ctx.p('drive', 0.35) + (vel - 0.6) * 0.15 + art.driveAdd);
+  const drive = clamp01(ctx.p('drive', 0.51) + (vel - 0.6) * 0.15 + art.driveAdd);
   const rate = clamp(ctx.p('rate', 3.2), 1.5, 6) * art.rateMul;
   const talkRate = clamp(rate, 0.7, 9);
 
@@ -394,7 +394,7 @@ export const vocoder = defineInstrument({
       label: 'Sibilance',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of high-passed "s" and "t" noise bursts locked to each syllable',
     },
@@ -403,7 +403,7 @@ export const vocoder = defineInstrument({
       label: 'Ensemble Detune',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Detuning between the parallel carrier saws and between left and right — tight robot (0) to thick, wide ensemble (1)',
     },
@@ -421,7 +421,7 @@ export const vocoder = defineInstrument({
       label: 'Drive',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.51,
       step: 0.01,
       description: 'Saturation of the vocoder output — clean and glassy (0) to overdriven and gritty (1)',
     },

@@ -72,16 +72,24 @@ export const sharedStrings: Coupling = (audio, sr, a4, events) => {
 export const pianoBoard: Coupling = (audio, sr, a4, events) => {
   const played = events.filter((e) => e.velocity && e.gain);
   const pedal = played.filter((e) => e.articulation === 'pedal');
+  // Broad bridge modes couple the summed attacks to the wooden board before
+  // the narrower sympathetic modes. The bass strings return a stretched octave.
+  for (const channel of [audio.left,audio.right]) {
+    resonate(channel,sr,92,.029,.105,[],true);
+    resonate(channel,sr,181,.019,.075,[],true);
+    resonate(channel,sr,335,.012,.06,[],true);
+  }
   // Without a pedal, skip damped pitches that are never played.
   const pitches = new Set(played.map((e) => Math.round(e.note)));
   for (let note = 89; note <= 101; note++) pitches.add(note);
-  if (pedal.length) for (let note = 36; note < 89; note++) pitches.add(note);
+  if (pedal.length) for (let note = 21; note < 89; note++) pitches.add(note);
   for (const note of pitches) {
-    if (note < 36 || note > 101) continue;
+    if (note < 21 || note > 101) continue;
     const contacts = note >= 89 ? [] : switches([...pedal, ...played.filter((e) => e.note === note)], sr);
     if (!contacts.length && note < 89) continue;
     const hz = a4 * 2 ** ((note - 69) / 12);
     for (const channel of [audio.left, audio.right]) {
+      if (note<48) resonate(channel,sr,hz*2.0006,.29,.08,contacts,false);
       resonate(channel, sr, hz, Math.min(0.4, 100 / hz), 0.105, contacts, note >= 89);
     }
   }

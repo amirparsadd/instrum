@@ -149,9 +149,9 @@ function renderDidgeridoo(ctx: VoiceContext): void {
 
   const formant = clamp01(ctx.p('formant', 0.55));
   const wobbleRate = clamp(ctx.p('wobbleRate', 2.8), 0.8, 8);
-  const brightness = clamp01(ctx.p('brightness', 0.45) + 0.2 * (vel - 0.6) + art.brightAdd);
-  const dirt = clamp01(ctx.p('dirt', 0.4));
-  const drive = clamp01(ctx.p('drive', 0.5) + 0.3 * (vel - 0.6) + art.driveAdd);
+  const brightness = clamp01(ctx.p('brightness', 0.29) + 0.2 * (vel - 0.6) + art.brightAdd);
+  const dirt = clamp01(ctx.p('dirt', 0.24));
+  const drive = clamp01(ctx.p('drive', 0.34) + 0.3 * (vel - 0.6) + art.driveAdd);
   const fifth = clamp01(ctx.p('fifth', 0.25));
 
   const attack = art.attack * (1.15 - 0.3 * vel);
@@ -345,7 +345,7 @@ export const didgeridoo = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Dull, round drone (0) to bright, buzzy and pointed (1)',
     },
@@ -354,7 +354,7 @@ export const didgeridoo = defineInstrument({
       label: 'Breath / Dirt',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Lip noise and throat dirt mixed into the buzz',
     },
@@ -363,7 +363,7 @@ export const didgeridoo = defineInstrument({
       label: 'Drive / Growl',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Saturation of the buzz: clean (0) to snarling (1)',
     },

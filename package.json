@@ -12,7 +12,7 @@
     "build": "pnpm build:libs && pnpm --filter @instrum/web build",
     "build:libs": "pnpm --filter @instrum/core build && pnpm --filter @instrum/instruments build && pnpm --filter instrum build",
     "dev": "pnpm --filter @instrum/web dev",
-    "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter instrum test",
+    "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter instrum test && vitest run apps/web/src/lib/audition.test.ts",
     "typecheck": "pnpm -r typecheck",
     "instrum": "node packages/cli/dist/index.js",
     "verify": "pnpm verify:instruments",

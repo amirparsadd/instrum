@@ -322,10 +322,10 @@ function renderViola(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const sr = ctx.sampleRate;
   const f = clamp(ctx.frequency, 24, sr * 0.42);
-  const brightness = clamp01(ctx.p('brightness', 0.5));
+  const brightness = clamp01(ctx.p('brightness', 0.34));
   const warmth = clamp01(ctx.p('warmth', 0.5));
-  const bodyAmt = clamp01(ctx.p('body', 0.62));
-  const rosin = clamp01(ctx.p('rosin', 0.45));
+  const bodyAmt = clamp01(ctx.p('body', 0.78));
+  const rosin = clamp01(ctx.p('rosin', 0.29));
   const vibRate = clamp(ctx.p('vibratoRate', 5.4), 4, 9);
   const vibCents = clamp(ctx.p('vibratoDepth', 22), 0, 80);
 
@@ -454,7 +454,7 @@ export const viola = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — from dark, velvety lows (0) to a focused nasal edge (1)',
     },
@@ -483,7 +483,7 @@ export const viola = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.29,
       step: 0.01,
       description: 'Amount of bow-hair hiss and bite riding on the bowed tone',
     },
@@ -492,7 +492,7 @@ export const viola = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.62,
+      default: 0.78,
       step: 0.01,
       description: 'How strongly the viola body modes (225 Hz air, 385 Hz wood, 2.1 kHz bridge hill) colour the strings',
     },

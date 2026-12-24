@@ -243,8 +243,8 @@ function renderSitar(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
   const jawari = clamp01(ctx.p('jawari', 0.55));
-  const resonance = clamp01(ctx.p('resonance', 0.5));
-  const brightnessParam = clamp01(ctx.p('brightness', 0.55));
+  const resonance = clamp01(ctx.p('resonance', 0.34));
+  const brightnessParam = clamp01(ctx.p('brightness', 0.39));
   const sustain = clamp01(ctx.p('sustain', 0.6));
   const detune = clamp01(ctx.p('detune', 0.4));
   const body = clamp01(ctx.p('body', 0.5));
@@ -456,7 +456,7 @@ export const sitar = defineInstrument({
       label: 'Sympathetic Resonance',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'How strongly the sympathetic taraf strings ring along with each note',
     },
@@ -465,7 +465,7 @@ export const sitar = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Pluck brightness, buzz formant and top-end sheen',
     },

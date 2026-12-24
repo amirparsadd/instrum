@@ -13,3 +13,5 @@ coverage/
 apps/web/dist/
 apps/web/.vite/
 packages/cli/skills/
+
+__pycache__/

@@ -183,10 +183,10 @@ function renderBagpipes(ctx: VoiceContext): void {
   const gate = ctx.gate;
 
   const dronesLvl = clamp01(ctx.p('drones', 0.7));
-  const chanterLvl = clamp01(ctx.p('chanter', 0.75));
-  const brightness = clamp01(ctx.p('brightness', 0.5) + 0.22 * (vel - 0.6) + art.brightAdd);
+  const chanterLvl = clamp01(ctx.p('chanter', 0.91));
+  const brightness = clamp01(ctx.p('brightness', 0.34) + 0.22 * (vel - 0.6) + art.brightAdd);
   const detune = clamp(ctx.p('detune', 6), 0, 30);
-  const blow = clamp01(ctx.p('blow', 0.55) + 0.15 * (vel - 0.6));
+  const blow = clamp01(ctx.p('blow', 0.39) + 0.15 * (vel - 0.6));
   const attackParam = clamp(ctx.p('attack', 0.02), 0.004, 0.1);
 
   const f = clamp(ctx.frequency, 140, sr * 0.3);
@@ -365,7 +365,7 @@ export const bagpipes = defineInstrument({
       label: 'Chanter Level',
       min: 0,
       max: 1,
-      default: 0.75,
+      default: 0.91,
       step: 0.01,
       description: 'Level of the melody chanter',
     },
@@ -374,7 +374,7 @@ export const bagpipes = defineInstrument({
       label: 'Reed Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Mellow, covered reeds (0) to piercing, buzzy reeds (1)',
     },
@@ -393,7 +393,7 @@ export const bagpipes = defineInstrument({
       label: 'Blow / Air',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.39,
       step: 0.01,
       description: 'Bag pressure: reed drive and the audible breath of air around the reeds',
     },

@@ -174,20 +174,27 @@ export function buildSong(
   return { composition, paramOverrides, envRef };
 }
 
-/** Build a short single-note score for the on-screen keyboard (dry for instant response). */
+/** Build an audition buffer with headroom for a held key. */
 export function buildKeyboardNote(
   def: InstrumentDefinition,
   params: ParamOverrides,
   articulation: string,
   note: number,
+  velocity = 0.74,
+  room = true,
 ): Composition {
   const overrides = nonDefaultOverrides(def, params);
-  const event: NoteEvent = { note, at: 0, duration: 1.15, velocity: 0.85 };
+  const kit = def.id === 'drum-kit' || def.id === 'drum-808';
+  const event: NoteEvent = { note, at: 0, durationSec: kit ? 0.3 : 4, velocity };
   if (articulation !== 'auto') event.articulation = articulation;
+  else if (kit) {
+    const count = def.articulations.length;
+    event.articulation = def.articulations[(((note - 60) % count) + count) % count].id;
+  }
   return {
     title: `${def.name} — note ${note}`,
     bpm: 100,
-    environment: 'dry',
+    environment: room ? { id: 'studio', params: { mix: .14 } } : 'dry',
     tracks: [
       {
         instrument: def.id,

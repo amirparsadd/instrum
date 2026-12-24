@@ -253,12 +253,12 @@ function renderElectricGuitar(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
 
-  const tone = clamp01(ctx.p('tone', 0.6));
+  const tone = clamp01(ctx.p('tone', 0.44));
   const driveParam = clamp01(ctx.p('drive', 0.2));
   const pickupParam = clamp01(ctx.p('pickup', 0.3));
   const sustain = clamp01(ctx.p('sustain', 0.5));
   const dampingParam = clamp01(ctx.p('damping', 0.35));
-  const presence = clamp01(ctx.p('presence', 0.5));
+  const presence = clamp01(ctx.p('presence', 0.34));
   const width = clamp01(ctx.p('width', 0.3));
 
   const f = clamp(ctx.frequency, 38, sr * 0.42);
@@ -451,7 +451,7 @@ export const guitarElectric = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.44,
       step: 0.01,
       description: 'Overall tone control — dark and round (0) to bright and cutting (1)',
     },
@@ -496,7 +496,7 @@ export const guitarElectric = defineInstrument({
       label: 'Presence',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.34,
       step: 0.01,
       description: 'Mid/high bite around 2.3 kHz and upper cutoff of the cabinet',
     },

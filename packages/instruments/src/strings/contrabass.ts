@@ -445,10 +445,10 @@ function renderContrabass(ctx: VoiceContext): void {
   const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
   const sr = ctx.sampleRate;
   const f = clamp(ctx.frequency, 22, sr * 0.42);
-  const brightness = clamp01(ctx.p('brightness', 0.45));
-  const bodyAmt = clamp01(ctx.p('body', 0.65));
+  const brightness = clamp01(ctx.p('brightness', 0.61));
+  const bodyAmt = clamp01(ctx.p('body', 0.49));
   const vibCents = clamp(ctx.p('vibratoDepth', 10), 0, 50);
-  const rosin = clamp01(ctx.p('rosin', 0.4));
+  const rosin = clamp01(ctx.p('rosin', 0.24));
   const decay = clamp01(ctx.p('decay', 0.55));
   const growl = clamp01(ctx.p('growl', 0.2));
   const pan = clamp((ctx.note - 40) / 160, -0.18, 0.18);
@@ -576,7 +576,7 @@ export const contrabass = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.61,
       step: 0.01,
       description: 'Dark, felt-like wool (0) to bright, growly string attack and upper harmonics (1)',
     },
@@ -585,7 +585,7 @@ export const contrabass = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.65,
+      default: 0.49,
       step: 0.01,
       description: 'Strength of the big wooden body modes around 50–230 Hz',
     },
@@ -604,7 +604,7 @@ export const contrabass = defineInstrument({
       label: 'Rosin / String Noise',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.24,
       step: 0.01,
       description: 'Amount of bow-hair noise on bowed notes and dry rosin/string scrape on plucks and slaps',
     },
