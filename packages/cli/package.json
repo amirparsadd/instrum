@@ -1,7 +1,7 @@
 {
   "name": "instrum",
   "version": "0.2.0",
-  "description": "Instrum CLI — render sample-free music from JSON, explore 70+ synthesized instruments and install agent skills. Give your AI agent the power to generate music.",
+  "description": "Instrum CLI — the DAW for your agents: compose with sample-free instruments, import MIDI / Guitar Pro / MusicXML, render WAVs and install agent skills.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -29,7 +29,8 @@
   "devDependencies": {
     "tsx": "^4.23.16",
     "@instrum/core": "workspace:*",
-    "@instrum/instruments": "workspace:*"
+    "@instrum/instruments": "workspace:*",
+    "@instrum/imports": "workspace:*"
   },
   "keywords": [
     "instrum",

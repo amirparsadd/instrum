@@ -1,0 +1,55 @@
+{
+  "name": "@instrum/imports",
+  "version": "0.0.0",
+  "description": "Import MIDI, Guitar Pro (GP3–GP7) and MusicXML into Instrum — General MIDI instrument mapping, drum-kit articulation mapping and tempo handling.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@coderline/alphatab": "^1.9.0",
+    "@instrum/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@instrum/instruments": "workspace:*"
+  },
+  "keywords": [
+    "instrum",
+    "midi",
+    "guitar-pro",
+    "gp5",
+    "musicxml",
+    "import",
+    "daw"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirparsadd/instrum.git",
+    "directory": "packages/imports"
+  },
+  "homepage": "https://amirparsadd.github.io/instrum/",
+  "bugs": {
+    "url": "https://github.com/amirparsadd/instrum/issues"
+  }
+}

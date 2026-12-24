@@ -37,6 +37,7 @@ import {
   type WavEncodeOptions,
 } from '@instrum/core';
 import '@instrum/instruments';
+import { GM_DRUM_KITS, importScore } from '@instrum/imports';
 import { arrange, moods, type Brief } from './compose';
 import { wizard, catalog } from './wizard';
 
@@ -710,6 +711,98 @@ function cmdSkillsInstall(opts: { dir?: string; force?: boolean }): void {
 }
 
 // ---------------------------------------------------------------------------
+// import
+// ---------------------------------------------------------------------------
+
+interface ImportCliOptions {
+  out?: string;
+  json?: boolean;
+  title?: string;
+  drums?: string;
+  force?: boolean;
+  quiet?: boolean;
+}
+
+const FORMAT_LABELS: Record<string, string> = {
+  midi: 'MIDI',
+  'guitar-pro': 'Guitar Pro',
+  musicxml: 'MusicXML',
+};
+
+async function cmdImport(inputPath: string, opts: ImportCliOptions): Promise<void> {
+  const source = resolve(process.cwd(), inputPath);
+  if (inputPath === '-') throw new Error('import reads a file; stdin is not supported.');
+  if (!existsSync(source) || !statSync(source).isFile()) throw new Error(`Input file not found: ${inputPath}`);
+  if (opts.drums !== undefined && !GM_DRUM_KITS.includes(opts.drums)) {
+    throw new Error(`--drums "${opts.drums}" has no mapped drum kit. Choose one of: ${GM_DRUM_KITS.join(', ')}.`);
+  }
+
+  const result = await importScore(readFileSync(source), inputPath, {
+    ...(opts.title !== undefined ? { title: opts.title } : {}),
+    ...(opts.drums !== undefined ? { drumKit: opts.drums } : {}),
+  });
+
+  const out = opts.out ?? basename(inputPath).replace(/\.[^.]+$/, '') + '.json';
+  if (out === '-' && opts.json) {
+    throw new Error('Choose either "-o -" (score JSON on stdout) or "--json" (result summary), not both.');
+  }
+  const outAbs = out === '-' ? '-' : resolve(process.cwd(), out);
+  if (outAbs !== '-' && existsSync(outAbs) && !opts.force) {
+    throw new Error(`${out} already exists. Use --force to overwrite it or choose another --out.`);
+  }
+  const scoreJson = JSON.stringify(result.composition, null, 2) + '\n';
+  if (outAbs === '-') process.stdout.write(scoreJson);
+  else {
+    mkdirSync(dirname(outAbs), { recursive: true });
+    writeFileSync(outAbs, scoreJson);
+  }
+
+  const events = result.tracks.reduce((total, track) => total + track.notes, 0);
+  const summary = {
+    source,
+    format: result.format,
+    title: result.title ?? null,
+    artist: result.artist ?? null,
+    bpm: result.bpm,
+    timeSignature: result.timeSignature,
+    beatsPerBar: result.composition.beatsPerBar ?? 4,
+    timing: result.timing,
+    tracks: result.tracks,
+    events,
+    output: outAbs === '-' ? '-' : out,
+    warnings: result.warnings,
+  };
+  for (const warning of result.warnings) console.error(yellow('•') + ' ' + warning);
+  if (opts.json) {
+    console.log(JSON.stringify(summary));
+    return;
+  }
+  if (opts.quiet) return;
+
+  const log = outAbs === '-' ? console.error : console.log;
+  const formatLabel = FORMAT_LABELS[result.format] ?? result.format;
+  log(
+    `${green('✓')} Imported ${bold(`"${result.title ?? basename(inputPath)}"`)} ${dim(
+      `[${formatLabel} · ${result.bpm} BPM · ${result.timeSignature.numerator}/${result.timeSignature.denominator} · ${result.tracks.length} track${result.tracks.length === 1 ? '' : 's'} · ${events} notes]`,
+    )}`,
+  );
+  for (const track of result.tracks) {
+    const instrument = track.instrument.padEnd(18);
+    const technique = (track.articulation ? `/ ${track.articulation}` : '').padEnd(14);
+    log(
+      `  ${cyan(instrument)} ${dim(technique)}  ${track.name ?? ''} ${dim(
+        `· ${track.notes} note${track.notes === 1 ? '' : 's'}`,
+      )}`.trimEnd(),
+    );
+  }
+  if (outAbs === '-') log(dim('\nScore JSON written to stdout.'));
+  else {
+    log(`\n  Wrote ${cyan(out)}`);
+    log(`  Next: ${cyan(`npx instrum render ${out} -o ${out.replace(/\.json$/i, '')}.wav`)}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Program
 // ---------------------------------------------------------------------------
 
@@ -824,6 +917,20 @@ function addSongCommands(program: Command) {
         console.log('\nMoods   ' + moods.join(', '));
       }
     });
+  program
+    .command('import <file>')
+    .description('Import a MIDI, Guitar Pro (GP3–GP7) or MusicXML file into an editable Instrum score JSON')
+    .option('-o, --out <file>', 'output score JSON path (use "-" for stdout)')
+    .option('--title <title>', 'override the composition title')
+    .option('--drums <instrument>', 'drum kit for channel 10: drum-kit (default) or drum-808')
+    .option('--json', 'print one machine-readable result object')
+    .option('--force', 'overwrite the output file if it exists')
+    .option('-q, --quiet', 'suppress the human-readable summary')
+    .addHelpText(
+      'after',
+      '\nExamples\n  instrum import song.mid\n  instrum import solo.gp5 -o solo.json\n  instrum import band.musicxml --json --force\n\nThen render the imported score as usual:\n  instrum render song.json -o song.wav',
+    )
+    .action(cmdImport);
 }
 
 export function createProgram(): Command {
@@ -831,7 +938,7 @@ export function createProgram(): Command {
   program
     .name('instrum')
     .description(
-      'Instrum — sample-free instruments, movements and spaces for humans and AI agents.\nStart with instrum wizard or generate a song in one command with instrum make.',
+      'Instrum — the DAW for your agents.\nCompose with sample-free instruments, import MIDI / Guitar Pro / MusicXML, render WAVs and install agent skills.\nStart with instrum wizard, instrum make or instrum import.',
     )
     .version(pkg.version, '-V, --version', 'print the Instrum CLI version')
     .helpOption('-h, --help', 'display help');

@@ -7,7 +7,7 @@ import { LandingPage } from './pages/LandingPage';
 import { StudioPage } from './pages/StudioPage';
 
 const TITLES: Record<string, string> = {
-  '/': 'Instrum — give your AI agent the power to generate music',
+  '/': 'Instrum — the DAW for your agents',
   '/studio': 'Studio — Instrum',
   '/agents': 'AI setup — Instrum',
   '/docs': 'Docs — Instrum',

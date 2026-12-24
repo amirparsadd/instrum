@@ -3,12 +3,14 @@ import { defineConfig } from 'tsup';
 export default defineConfig({
   entry: ['src/index.ts'],
   format: ['esm'],
-  noExternal: ['@instrum/core', '@instrum/instruments'],
+  // The imports package and alphaTab (used for Guitar Pro / MusicXML) are bundled
+  // and split into a lazy chunk so `instrum make` / `render` start without loading them.
+  noExternal: ['@instrum/core', '@instrum/instruments', '@instrum/imports', '@coderline/alphatab'],
+  splitting: true,
   dts: false,
   clean: true,
   sourcemap: false,
   target: 'node20',
-  splitting: false,
   banner: {
     js: '#!/usr/bin/env node',
   },

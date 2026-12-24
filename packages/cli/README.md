@@ -1,8 +1,9 @@
 # instrum (CLI)
 
-The command-line studio for [Instrum](https://github.com/amirparsadd/instrum): explore 73 synthesized
-instruments, render deterministic WAVs from JSON, audition through your speakers
-and install agent skills — one command, Node 22.12+, zero config.
+The command-line studio for [Instrum](https://github.com/amirparsadd/instrum) — the DAW for your
+agents. Explore 74 synthesized instruments, render deterministic WAVs from JSON,
+import MIDI / Guitar Pro / MusicXML, audition through your speakers and install
+agent skills — one command, Node 22.12+, zero config.
 
 ```bash
 npx instrum --help
@@ -42,10 +43,41 @@ The generator uses local musical rules and the existing sample-free synth.
   files are `<style>.wav` and `<style>.json`. Use `--out` for a new basename or
   WAV path. Existing files are protected unless you pass `--force`.
 
+## Import MIDI, Guitar Pro or MusicXML
+
+Turn an existing score into an editable Instrum JSON score, then render or edit it.
+
+```bash
+npx instrum import song.mid                 # → song.json
+npx instrum import riff.gp5 -o riff.json    # Guitar Pro 3–7 (.gp, .gp3, .gp4, .gp5, .gpx, .gp7)
+npx instrum import band.musicxml            # MusicXML (.musicxml, .xml, .mxl)
+npx instrum import song.mid --title "Cover" --drums drum-808 --json
+npx instrum render riff.json -o riff.wav
+```
+
+The importer keeps track names, tempo, time signature, sustain pedal, program
+changes and General MIDI instruments (128 programs; channel 10 becomes
+`drum-kit`, or `drum-808` with `--drums drum-808`). A source track that changes
+instrument is split into one Instrum track per instrument. When the source
+changes tempo, note times are stored as absolute seconds so playback keeps the
+original timing. `--json` prints a single result object (source, format, title,
+tempo, time signature, timing mode, tracks, events, output, warnings) for agents.
+
+- `-o, --out <file>` writes the score JSON; default is the input basename with
+  `.json` in the current folder. Use `-o -` to write the score to stdout
+  (the summary goes to stderr; cannot be combined with `--json`).
+- `--title <title>` overrides the title; `--force` overwrites an existing file;
+  `-q, --quiet` hides the summary.
+- Warnings (ignored stray note-offs, hanging notes, baked tempo changes) go to
+  stderr and are also included in the `--json` result.
+
+See [`@instrum/imports`](../imports/README.md) for the mapping tables and API.
+
 ## Commands
 
 | Command | Description |
 | --- | --- |
+| `npx instrum import <file> [flags]` | Import MIDI / Guitar Pro / MusicXML into an editable score JSON |
 | `npx instrum list [--family f] [--search q] [--json]` | List instruments grouped by family (or structured JSON for agents) |
 | `npx instrum inspect <id> [--json]` | Variables (ranges, defaults, descriptions), movements and demos for one instrument |
 | `npx instrum envs [--json]` | Spaces and their variables |

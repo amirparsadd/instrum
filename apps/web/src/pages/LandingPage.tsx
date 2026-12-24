@@ -212,13 +212,13 @@ export function LandingPage({ query }: { query: URLSearchParams }) {
             <Icon name="wave" size={19} /> Free & open source
           </div>
           <h1>
-            Give your AI
+            The DAW
             <br />
-            <em>a band.</em>
+            <em>for your agents.</em>
           </h1>
           <p>
-            Tell your AI what you want to hear. Or play any of {instruments.length} instruments right here and save
-            the sound you like.
+            Tell your AI what you want to hear, import a MIDI or Guitar Pro file, or play any of {instruments.length}{' '}
+            instruments right here and save the sound you like.
           </p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href="#/studio">
