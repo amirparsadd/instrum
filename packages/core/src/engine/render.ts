@@ -1,3 +1,4 @@
+import { curve, shift, processChain } from './controls';
 import { assignStrings } from '../performance';
 import { applyStereoFade } from '../dsp/effects';
 import { clamp, panGains } from '../dsp/math';
@@ -63,6 +64,7 @@ export function normalizeComposition(input: CompositionInput): Composition {
     tracks: [
       {
         instrument: s.instrument,
+        effects: s.effects,
         params: s.params,
         articulation: s.articulation,
         gain: s.gain,
@@ -101,6 +103,7 @@ function resolveEnvRef(
 }
 
 interface PreparedEvent {
+  expression: VoiceContext["expression"];
   gesture?: VoiceContext['gesture'];
   pedalDown?: boolean;
   explicitFret?: boolean;
@@ -195,6 +198,7 @@ function prepareTrack(
 
       events.push({
         index: eventIndex,
+        expression: ev,
         explicitFret: ev.params?.fret !== undefined || track.params?.fret !== undefined,
         note,
         startSec,
@@ -279,6 +283,7 @@ function createVoiceContext(args: {
   const ctx: VoiceContext = {
     sampleRate,
     gesture: event.gesture,
+    expression: event.expression,
     pedalDown: event.pedalDown,
     previousNote: event.previousNote,
     note: event.note,
@@ -387,13 +392,34 @@ export function renderComposition(
       throw new Error(`Track ${pt.trackIndex} (${def.id}): gain must be a finite number`);
     }
 
-    const trackL = def.resonate ? new Float32Array(masterSamples) : bufferL;
-    const trackR = def.resonate ? new Float32Array(masterSamples) : bufferR;
+    const isolated = def.resonate || track.effects !== undefined;
+    const trackL = isolated ? new Float32Array(masterSamples) : bufferL;
+    const trackR = isolated ? new Float32Array(masterSamples) : bufferR;
     for (const event of pt.events) {
       const rng = createRng(`${seed}:${pt.trackIndex}:${event.index}:${event.note}:${event.articulation}`);
       const { ctx, out } = createVoiceContext({ sampleRate: sr, event, articulation: event.articulation, def, a4, rng });
       try {
+        const { automation, harmonics, frets } = event.expression!;
+        if (!def.expressiveString && (harmonics || frets || automation?.params))
+          throw new Error('Use electric-string for harmonics, frets and parameter curves');
         def.render(ctx);
+        if (automation) {
+          const gainAt = automation.gain && curve(automation.gain, 0, 16);
+          const toneAt = automation.tone && curve(automation.tone, 0, 1);
+          const pitchAt = automation.pitch && !def.expressiveString && curve(automation.pitch,-24,24);
+          if (pitchAt) shift([out.left,out.right],sr,pitchAt);
+          for (const data of [out.left,out.right]) {
+            let low = 0;
+            if (toneAt || gainAt) for (let i=0;i<data.length;i++) {
+              if (toneAt) {
+                const hz = 100 * 200 ** toneAt(i/sr);
+                low += (data[i]-low)*(1-Math.exp(-2*Math.PI*hz/sr));
+                data[i] = low;
+              }
+              if (gainAt) data[i] *= gainAt(i/sr);
+            }
+          }
+        }
       } catch (err) {
         throw new Error(
           `Instrument "${def.id}" failed on event ${event.index} (note ${event.note}, articulation "${event.articulation}"): ${(err as Error).message}`,
@@ -431,8 +457,10 @@ export function renderComposition(
         );
       }
     }
-    if (def.resonate) {
-      def.resonate({ left: trackL, right: trackR }, sr, a4, pt.events);
+    if (isolated) {
+      const bus = { left: trackL, right: trackR };
+      def.resonate?.(bus, sr, a4, pt.events);
+      if (track.effects !== undefined) processChain(bus, sr, track.effects);
       for (let i = 0; i < masterSamples; i++) {
         if (!Number.isFinite(trackL[i]) || !Number.isFinite(trackR[i])) {
           throw new Error('Non-finite resonance from ' + def.id);

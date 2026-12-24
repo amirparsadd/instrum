@@ -145,3 +145,9 @@ node packages/cli/dist/index.js list
 Layout: `src/index.ts` (entry), `src/cli.ts` (Commander program, commands,
 rendering, skills installer), `test/cli.test.ts`, `scripts/copy-skills.mjs`.
 Runtime dependencies: `@instrum/core`, `@instrum/instruments`, `commander`.
+
+### Expressive strings and analysis
+
+Use `instrum analyze reference.wav` for frame-by-frame monophonic pitch, onset
+and level estimates. For automation, ordered track effects and continuous fret
+gestures see the [score example](./skills/instrum-music/SKILL.md#expressive-rendering-and-reference-analysis).

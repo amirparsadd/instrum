@@ -236,3 +236,54 @@ usable with Web Audio, or write it with `@instrum/core/node` (`writeWavFile`,
 - **Don't** put two instruments playing the same busy line in the same register
   and call it a day. Compose parts that complement each other.
 - **Don't** modify the installed skill files unless the user asks.
+
+## Expressive rendering and reference analysis
+
+Run `instrum analyze reference.wav` for JSON estimates of onset, pitch in Hz,
+RMS and low/high band RMS every 20 ms. Use a single clear melodic line.
+Pitch is null for uncertain frames. This does not separate instruments.
+Supported WAV input is mono/stereo PCM16/24/32 or float32, 8–192 kHz.
+
+Example score for a picked note, slide and pull-off through an octave pedal:
+
+```json
+{
+  "instrument": "electric-string",
+  "effects": [
+    {"type":"pitch","semitones":-12},
+    {"type":"drive","amount":2,"mix":0.35},
+    {"type":"eq","hz":220,"db":-2,"q":1},
+    {"type":"cabinet","hz":2800},
+    {"type":"compressor","thresholdDb":-15,"ratio":3}
+  ],
+  "events": [{
+    "note":"E3","durationSec":1,
+    "automation":{
+      "pitch":[[0,0.2],[0.06,0]],
+      "gain":[[0,1],[0.92,1],[1,0]],
+      "tone":[[0,1],[0.3,0.6]],
+      "params":{"brightness":[[0,0.8],[0.2,0.45]]}
+    },
+    "frets":[
+      {"time":0.25,"technique":"slide","semitones":3,"duration":0.09},
+      {"time":0.7,"technique":"pull","semitones":0}
+    ],
+    "harmonics":[{"level":1,"decay":0.5},{"level":0.4,"decay":2,"envelope":[[0,1],[0.5,0]]}]
+  }]
+}
+```
+
+All instruments accept note automation for pitch (±24 semitones), gain
+(0–16 multiplier) and tone (0–1 logarithmic low-pass cutoff). Curves are
+[seconds from note start, value] pairs in increasing time order with linear
+interpolation and held endpoints. Effects run in order after track resonance
+and before the shared room. Each accepts mix from 0 to 1. Pitch shifting uses
+overlapping grains and may soften attacks. Use bend for constant retuning.
+
+Only electric-string supports automation.params (brightness, damping, drive,
+pick and release), frets and harmonics. Frets are nonoverlapping slide, hammer
+or pull gestures within a single note. Targets are semitones relative to the
+starting pitch. Times and spans are seconds. The oscillator keeps its phase.
+Harmonics run from fundamental upwards (1–64). Each has a linear level,
+exponential decay rate per second scaled by damping and an optional amplitude
+curve. The pickup and effects may add overtones.

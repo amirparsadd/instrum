@@ -1,3 +1,4 @@
+import type { Curve, Effect } from './engine/controls';
 /**
  * Core data model for Instrum.
  *
@@ -80,6 +81,9 @@ export interface ArticulationSpec {
  * precedence when present.
  */
 export interface NoteEvent {
+  automation?: { gain?: Curve; pitch?: Curve; tone?: Curve; params?: Record<string, Curve> };
+  harmonics?: { level: number; decay: number; envelope?: Curve }[];
+  frets?: { time: number; semitones: number; technique: 'slide' | 'hammer' | 'pull'; duration?: number }[];
   /** MIDI note number (0-127, other values are allowed) or a name such as "C4", "F#3", "Bb2". */
   note: number | string;
   /** Start position in beats (default 0). */
@@ -107,6 +111,7 @@ export interface NoteEvent {
 }
 
 export interface Track {
+  effects?: Effect[];
   /** Instrument id, e.g. "piano-grand". */
   instrument: string;
   name?: string;
@@ -146,6 +151,7 @@ export interface Composition {
 
 /** Convenience single-instrument shape accepted anywhere a composition is accepted. */
 export interface Score {
+  effects?: Effect[];
   instrument: string;
   bpm?: number;
   a4?: number;
@@ -190,6 +196,7 @@ export interface GestureState {
 }
 
 export interface VoiceContext {
+  readonly expression?: Pick<NoteEvent, 'automation' | 'harmonics' | 'frets'>;
   /** Snapshot at the gate, shared only with the following event in this lane. */
   readonly gesture?: GestureState;
   readonly pedalDown?: boolean;
@@ -237,6 +244,7 @@ export interface VoiceContext {
 }
 
 export interface InstrumentDefinition {
+  expressiveString?: boolean;
   /** Globally unique kebab-case id, e.g. "piano-grand". */
   id: string;
   name: string;

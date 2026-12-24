@@ -1,3 +1,4 @@
+import { electricString } from '../plucked/electric-string';
 import { guitarNylon } from '../plucked/guitar-nylon';
 import type { InstrumentDefinition } from '@instrum/core';
 import { guitarElectric } from '../plucked/guitar-electric';
@@ -9,6 +10,7 @@ import { sitar } from '../plucked/sitar';
 
 export const pluckedInstruments: InstrumentDefinition[] = [
   guitarElectric,
+  electricString,
   guitarNylon,
   bassElectric,
   ukulele,
