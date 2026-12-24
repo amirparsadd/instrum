@@ -17,6 +17,8 @@ import { Command, InvalidArgumentError } from 'commander';
 import {
   INSTRUMENT_FAMILIES,
   analyzeAudio,
+  analyzeReference,
+  decodeReference,
   encodeWav,
   gainToDb,
   getEnvironment,
@@ -766,6 +768,12 @@ function makeSong(opts: MakeOptions) {
 }
 
 function addSongCommands(program: Command) {
+  program.command('analyze <wav>')
+    .description('Estimate monophonic pitch, attacks and band levels every 20 ms (JSON)')
+    .action((file: string) => {
+      const { samples, sampleRate } = decodeReference(readFileSync(file));
+      console.log(JSON.stringify(analyzeReference(samples, sampleRate)));
+    });
   program
     .command('wizard')
     .description('Create a song step by step with suggested settings')

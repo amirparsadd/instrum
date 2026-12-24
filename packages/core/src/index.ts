@@ -34,3 +34,5 @@ export { encodeWav } from './engine/wav';
 export * from './engine/analyze';
 
 export { auditionStart, inRegister, phraseTrack } from './performance';
+export * from './engine/controls';
+export * from './engine/reference';
