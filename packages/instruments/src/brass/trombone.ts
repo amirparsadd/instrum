@@ -442,7 +442,7 @@ function renderTrombone(ctx: VoiceContext): void {
   ctx.mix(tone, { gain: velGain, pan: centerPan });
 
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1200 + effBright * 1700 + (hasWah ? -150 : 0), 400, 7000);
     const bp = new Biquad(sr, 'bandpass', center, 0.65);
     const chiffDecay = Math.exp(-invSr / (0.02 + 0.014 * (1 - effBright)));
@@ -526,7 +526,7 @@ export const trombone = defineInstrument({
       label: 'Brass Bloom',
       min: 0,
       max: 1,
-      default: 0.62,
+      default: 1,
       step: 0.01,
       description: 'Broadness and strength of the overtone bloom opening after the attack',
     },
@@ -535,7 +535,7 @@ export const trombone = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.14,
+      default: 0.3,
       step: 0.01,
       description: 'Air noise in the attack and the steady breath bed',
     },
@@ -544,7 +544,7 @@ export const trombone = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 50,
-      default: 16,
+      default: 4,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the lip vibrato in cents (0 = straight tone)',
@@ -564,7 +564,7 @@ export const trombone = defineInstrument({
       label: 'Low Body',
       min: 0,
       max: 1,
-      default: 0.78,
+      default: 0.95,
       step: 0.01,
       description: 'Warmth and weight of the 300–650 Hz body resonance',
     },

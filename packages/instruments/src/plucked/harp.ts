@@ -317,7 +317,7 @@ function renderHarp(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.035 + 0.095 * Math.pow(vel, 1.25));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.024 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1500 + bright * 2300, 800, 6500), 0.75);
     const tau = 0.0016 + 0.0022 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -331,7 +331,7 @@ function renderHarp(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.32 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.09 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 340, 1.0);
     const thumpHz = 105 + 45 * bodyAmt;
     for (let i = 0; i < burstLen; i++) {
@@ -404,7 +404,7 @@ export const harp = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.16,
       step: 0.01,
       description: 'Softness of the pluck and upper-partial sheen — velvety dark (0) to bright and clear (1)',
     },
@@ -413,7 +413,7 @@ export const harp = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.46,
       step: 0.01,
       description: 'How long the strings ring — from a modest harp pluck to a long concert-hall decay',
     },
@@ -422,7 +422,7 @@ export const harp = defineInstrument({
       label: 'Soundboard Body',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.99,
       step: 0.01,
       description: 'Weight of the wooden soundboard resonance around 120–560 Hz',
     },
@@ -431,7 +431,7 @@ export const harp = defineInstrument({
       label: 'Pluck Position',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.8,
       step: 0.01,
       description: 'Where along the string it is plucked — near the string end (0, thin and bright) to the middle (1, round and hollow)',
     },

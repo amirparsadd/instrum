@@ -1,8 +1,9 @@
 # instrum (CLI)
 
-The command-line studio for [Instrum](https://github.com/amirparsadd/instrum): explore 73 synthesized
-instruments, render deterministic WAVs from JSON, audition through your speakers
-and install agent skills — one command, Node 22.12+, zero config.
+The command-line studio for [Instrum](https://github.com/amirparsadd/instrum) — the DAW for your
+agents. Explore 74 synthesized instruments, render deterministic WAVs from JSON,
+import MIDI / Guitar Pro / MusicXML, audition through your speakers and install
+agent skills — one command, Node 22.12+, zero config.
 
 ```bash
 npx instrum --help
@@ -42,10 +43,76 @@ The generator uses local musical rules and the existing sample-free synth.
   files are `<style>.wav` and `<style>.json`. Use `--out` for a new basename or
   WAV path. Existing files are protected unless you pass `--force`.
 
+## Import MIDI, Guitar Pro or MusicXML
+
+Turn an existing score into an editable Instrum JSON score, then render or edit it.
+
+```bash
+npx instrum import song.mid                 # → song.json
+npx instrum import riff.gp5 -o riff.json    # Guitar Pro 3–7 (.gp, .gp3, .gp4, .gp5, .gpx, .gp7)
+npx instrum import band.musicxml            # MusicXML (.musicxml, .xml, .mxl)
+npx instrum import song.mid --title "Cover" --drums drum-808 --json
+npx instrum render riff.json -o riff.wav
+```
+
+The importer keeps track names, tempo, time signature, sustain pedal, program
+changes and General MIDI instruments (128 programs; channel 10 becomes
+`drum-kit`, or `drum-808` with `--drums drum-808`). A source track that changes
+instrument is split into one Instrum track per instrument. When the source
+changes tempo, note times are stored as absolute seconds so playback keeps the
+original timing. `--json` prints a single result object (source, format, title,
+tempo, time signature, timing mode, tracks, events, output, warnings) for agents.
+
+- `-o, --out <file>` writes the score JSON; default is the input basename with
+  `.json` in the current folder. Use `-o -` to write the score to stdout
+  (the summary goes to stderr; cannot be combined with `--json`).
+- `--title <title>` overrides the title; `--force` overwrites an existing file;
+  `-q, --quiet` hides the summary.
+- Warnings (ignored stray note-offs, hanging notes, baked tempo changes) go to
+  stderr and are also included in the `--json` result.
+
+See [`@instrum/imports`](../imports/README.md) for the mapping tables and API.
+
+## VST3 plugins and custom instruments
+
+`instrum` can drive the native `instrum-host` helper (built with
+`pnpm native:host:build`, found via `$INSTRUM_HOST`, `native/host/build/instrum-host`
+or `PATH`) to use installed VST3 plugins in a song.
+
+```bash
+npx instrum plugins scan                  # installed VST3s (add --json or --path <dir>)
+npx instrum plugins inspect Instrum-piano-grand --json
+npx instrum plugins host                  # resolved path of instrum-host
+```
+
+Give a track a `vst3` field instead of `instrument` and render as usual:
+
+```json
+{ "vst3": "Instrum-piano-grand", "gain": 0.9, "pan": -0.15, "events": [ ... ] }
+{ "vst3": { "plugin": "Instrum-drum-kit", "params": { "4096": 0.077 } }, "events": [ ... ] }
+```
+
+- `plugin` is a bundle path, a bundle name (`Instrum-piano-grand`), or a
+  substring of an installed plugin / class name; `class` filters the class
+  inside a bundle; `params` maps a parameter id (`"4096"`) or title
+  (`"Brightness"`) to a normalized 0..1 value. For Instrum plugins id `4096`
+  selects the articulation (`index / (articulationCount - 1)`).
+- Built-in tracks are rendered by the TypeScript engine (with the composition's
+  environment); VST3 tracks are rendered offline by `instrum-host` and mixed in
+  with their `gain`/`pan`. `--sample-rate`, `--bit-depth`, `--no-normalize`,
+  `--master-gain`, `--tail`, `--no-dither`, `--stats` and `-o -` work as usual.
+- `--env` / the composition environment is applied to the complete mix (built-in
+  tracks and VST3 stems together, appending the space's tail). VST3 tracks need
+  the native helper (macOS today); plain `renderComposition` in `@instrum/core`
+  rejects tracks with `vst3` and points to the CLI.
+
 ## Commands
 
 | Command | Description |
 | --- | --- |
+| `npx instrum plugins scan [--json]` | List installed VST3 plugins (through `instrum-host`) |
+| `npx instrum plugins inspect <plugin> [--json]` | Show a VST3 plugin's parameters and ids |
+| `npx instrum import <file> [flags]` | Import MIDI / Guitar Pro / MusicXML into an editable score JSON |
 | `npx instrum list [--family f] [--search q] [--json]` | List instruments grouped by family (or structured JSON for agents) |
 | `npx instrum inspect <id> [--json]` | Variables (ranges, defaults, descriptions), movements and demos for one instrument |
 | `npx instrum envs [--json]` | Spaces and their variables |

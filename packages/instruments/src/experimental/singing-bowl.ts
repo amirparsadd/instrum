@@ -240,7 +240,7 @@ function renderBowl(ctx: VoiceContext): void {
       const nf = clamp(210 + f * 0.55 + brightness * 900, 180, 3800);
       const bp = new Biquad(sr, 'bandpass', nf, 0.85);
       const lp = new Biquad(sr, 'lowpass', nf * 2.4, 0.7);
-      const noise = new Noise('white', ctx.rng);
+      const noise = new Noise('white', ctx.rng.fork());
       const tau = 0.007 + 0.014 * (1 - vel);
       for (let i = 0; i < burstLen; i++) {
         const t = i / sr;
@@ -298,7 +298,7 @@ export const singingBowl = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.99,
       step: 0.01,
       description: 'Length of the bowl\u2019s ring — from a short chime (0) to a long, temple-filling decay (1)',
     },
@@ -307,7 +307,7 @@ export const singingBowl = defineInstrument({
       label: 'Beating',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.65,
       step: 0.01,
       description: 'Detuning between each partial\u2019s doublet: a steady tone (0) or a slow, singing "wah-wah" pulse (1)',
     },
@@ -316,7 +316,7 @@ export const singingBowl = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.22,
       step: 0.01,
       description: 'Balance of bright upper partials against the warm fundamental',
     },
@@ -325,7 +325,7 @@ export const singingBowl = defineInstrument({
       label: 'Overtone Balance',
       min: 0,
       max: 1,
-      default: 0.66,
+      default: 0.85,
       step: 0.01,
       description: 'Level of the inharmonic overtones (the metallic, bell-like cloud above the hum tone)',
     },

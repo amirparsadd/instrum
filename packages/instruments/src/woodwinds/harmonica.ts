@@ -298,8 +298,8 @@ function renderHarmonica(ctx: VoiceContext): void {
 
   // ---- Breath / reed air noise ---------------------------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBreath = clamp(1500 + f * 2.4, 1700, 5200);
   const fThroat = clamp(380 + f * 0.6, 380, 900);
   const bpBreath = new SVF(sr, 'bp');
@@ -375,7 +375,7 @@ export const harmonica = defineInstrument({
       label: 'Reed Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.85,
       step: 0.01,
       description: 'Dark and mellow reeds (0) to bright, cutting and nasal (1)',
     },
@@ -384,7 +384,7 @@ export const harmonica = defineInstrument({
       label: 'Reed Drive',
       min: 0,
       max: 1,
-      default: 0.56,
+      default: 0.91,
       step: 0.01,
       description: 'How hard the reed is pushed: adds brassy overdrive and growl',
     },
@@ -393,7 +393,7 @@ export const harmonica = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0.04,
       step: 0.01,
       description: 'Amount of breath noise and throat rasp around the reed',
     },

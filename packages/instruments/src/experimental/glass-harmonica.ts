@@ -151,9 +151,12 @@ function renderGlass(ctx: VoiceContext): void {
     ? Math.min(samples, Math.max(1, Math.floor((att + struckTau * 7 + 0.08) * sr)))
     : samples;
 
+  // The slow swell levels off at a fixed absolute time (not relative to the gate), so
+  // the held part of the voice is identical whatever the note length is.
+  const arcEnd = 1.4;
   let levelAtGate = 0;
   if (!art.struck) {
-    const arcGate = 0.86 + 0.14 * smoothstep(att, gate + 0.5, gate);
+    const arcGate = 0.86 + 0.14 * smoothstep(att, arcEnd, gate);
     levelAtGate = smoothstep(0, att, gate) * arcGate;
   }
 
@@ -254,7 +257,7 @@ function renderGlass(ctx: VoiceContext): void {
     if (art.struck) {
       e = smoothstep(0, att, t);
     } else if (t <= gate) {
-      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(att, gate + 0.5, t));
+      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(att, arcEnd, t));
     } else {
       e = levelAtGate * Math.exp(-(t - gate) / relTau);
     }
@@ -310,7 +313,7 @@ function renderGlass(ctx: VoiceContext): void {
       8000,
     );
     const bp = new Biquad(sr, 'bandpass', nf, 0.85);
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const nTau = art.struck ? 0.01 + 0.022 * (1 - 0.5 * vel) : 0.035 + att * 0.6;
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;
@@ -373,7 +376,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.09,
       step: 0.01,
       description: 'Delicate upper-partial content — almost pure sine (0) to glassy, sparkling harmonics (1)',
     },
@@ -382,7 +385,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Beating',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.05,
       step: 0.01,
       description: 'Detuning between each glass partial pair, from a frozen tone (0) to slow, liquid beating (1)',
     },
@@ -400,7 +403,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.99,
       step: 0.01,
       description: 'How slowly the glass rings out after release, and how long struck notes decay',
     },
@@ -409,7 +412,7 @@ export const glassHarmonica = defineInstrument({
       label: 'Swell Time',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0.48,
       step: 0.01,
       description: 'Friction swell length — from a quick finger start (0) to a slow emerging tone (1)',
     },

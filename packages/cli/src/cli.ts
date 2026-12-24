@@ -37,7 +37,9 @@ import {
   type WavEncodeOptions,
 } from '@instrum/core';
 import '@instrum/instruments';
+import { GM_DRUM_KITS, importScore } from '@instrum/imports';
 import { arrange, moods, type Brief } from './compose';
+import { findHostBinary, hasVst3Tracks, hostInspect, hostScan, renderCompositionWithVst3 } from './vst3';
 import { wizard, catalog } from './wizard';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
@@ -196,7 +198,9 @@ function summarize(input: CompositionInput): SongSummary {
   const instruments: string[] = [];
   let events = 0;
   for (const t of comp.tracks) {
-    if (!instruments.includes(t.instrument)) instruments.push(t.instrument);
+    const name =
+      t.vst3 !== undefined ? `vst3:${typeof t.vst3 === 'string' ? t.vst3 : t.vst3.plugin}` : t.instrument;
+    if (name && !instruments.includes(name)) instruments.push(name);
     events += t.events.length;
   }
   return {
@@ -462,7 +466,11 @@ function cmdRender(inputPath: string, opts: RenderCliOptions): void {
     if (opts.env !== 'none' && opts.env !== 'dry') getEnvironment(opts.env);
   }
   const outPath = opts.out ?? defaultOutPath(inputPath);
-  const outcome = renderToTarget(overridden, outPath, opts);
+  // Compositions with VST3 tracks are rendered by the native host helper; everything else
+  // stays on the pure TypeScript engine path.
+  const outcome = hasVst3Tracks(overridden)
+    ? renderCompositionWithVst3(overridden, outPath, opts)
+    : renderToTarget(overridden, outPath, opts);
   printRenderSummary(outcome, opts, opts.bitDepth ?? 16);
   if (opts.stats) printStats(outcome, opts);
 }
@@ -710,6 +718,98 @@ function cmdSkillsInstall(opts: { dir?: string; force?: boolean }): void {
 }
 
 // ---------------------------------------------------------------------------
+// import
+// ---------------------------------------------------------------------------
+
+interface ImportCliOptions {
+  out?: string;
+  json?: boolean;
+  title?: string;
+  drums?: string;
+  force?: boolean;
+  quiet?: boolean;
+}
+
+const FORMAT_LABELS: Record<string, string> = {
+  midi: 'MIDI',
+  'guitar-pro': 'Guitar Pro',
+  musicxml: 'MusicXML',
+};
+
+async function cmdImport(inputPath: string, opts: ImportCliOptions): Promise<void> {
+  const source = resolve(process.cwd(), inputPath);
+  if (inputPath === '-') throw new Error('import reads a file; stdin is not supported.');
+  if (!existsSync(source) || !statSync(source).isFile()) throw new Error(`Input file not found: ${inputPath}`);
+  if (opts.drums !== undefined && !GM_DRUM_KITS.includes(opts.drums)) {
+    throw new Error(`--drums "${opts.drums}" has no mapped drum kit. Choose one of: ${GM_DRUM_KITS.join(', ')}.`);
+  }
+
+  const result = await importScore(readFileSync(source), inputPath, {
+    ...(opts.title !== undefined ? { title: opts.title } : {}),
+    ...(opts.drums !== undefined ? { drumKit: opts.drums } : {}),
+  });
+
+  const out = opts.out ?? basename(inputPath).replace(/\.[^.]+$/, '') + '.json';
+  if (out === '-' && opts.json) {
+    throw new Error('Choose either "-o -" (score JSON on stdout) or "--json" (result summary), not both.');
+  }
+  const outAbs = out === '-' ? '-' : resolve(process.cwd(), out);
+  if (outAbs !== '-' && existsSync(outAbs) && !opts.force) {
+    throw new Error(`${out} already exists. Use --force to overwrite it or choose another --out.`);
+  }
+  const scoreJson = JSON.stringify(result.composition, null, 2) + '\n';
+  if (outAbs === '-') process.stdout.write(scoreJson);
+  else {
+    mkdirSync(dirname(outAbs), { recursive: true });
+    writeFileSync(outAbs, scoreJson);
+  }
+
+  const events = result.tracks.reduce((total, track) => total + track.notes, 0);
+  const summary = {
+    source,
+    format: result.format,
+    title: result.title ?? null,
+    artist: result.artist ?? null,
+    bpm: result.bpm,
+    timeSignature: result.timeSignature,
+    beatsPerBar: result.composition.beatsPerBar ?? 4,
+    timing: result.timing,
+    tracks: result.tracks,
+    events,
+    output: outAbs === '-' ? '-' : out,
+    warnings: result.warnings,
+  };
+  for (const warning of result.warnings) console.error(yellow('•') + ' ' + warning);
+  if (opts.json) {
+    console.log(JSON.stringify(summary));
+    return;
+  }
+  if (opts.quiet) return;
+
+  const log = outAbs === '-' ? console.error : console.log;
+  const formatLabel = FORMAT_LABELS[result.format] ?? result.format;
+  log(
+    `${green('✓')} Imported ${bold(`"${result.title ?? basename(inputPath)}"`)} ${dim(
+      `[${formatLabel} · ${result.bpm} BPM · ${result.timeSignature.numerator}/${result.timeSignature.denominator} · ${result.tracks.length} track${result.tracks.length === 1 ? '' : 's'} · ${events} notes]`,
+    )}`,
+  );
+  for (const track of result.tracks) {
+    const instrument = track.instrument.padEnd(18);
+    const technique = (track.articulation ? `/ ${track.articulation}` : '').padEnd(14);
+    log(
+      `  ${cyan(instrument)} ${dim(technique)}  ${track.name ?? ''} ${dim(
+        `· ${track.notes} note${track.notes === 1 ? '' : 's'}`,
+      )}`.trimEnd(),
+    );
+  }
+  if (outAbs === '-') log(dim('\nScore JSON written to stdout.'));
+  else {
+    log(`\n  Wrote ${cyan(out)}`);
+    log(`  Next: ${cyan(`npx instrum render ${out} -o ${out.replace(/\.json$/i, '')}.wav`)}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Program
 // ---------------------------------------------------------------------------
 
@@ -824,6 +924,90 @@ function addSongCommands(program: Command) {
         console.log('\nMoods   ' + moods.join(', '));
       }
     });
+  program
+    .command('import <file>')
+    .description('Import a MIDI, Guitar Pro (GP3–GP7) or MusicXML file into an editable Instrum score JSON')
+    .option('-o, --out <file>', 'output score JSON path (use "-" for stdout)')
+    .option('--title <title>', 'override the composition title')
+    .option('--drums <instrument>', 'drum kit for channel 10: drum-kit (default) or drum-808')
+    .option('--json', 'print one machine-readable result object')
+    .option('--force', 'overwrite the output file if it exists')
+    .option('-q, --quiet', 'suppress the human-readable summary')
+    .addHelpText(
+      'after',
+      '\nExamples\n  instrum import song.mid\n  instrum import solo.gp5 -o solo.json\n  instrum import band.musicxml --json --force\n\nThen render the imported score as usual:\n  instrum render song.json -o song.wav',
+    )
+    .action(cmdImport);
+}
+
+// ---------------------------------------------------------------------------
+// plugins (VST3 via instrum-host)
+// ---------------------------------------------------------------------------
+
+function collectPaths(value: string, previous: string[]): string[] {
+  return previous.concat([value]);
+}
+
+function addPluginCommands(program: Command): void {
+  const plugins = program
+    .command('plugins')
+    .description('Scan and inspect VST3 plugins through the native instrum-host helper');
+
+  plugins
+    .command('scan', { isDefault: true })
+    .description('List installed VST3 plugins (standard VST3 folders + any --path)')
+    .option('--path <dir>', 'additional VST3 folder to scan (repeatable)', collectPaths, [])
+    .option('--json', 'output machine-readable JSON')
+    .action((opts: { path: string[]; json?: boolean }) => {
+      const result = hostScan(opts.path);
+      if (opts.json) {
+        console.log(JSON.stringify(result));
+        return;
+      }
+      for (const plugin of result.plugins) {
+        console.log(bold(plugin.name) + (plugin.vendor.name ? dim(`  ${plugin.vendor.name}`) : ''));
+        console.log(`  ${dim(plugin.path)}`);
+        for (const cls of plugin.classes) {
+          console.log(
+            `    ${cls.isInstrument ? green('[instrument]') : dim('[audio]     ')} ${cls.name}${cls.subCategories ? dim(`  ${cls.subCategories}`) : ''}${cls.version ? dim(`  v${cls.version}`) : ''}`,
+          );
+        }
+      }
+      for (const problem of result.errors) console.log(yellow('! ') + `${problem.path}: ${problem.error}`);
+      console.log(`\n${result.plugins.length} VST3 bundle${result.plugins.length === 1 ? '' : 's'} found`);
+      if (result.plugins.length === 0) {
+        console.log(dim('Searched: $INSTRUM_VST3_PATH, ~/Library/Audio/Plug-Ins/VST3, /Library/Audio/Plug-Ins/VST3 (+ --path). Build the Instrum plugins with "pnpm native:vst3:build".'));
+      }
+    });
+
+  plugins
+    .command('inspect <plugin>')
+    .description('Instantiate a VST3 plugin (bundle path or name substring) and list its parameters')
+    .option('--class <name>', 'class-name filter when a bundle exposes several audio classes')
+    .option('--path <dir>', 'additional VST3 folder to search (repeatable)', collectPaths, [])
+    .option('--json', 'output machine-readable JSON')
+    .action((plugin: string, opts: { class?: string; path: string[]; json?: boolean }) => {
+      const info = hostInspect(plugin, { class: opts.class, paths: opts.path });
+      if (opts.json) {
+        console.log(JSON.stringify(info));
+        return;
+      }
+      console.log(`${bold(info.name)}${info.vendor ? dim(`  ${info.vendor}`) : ''}`);
+      console.log(`  ${dim(info.path)}`);
+      console.log(`  ${info.subCategories || '(no sub-categories)'}  ·  v${info.version}  ·  cid ${info.cid}`);
+      console.log(`  audio out ${info.audioOutputChannels} ch  ·  event inputs ${info.eventInputs}  ·  ${info.parameters.length} parameter(s)`);
+      for (const p of info.parameters) {
+        console.log(
+          `  ${cyan(`[${String(p.id).padStart(4)}]`)} ${p.title.padEnd(22)} ${dim(p.units.padEnd(6))} default ${p.defaultNormalized.toFixed(3)}  now ${p.normalized.toFixed(3)}`,
+        );
+      }
+      console.log(dim(`\nUse parameters in a score track as: "vst3": { "plugin": ${JSON.stringify(plugin)}, "params": { "3": 0.5 } }`));
+    });
+
+  plugins
+    .command('host')
+    .description('Print the resolved instrum-host helper path')
+    .action(() => console.log(findHostBinary()));
 }
 
 export function createProgram(): Command {
@@ -831,12 +1015,13 @@ export function createProgram(): Command {
   program
     .name('instrum')
     .description(
-      'Instrum — sample-free instruments, movements and spaces for humans and AI agents.\nStart with instrum wizard or generate a song in one command with instrum make.',
+      'Instrum — the DAW for your agents.\nCompose with sample-free instruments, import MIDI / Guitar Pro / MusicXML, render WAVs and install agent skills.\nStart with instrum wizard, instrum make or instrum import.',
     )
     .version(pkg.version, '-V, --version', 'print the Instrum CLI version')
     .helpOption('-h, --help', 'display help');
 
   addSongCommands(program);
+  addPluginCommands(program);
   program
     .command('list')
     .description('List every available instrument (grouped by family)')
@@ -875,7 +1060,7 @@ export function createProgram(): Command {
   renderOpts(
     program
       .command('render <song>')
-      .description('Render a JSON composition (or "-" for stdin) to a WAV file'),
+      .description('Render a JSON composition (or "-" for stdin) to a WAV file; tracks with "vst3" use instrum-host'),
   ).action(cmdRender);
 
   renderOpts(

@@ -162,9 +162,12 @@ function renderVoicePad(ctx: VoiceContext): void {
   // Envelope timing: slow swelling attack, exponential release.
   const att = 0.16 * art.attackMul * (1.15 - 0.25 * vel);
   const relTau = 0.21 * (0.9 + 0.15 * art.attackMul);
+  // The slow volume growth takes a fixed 0.6 s (absolute time) instead of stretching
+  // across the whole gate, so a held note sounds the same however long it is held.
+  const grow = 0.6;
   let levelAtGate = 0;
   if (gate > 0) {
-    levelAtGate = smoothstep(0, att, gate) * (0.86 + 0.14 * smoothstep(0, gate, gate));
+    levelAtGate = smoothstep(0, att, gate) * (0.86 + 0.14 * smoothstep(0, grow, gate));
   }
 
   // Pitch: portamento-style scoop from below + delayed, fragile vibrato.
@@ -177,9 +180,9 @@ function renderVoicePad(ctx: VoiceContext): void {
   const baseInc = f0 / sr;
 
   // Noise sources: one mono stream for the formants, two for stereo air.
-  const nzIn = new Noise('white', ctx.rng);
-  const nzL = new Noise('white', ctx.rng);
-  const nzR = new Noise('white', ctx.rng);
+  const nzIn = new Noise('white', ctx.rng.fork());
+  const nzL = new Noise('white', ctx.rng.fork());
+  const nzR = new Noise('white', ctx.rng.fork());
   const noiseAmp = art.whispered ? art.noiseIn + breath * 1.3 : breath * art.noiseIn;
   const airLevel = breath * art.airMul * 0.06 * (0.55 + 0.45 * vel);
   const airF = clamp(2200 + brightness * 3800, 1500, 9500);
@@ -194,7 +197,7 @@ function renderVoicePad(ctx: VoiceContext): void {
     const t = i / sr;
     let e: number;
     if (t <= gate) {
-      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(0, gate, t));
+      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(0, grow, t));
     } else {
       e = levelAtGate * Math.exp(-(t - gate) / relTau);
       if (e < 1e-5) break;
@@ -288,7 +291,7 @@ export const voicePad = defineInstrument({
       label: 'Breath',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0.19,
       step: 0.01,
       description: 'Amount of airy breath noise woven into the formants and the stereo air layer',
     },
@@ -307,7 +310,7 @@ export const voicePad = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 50,
-      default: 16,
+      default: 28.5,
       step: 0.5,
       unit: 'cents',
       description: 'How far the pitch leans into each vibrato cycle (0 = perfectly straight solo voice)',
@@ -317,7 +320,7 @@ export const voicePad = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.09,
       step: 0.01,
       description: 'Upper-formant presence and air-noise colour — veiled (0) to clear and luminous (1)',
     },
@@ -326,7 +329,7 @@ export const voicePad = defineInstrument({
       label: 'Warmth',
       min: 0,
       max: 1,
-      default: 0.76,
+      default: 0.51,
       step: 0.01,
       description: 'Chest resonance and mellow body — thin and airy (0) to full, close and warm (1)',
     },

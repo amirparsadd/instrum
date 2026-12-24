@@ -369,7 +369,7 @@ function renderElectricGuitar(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.035 + 0.12 * Math.pow(vel, 1.25));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.02 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1700 + bright * 2300 + pickup * 700, 900, 7000), 0.85);
     const tau = 0.0011 + 0.0018 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -383,7 +383,7 @@ function renderElectricGuitar(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.36 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 380, 1.0);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;
@@ -451,7 +451,7 @@ export const guitarElectric = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.44,
+      default: 0.13,
       step: 0.01,
       description: 'Overall tone control — dark and round (0) to bright and cutting (1)',
     },
@@ -460,7 +460,7 @@ export const guitarElectric = defineInstrument({
       label: 'Drive',
       min: 0,
       max: 1,
-      default: 0.2,
+      default: 0.59,
       step: 0.01,
       description: 'Overdrive / distortion amount; pushes the string into the tanh clipping stage',
     },
@@ -487,7 +487,7 @@ export const guitarElectric = defineInstrument({
       label: 'String Damping',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0,
       step: 0.01,
       description: 'High-frequency damping in the string — more damping gives a woodier, shorter decay',
     },
@@ -496,7 +496,7 @@ export const guitarElectric = defineInstrument({
       label: 'Presence',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.23,
       step: 0.01,
       description: 'Mid/high bite around 2.3 kHz and upper cutoff of the cabinet',
     },

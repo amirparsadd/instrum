@@ -223,7 +223,7 @@ function renderGlockenspiel(ctx: VoiceContext): void {
   const clickLevel = mallet * (0.25 + 0.75 * Math.pow(vel, 1.3)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1900 + effHard * 3600 + f0 * 0.8, 1000, 10000), 0.8);
     const tau = 0.0058 - 0.0028 * effHard;
     const click = new Float32Array(clickLen);
@@ -297,7 +297,7 @@ export const glockenspiel = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'Plastic-to-brass mallet hardness: more upper bar partials and a sharper strike',
     },
@@ -306,7 +306,7 @@ export const glockenspiel = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.66,
+      default: 1,
       step: 0.01,
       description: 'How long the steel bars ring',
     },
@@ -315,7 +315,7 @@ export const glockenspiel = defineInstrument({
       label: 'Shimmer',
       min: 0,
       max: 1,
-      default: 0.14,
+      default: 0,
       step: 0.01,
       description: 'Detune and level of the chorus bar layer — from pure to twinkling beating',
     },

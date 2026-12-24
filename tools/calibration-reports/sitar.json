@@ -1,0 +1,20 @@
+{
+  "instrument": "sitar",
+  "file": "packages/instruments/src/plucked/sitar.ts",
+  "changed": {
+    "brightness": { "from": 0.39, "to": 0.6 },
+    "resonance": { "from": 0.34, "to": 0.49 },
+    "sustain": { "from": 0.6, "to": 0.99 }
+  },
+  "unchanged": ["jawari (0.55)", "detune (0.4)", "body (0.5)", "width (0.5)"],
+  "fitLoss": { "baseline": 9.6134, "fitted": 8.0387, "improvementPct": 16.38 },
+  "validationLoss": { "baseline": 8.6965, "fitted": 7.1493, "improvementPct": 17.79 },
+  "validated": true,
+  "references": { "pinned": 10, "additional": 16, "listedInSourcesJson": true },
+  "fitReferences": "6 pinned fit rows (Str03-Str08, notes 43-53) + 6 untrained Raikar-bank rows (notes 38,39,57,60,67,71) + 2 independent Freesound CC0 sitar notes (61,64) = 14 rows",
+  "validationReferences": "4 pinned check rows (Str09-Str12, notes 40,41,52,55) + 7 untrained Raikar-bank rows (notes 59,62,64,65,69,72,74) + 1 independent Freesound CC0 sitar note (72) = 12 rows",
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/sitar/blind_final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "typecheck": "clean (tsc --noEmit, packages/instruments)",
+  "notes": "Sustain (0.6 -> 0.99) is the dominant, robust improvement: real sitar recordings ring far longer than the old default (sustain alone gives ~16% loss drop on fit and ~17% on held-out rows), though the optimizer pushed it to the upper bound (0.99) of the 0.01 grid. Brightness 0.39 -> 0.60 and resonance 0.34 -> 0.49 were secondary consistent improvements. Jawari was in the suggested fit set and was optimized but stayed at 0.55, so it was left unchanged; body/detune/width gave only marginal extra gains and were not changed. Held-out validation (12 rows incl. independent Freesound CC0 recordings and untrained higher register) confirms the fit (17.8% loss drop, no row got worse). Caveats: most added bank samples share the same CC0 Raikar/Discord GM source as the pinned refs (different register only); the 3 Freesound notes are 128kbps MP3 previews (lossy, noisier spectra; the noisiest, fs32803, remains the highest-loss row at 22.35 -> 18.76). Calibration reference attacks are often 5-10 ms vs the synth's 0-5 ms; attack shaping lives in code, which was intentionally not modified. Blind A/B pairs in blind_final compare current baseline vs the optimizer's fit values (0.60/0.49/0.99), identical to the applied defaults."
+}

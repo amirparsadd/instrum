@@ -339,7 +339,7 @@ function renderPluck(ctx: VoiceContext, vel: number, cfg: PluckCfg): void {
   // Snap / finger click.
   if (cfg.clickGain > 0) {
     const clickLen = Math.min(ctx.samples, Math.max(8, Math.ceil(cfg.clickTau * 8.5 * sr)));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(cfg.clickFreq, 150, sr * 0.45), 1.0);
     for (let i = 0; i < clickLen; i++) {
       const t = i / sr;
@@ -424,7 +424,7 @@ function renderBowedBass(
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.02 + 0.085 * rosin * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(900 + effBright * 1700, 400, 6000), 0.85);
   const drive = 1 + growl * (0.6 + 2.3 * vel);
   const invNorm = 1 / Math.tanh(drive);
@@ -576,7 +576,7 @@ export const contrabass = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.61,
+      default: 0.52,
       step: 0.01,
       description: 'Dark, felt-like wool (0) to bright, growly string attack and upper harmonics (1)',
     },
@@ -585,7 +585,7 @@ export const contrabass = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.49,
+      default: 0.7,
       step: 0.01,
       description: 'Strength of the big wooden body modes around 50–230 Hz',
     },
@@ -604,7 +604,7 @@ export const contrabass = defineInstrument({
       label: 'Rosin / String Noise',
       min: 0,
       max: 1,
-      default: 0.24,
+      default: 0,
       step: 0.01,
       description: 'Amount of bow-hair noise on bowed notes and dry rosin/string scrape on plucks and slaps',
     },

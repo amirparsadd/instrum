@@ -1,0 +1,24 @@
+{
+  "instrument": "electric-string",
+  "file": "packages/instruments/src/plucked/electric-string.ts",
+  "changed": {
+    "brightness": { "from": 0.55, "to": 0.9 },
+    "damping": { "from": 0.38, "to": 0.05 },
+    "pick": { "from": 0.45, "to": 0.1 },
+    "release": { "from": 0.23, "to": 0.55 }
+  },
+  "fitLoss": { "baseline": 12.192, "fitted": 10.3, "improvementPct": 15.52 },
+  "validationLoss": { "baseline": 11.438, "fitted": 10.005, "improvementPct": 12.53 },
+  "validated": true,
+  "references": { "pinned": 0, "additional": 20, "listedInSourcesJson": true },
+  "sources": [
+    {
+      "url": "https://github.com/freepats/electric-guitar-FSBS-clean",
+      "creator": "FreePats",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/electric-string/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true },
+  "notes": "No pinned references existed. Used 20 isolated CC0 clean electric-guitar single notes (FreePats electric-guitar-FSBS-clean, bridge pickup, picked, hard and soft dynamics, MIDI 36-85): 10 fit, 10 held out for validation. calibrate.py with fit [brightness, damping, pick, release] on the fit split found brightness 0.94, damping 0.0, pick 0.06, release 0.62 with calibrate loss 12.192 -> 10.143 (16.81% improvement) and blind pairs in blind1/. Because damping 0.0 sits on the param bound and validation diagnostics (an independent 800 ms spectral/envelope distance like benchmark.py) preferred a slightly less extreme setting, applied conservative rounded neighbours: brightness 0.9, damping 0.05, pick 0.1, release 0.55. For the applied values: calibrate-style loss on fit rows 12.192 -> 10.300 (15.52%); on 10 held-out rows 11.438 -> 10.005 (12.53%). Independent 800 ms spectral/envelope distance (benchmark.py measure/distance) also improved: fit 6.165 -> 5.244 (14.93%) and held-out 6.001 -> 5.445 (9.26%). Direction: real clean electric guitar is brighter and sustains upper partials longer than the old defaults, with less broadband pick hiss and a less abrupt gate release. Drive was not fitted. check.mts passes (deterministic, gateInvariant, finite, outOfRange []) and tsc --noEmit passes. Caveat: only one source library was used and most high-note (MIDI >= 85) held-out rows still improve less than mid-register rows."
+}

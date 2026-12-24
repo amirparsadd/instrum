@@ -288,10 +288,10 @@ function renderBagpipes(ctx: VoiceContext): void {
 
   // ---- Blow noise: chanter reed air + a breath of air around the drones -----
   const airAmt = blow * (0.4 + 0.6 * vel);
-  const white = new Noise('white', ctx.rng);
+  const white = new Noise('white', ctx.rng.fork());
   if (airAmt > 0.001 && (chanterActive || dronesLvl > 0.0005)) {
     const airBuf = new Float32Array(n);
-    const pink = new Noise('pink', ctx.rng);
+    const pink = new Noise('pink', ctx.rng.fork());
     const bpReed = new SVF(sr, 'bp');
     const bpDrone = new SVF(sr, 'bp');
     const gReed = chanterActive ? chanterLvl * airAmt * 0.34 : 0;
@@ -374,7 +374,7 @@ export const bagpipes = defineInstrument({
       label: 'Reed Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.73,
       step: 0.01,
       description: 'Mellow, covered reeds (0) to piercing, buzzy reeds (1)',
     },
@@ -393,7 +393,7 @@ export const bagpipes = defineInstrument({
       label: 'Blow / Air',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0,
       step: 0.01,
       description: 'Bag pressure: reed drive and the audible breath of air around the reeds',
     },

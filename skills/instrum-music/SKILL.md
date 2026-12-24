@@ -1,6 +1,6 @@
 ---
 name: instrum-music
-description: Generate music with Instrum — a sample-free engine with 70+ synthesized instruments, articulations, and environments. Use when asked to compose, render, produce, or generate music or audio (WAV) for songs, jingles, game or app soundtracks, podcasts, videos, ringtones, demos, or background loops — or whenever a task needs original audio created without samples or a DAW.
+description: Compose and import music with Instrum — the DAW for your agents, a sample-free engine with 74 synthesized instruments, articulations, environments, MIDI / Guitar Pro / MusicXML import, and agent skills. Use when asked to compose, render, import (MIDI, GP3–GP7, MusicXML), produce, or generate music or audio (WAV) for songs, jingles, game or app soundtracks, podcasts, videos, ringtones, demos, or background loops — or whenever a task needs original audio or an editable score made without samples.
 ---
 
 # Instrum: generate music with code
@@ -18,6 +18,19 @@ Use `--plan --json` for a file-free preview. `--seconds` rounds to whole bars
 before audio tails. Read the actual duration and file paths from the result.
 For precise arrangement requests use `--score-only`, edit the JSON, then render.
 The interactive wizard is for people. Agents should use `make` without prompts.
+
+## Importing existing scores (MIDI, Guitar Pro, MusicXML)
+
+When the user already has a `.mid`, Guitar Pro (`.gp`, `.gp3`, `.gp4`, `.gp5`, `.gpx`, `.gp7`) or MusicXML file, import it instead of transcribing by hand:
+
+```bash
+npx instrum import song.mid -o song.json --json       # MIDI
+npx instrum import riff.gp5 -o riff.json --json       # Guitar Pro 3–7
+npx instrum import band.musicxml -o band.json --json  # MusicXML
+npx instrum render song.json -o song.wav
+```
+
+The output is a normal composition JSON you can edit and render. The `--json` result lists each imported track with its assigned `instrument` (General MIDI programs map to built-in instruments; channel 10 becomes `drum-kit`, or pass `--drums drum-808`), tempo, time signature and `warnings` (stray note-offs, hanging notes, baked tempo changes). If the source changes tempo, note events use `time` / `durationSec` in seconds instead of `at` / `duration` — keep those fields untouched and render. Existing output files are protected unless you pass `--force`.
 
 ## Manual composition workflow
 

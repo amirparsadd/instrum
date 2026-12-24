@@ -1,0 +1,44 @@
+{
+ "instrument": "french-horn",
+ "file": "packages/instruments/src/brass/french-horn.ts",
+ "changed": {},
+ "fitLoss": {
+  "baseline": 11.97463902852997,
+  "fitted": 11.88441498148279,
+  "improvementPct": 0.75,
+  "fitKeys": [
+   "brightness",
+   "breath",
+   "bloom"
+  ],
+  "candidateParams": {
+   "brightness": 0.15,
+   "breath": 0.06,
+   "bloom": 0.94
+  }
+ },
+ "validationLoss": {
+  "baseline": 13.25755863905444,
+  "fitted": 13.176175470399148,
+  "improvementPct": 0.61,
+  "rows": "4 pinned VSCO check + 6 University of Iowa MIS 2014 ff horn samples (held out, different source)"
+ },
+ "validated": false,
+ "references": {
+  "pinned": 10,
+  "additional": 11,
+  "listedInSourcesJson": true,
+  "fitRows": 11,
+  "validationRows": 10
+ },
+ "sources": "sources.json",
+ "blindPairsDir": "blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": [],
+  "tsc": "pass"
+ },
+ "notes": "No change applied: file left untouched. On 11 fit rows (6 pinned VSCO sustain notes + 5 extra VSCO sustain notes across notes 33-74), the suggested fit keys brightness/breath/bloom improved mean loss only 0.75% (11.975 -> 11.884), and the exact candidate improved held-out validation (4 pinned check rows + 6 Iowa MIS ff horn rows) only 0.61% (13.258 -> 13.176), below the 3-5% meaningful threshold. Broader fits also stayed weak and were not clearly better on held-out data: brightness+body+bloom 1.60% fit / 0.65% val (body pinned at extreme 1.0); all 5 relevant keys 2.24% fit / 0.41% val; single-parameter sweeps best 0.35-1.01% fit, only bloom=1.0 showed a larger val shift (3.56%) without fit support. Likely limitation is the synthesis model/metric rather than default values: rendered spectra are much more fundamental-dominated than real horn recordings (reference partials often peak at harmonic 2-8, rendered at harmonic 1) and the metric is dominated by that mismatch; a model/formant/bloom-envelope ceiling that parameter sweeps cannot fix. check.mts and tsc pass on the untouched file; deterministic, gateInvariant, finite, no out-of-range defaults. Blind A/B pairs from the first fit are in blind1/."
+}

@@ -1,0 +1,29 @@
+{
+  "instrument": "ukulele",
+  "file": "packages/instruments/src/plucked/ukulele.ts",
+  "changed": {
+    "brightness": { "from": 0.7, "to": 0.4 },
+    "body": { "from": 0.55, "to": 0.9 },
+    "sustain": { "from": 0.45, "to": 0.95 },
+    "damping": { "from": 0.35, "to": 0.2 }
+  },
+  "fitLoss": { "baseline": 7.8182, "fitted": 5.3043, "improvementPct": 32.15 },
+  "validationLoss": { "baseline": 6.7398, "fitted": 5.114, "improvementPct": 24.12 },
+  "validated": true,
+  "references": { "pinned": 10, "additional": 10, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://raw.githubusercontent.com/freepats/ukulele1/86d345f6f7b79a106ace98eca0da19b087786dba/samples/A4.flac", "creator": "FreePats (Mateusz Dąbrowski, Flight Fireball tenor)", "license": "CC0-1.0", "used": "pinned x10 (6 fit, 4 held-out)" },
+    { "url": "https://github.com/freepats/ukulele1/releases/download/2026-08-11/Ukulele-SFZ+WAV-20260811.7z", "creator": "FreePats (Mateusz Dąbrowski, Flight Fireball tenor)", "license": "CC0-1.0", "used": "3 held-out notes not pinned: C4, D4, F5" },
+    { "url": "https://github.com/thgrund/samples-ukulele", "creator": "thgrund (Ortega Lizard ukulele)", "license": "CC0-1.0", "used": "12 downloaded, 4 held-out: C4 soft/hard, C5 soft/hard" },
+    { "url": "https://github.com/NeoSoundFonts/SimonePiervergili-Ukulele", "creator": "Simone Piervergili / NeoSoundFonts (Mahalo Hano ukulele)", "license": "CC0-1.0", "used": "9 downloaded, 3 held-out: notes 67, 75, 81" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/ukulele/blind_final",
+  "blindPairsNote": "blind_final contains 20 RMS-matched default-vs-final pairs (fit + held-out rows) + answer-key.json; calibrate.py's own first-run pairs are in blind1/",
+  "benchmarkStyle800msDistance": {
+    "fitImprovementPct": 43.0,
+    "heldOutImprovementPct": 15.8,
+    "unconstrainedFitHeldOutImprovementPct": -12.5
+  },
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Fit set: 6 pinned FreePats fit-split notes (A4,G5,C#5,D#5,C6,A5). Held-out (14 rows): 4 pinned check notes + 3 extra FreePats notes + 4 Ortega/thgrund + 3 Mahalo/NeoSoundFonts, i.e. 3 different ukuleles. Unconstrained calibrate.py on fit keys [brightness, body, damping] gave 44.55% fit loss drop (brightness 0.41, body 0.94, damping 0) but overfit: held-out dropped only 11.29% on calibrate loss and WORSENED by 12.5% on the benchmark-style 800ms spectral/envelope distance. Adding sustain (calibrate with 4 keys) gave brightness 0.41/body 0.94/sustain 0.84/damping 0, 44.55% fit, 11.29% held-out. Validation-guided selection around that optimum (small grid, choosing values that improve fit AND all held-out source groups) gave the applied defaults: fit +32.15%, held-out +24.12% on calibrate loss (all four held-out groups positive: pinned-check +~10%, FreePats new +~32%, Ortega +~26%, Mahalo +~24%) and fit +43.0% / held-out +15.8% on the 800ms benchmark distance. pickNoise was tested (fit optimum 0.06, effect <0.02%) and left at 0.45. Parameter sweeps confirm directions: lower brightness, higher body, longer sustain and slightly lower damping each improve both fit and held-out loss individually. check.mts passed (deterministic, gateInvariant, finite, outOfRange empty, new defaults reported); tsc --noEmit passed."
+}

@@ -1,0 +1,24 @@
+{
+  "instrument": "synth-bass",
+  "file": "packages/instruments/src/electronic/synth-bass.ts",
+  "changed": {
+    "cutoff": { "from": 275, "to": 130 },
+    "filterEnv": { "from": 0.44, "to": 0.3 },
+    "drive": { "from": 0.41, "to": 0.02 }
+  },
+  "fitLoss": { "baseline": 11.1794, "fitted": 9.7593, "improvementPct": 12.7 },
+  "validationLoss": { "baseline": 10.3719, "fitted": 9.6913, "improvementPct": 6.56 },
+  "validated": true,
+  "references": { "pinned": 11, "additional": 5, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/freepats/synth-bass-1", "license": "CC0 1.0", "note": "11 pinned FreePats Synth Bass 1 samples (7 fit / 4 check)" },
+    { "url": "https://freesound.org/people/Garzul/sounds/213655/", "license": "CC0", "note": "Minimoog analog synth bass sustained E2, additional fit" },
+    { "url": "https://freesound.org/people/menegass/sounds/107294/", "license": "CC0", "note": "Bass synth short pluck D#2, additional fit" },
+    { "url": "https://freesound.org/people/Garzul/sounds/213900/", "license": "CC0", "note": "Badass Minimoog bass C2 sustained, additional held-out" },
+    { "url": "https://freesound.org/people/menegass/sounds/107305/", "license": "CC0", "note": "Bass synth short pluck G2, additional held-out" },
+    { "url": "https://freesound.org/people/AmaZeuSamples/sounds/591493/", "license": "CC0", "note": "Moog Matriarch heavy bass E1 with level modulation, additional held-out" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/synth-bass/blind_final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Applied a robust interior fit of cutoff/filterEnv/drive. Measurement protocol: calibrate.py 4-component loss, 2.0 s gate (long sustained refs), velocity 0.7, articulation acid. Fit set = 7 pinned fit + 2 additional Freesound fit clips (9 rows): 11.179 -> 9.759 (-12.70%). Held-out validation = 4 pinned check + 3 additional held-out clips (7 rows): 10.372 -> 9.691 (-6.56%); pinned-check-only 4 rows: 10.839 -> 9.716 (-10.36%). Also improves all 16 rows at 1.5 s (-7.1%) and 2.5 s (-12.7%) gates (loss 10.932->10.151 and 11.019->9.614), and every subgroup at 2.0 s (pinned fit -13.0%, pinned check -10.4%, additional 5 -4.7%). Candidate was chosen from a 336-point coarse grid plus 240-point fine grid around cutoff 110-200 / filterEnv 0.30-0.50 / drive 0.02-0.20, preferring a balanced interior point over the raw boundary optimum (cutoff=80, filterEnv~0.8-0.9), which was clearly better on pinned rows but degraded sustained Minimoog extras and sits on the param min. Caveat: of the 5 additional recordings, the two short menegass plucks improve clearly while the two Garzul sustained Minimoog notes and the modulated Matriarch note remain roughly flat/slightly worse individually; the FreePats references were already previously benchmark-calibrated (420/0.6/0.25 -> 275/0.44/0.41) and this refines that further. check.mts: deterministic true, gateInvariant true, finite true, outOfRange []; tsc --noEmit clean. Note prior results.json baseline explains the mismatch with references.json baseline."
+}

@@ -237,7 +237,7 @@ function renderCelesta(ctx: VoiceContext): void {
   const hammerLevel = hammer * art.hammerMul * (0.06 + 0.26 * Math.pow(vel, 1.3));
   if (hammerLevel > 0.0015) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.04 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1900 + 2800 * hard, 900, 7000), 0.95);
     const knockF = clamp(f * 0.5, 150, 620);
     const work = ctx.work;
@@ -293,7 +293,7 @@ export const celesta = defineInstrument({
       label: 'Hammer Hardness',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.35,
       step: 0.01,
       description: 'Bar partial brightness and attack hardness — felt-soft (0) to glassy (1)',
     },
@@ -302,7 +302,7 @@ export const celesta = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.66,
+      default: 1,
       step: 0.01,
       description: 'How long the bars ring — short chime (0) to long bell-like tail (1)',
     },
@@ -311,7 +311,7 @@ export const celesta = defineInstrument({
       label: 'Resonator',
       min: 0,
       max: 1,
-      default: 0.66,
+      default: 1,
       step: 0.01,
       description: 'Warmth of the tuned wooden resonator under each bar',
     },

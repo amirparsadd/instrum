@@ -202,7 +202,7 @@ function renderPizzicato(ctx: VoiceContext, art: ViolinArt, vel: number, brightn
 
   // Bow/string snap noise.
   const burstLen = Math.min(ctx.samples, Math.floor(0.025 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', 1800 + brightness * 2000, 0.9);
   for (let i = 0; i < burstLen; i++) {
     const t = i / sr;
@@ -258,12 +258,15 @@ function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness:
   let phase=prior?.phase ?? 0;
   let vibrato=prior?.vibrato ?? ctx.rng.range(0,TAU);
   const friction = new Biquad(sr,'lowpass',38,.65);
-  const noise = new Noise('white',ctx.rng);
+  // Per-sample noise loops draw once per sample of the whole voice, so each gets its
+  // own forked stream: the held part stays identical whatever the gate is.
+  const noise = new Noise('white',ctx.rng.fork());
+  const scrapeNoise = new Noise('white',ctx.rng.fork());
   for(let i=0;i<samples;i++){
     const t=i/sr;
     const grain=friction.process(noise.next());
     const contact=1-(1-carry*(prior?.pressure ?? 1))*Math.exp(-t/(grip*4));
-    const pressure=contact*(1+.13*smoothstep(.04,.31,t)-.15*smoothstep(.5,1,t/gateSec))+grain;
+    const pressure=contact*(1+.13*smoothstep(.04,.31,t)-.15*smoothstep(.45,.9,t))+grain;
     if (ctx.gesture && i===Math.floor(gateSec*sr)) {
       Object.assign(ctx.gesture, {phase, vibrato, pressure:contact});
     }
@@ -302,7 +305,7 @@ function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness:
   const hiss = (.013+.13*rosin*art.bowNoiseMul)*(1-.25*vel);
   for(let i=0;i<samples;i++){
     const t=i/sr;
-    const scrape=hair.process(noise.next())*hiss*(.48+Math.abs(force[i])*.5+
+    const scrape=hair.process(scrapeNoise.next())*hiss*(.48+Math.abs(force[i])*.5+
       3*(1-carry)*Math.exp(-t/.033));
     const x=rumble.process((tone[i]+scrape)*env[i]);
     let response=0;

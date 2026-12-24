@@ -339,7 +339,7 @@ function renderEnsemblePizz(ctx: VoiceContext, vel: number, brightness: number, 
 
   // Section snap: a soft, slightly wider pluck noise.
   const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1200 + brightness * 1500, 400, 6000), 0.9);
   const work = ctx.work;
   for (let i = 0; i < clickLen; i++) {
@@ -418,7 +418,7 @@ function renderEnsemble(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.015 + 0.07 * bowNoise * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1900 + effBright * 2000, 700, 7000), 0.75);
   const outL = ctx.out.left;
   const outR = ctx.out.right;
@@ -494,7 +494,7 @@ export const stringEnsemble = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.68,
       step: 0.01,
       description: 'Ensemble bow pressure and upper-harmonic energy — dark, velvety strings (0) to bright and brilliant (1)',
     },
@@ -522,7 +522,7 @@ export const stringEnsemble = defineInstrument({
       label: 'Bow Noise',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0,
       step: 0.01,
       description: 'Amount of collective bow-hair hiss and air around the section',
     },
@@ -531,7 +531,7 @@ export const stringEnsemble = defineInstrument({
       label: 'Attack / Response',
       min: 0.02,
       max: 0.4,
-      default: 0.18,
+      default: 0.38,
       step: 0.005,
       unit: 's',
       description: 'How quickly the section speaks — crisp, immediate bow onset (0.02 s) to a slow, blooming attack (0.4 s)',

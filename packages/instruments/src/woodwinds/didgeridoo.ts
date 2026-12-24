@@ -171,8 +171,8 @@ function renderDidgeridoo(ctx: VoiceContext): void {
 
   // ---- Sources, formants, envelope -------------------------------------------
   const out = ctx.work;
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const svfLow = new SVF(sr, 'lp');
   const svfF1 = new SVF(sr, 'bp');
   const svfF2 = new SVF(sr, 'bp');
@@ -326,7 +326,7 @@ export const didgeridoo = defineInstrument({
       label: 'Vocal Formant',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.15,
       step: 0.01,
       description: 'Mouth-cavity formant position: deep "oo" (0) to open "ah" (1), plus resonance',
     },
@@ -345,7 +345,7 @@ export const didgeridoo = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0.03,
       step: 0.01,
       description: 'Dull, round drone (0) to bright, buzzy and pointed (1)',
     },
@@ -354,7 +354,7 @@ export const didgeridoo = defineInstrument({
       label: 'Breath / Dirt',
       min: 0,
       max: 1,
-      default: 0.24,
+      default: 0.05,
       step: 0.01,
       description: 'Lip noise and throat dirt mixed into the buzz',
     },
@@ -363,7 +363,7 @@ export const didgeridoo = defineInstrument({
       label: 'Drive / Growl',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.45,
       step: 0.01,
       description: 'Saturation of the buzz: clean (0) to snarling (1)',
     },

@@ -227,7 +227,7 @@ function renderTubularBells(ctx: VoiceContext): void {
   const strikeLevel = strike * (0.25 + 0.75 * Math.pow(vel, 1.25)) * art.strikeMul;
   const strikeLen = Math.min(ctx.samples, Math.floor(0.06 * sr));
   if (strikeLevel > 0.002 && strikeLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1500 + 3300 * effBright + f0 * 0.7, 900, 9000), 0.85);
     const bpLow = new Biquad(sr, 'bandpass', clamp(160 + f0 * 1.1, 120, 800), 1.2);
     const tau = 0.0098 - 0.0042 * effBright;
@@ -283,7 +283,7 @@ export const tubularBells = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.94,
       step: 0.01,
       description: 'Strike hardness and energy in the upper inharmonic tube partials',
     },
@@ -292,7 +292,7 @@ export const tubularBells = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 1.0,
       step: 0.01,
       description: 'Length of the long bell sustain — from a few seconds to a full peal',
     },
@@ -301,7 +301,7 @@ export const tubularBells = defineInstrument({
       label: 'Inharmonicity',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.79,
       step: 0.01,
       description: 'Compresses or stretches the partial series away from harmonic ratios',
     },
@@ -310,7 +310,7 @@ export const tubularBells = defineInstrument({
       label: 'Hammer Strike',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.06,
       step: 0.01,
       description: 'Metallic hammer noise and low rail knock on the attack',
     },

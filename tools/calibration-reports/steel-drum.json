@@ -1,0 +1,324 @@
+{
+ "instrument": "steel-drum",
+ "file": "packages/instruments/src/percussion/steel-drum.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.71,
+   "to": 0.92
+  },
+  "decay": {
+   "from": 0.34,
+   "to": 0.3
+  },
+  "harmonics": {
+   "from": 0.55,
+   "to": 0.64
+  },
+  "shimmer": {
+   "from": 0.45,
+   "to": 0.6
+  }
+ },
+ "fitLoss": {
+  "baseline": 3.6845,
+  "fitted": 3.5916,
+  "improvementPct": 2.52
+ },
+ "validationLoss": {
+  "baseline": 3.2804,
+  "fitted": 3.0767,
+  "improvementPct": 6.21
+ },
+ "validated": true,
+ "references": {
+  "pinned": 12,
+  "additional": 20,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_082_Bb5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 82,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_069__A4_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 69,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_081__A5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 81,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_065__F4_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 65,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_077__F5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 77,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_076__E5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 76,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_063_Eb4_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 63,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_074__D5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 74,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_072__C5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 72,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_080_Ab5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 80,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_060__C4_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 60,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_079__G5_4.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "pinned reference",
+   "note": 79,
+   "velocity": 0.7
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_063_Eb4_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 63,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_067__G4_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 67,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_071__B4_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 71,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_075_Eb5_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 75,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_079__G5_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 79,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_083__B5_2-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit",
+   "note": 83,
+   "velocity": 0.3,
+   "layer": 2
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_062__D4_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 62,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_070_Bb4_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 70,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_078_Gb5_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 78,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_066_Gb4_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 66,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_074__D5_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 74,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_082_Bb5_3.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_val",
+   "note": 82,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_064__E4_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit1",
+   "note": 64,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_068_Ab4_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit1",
+   "note": 68,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_072__C5_1-2.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit1",
+   "note": 72,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_080_Ab5_1-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit1",
+   "note": 80,
+   "velocity": 0.1,
+   "layer": 1
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_061_Db4_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit3",
+   "note": 61,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/jsdb_069__A4_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit3",
+   "note": 69,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_077__F5_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit3",
+   "note": 77,
+   "velocity": 0.55,
+   "layer": 3
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/flac/SteelDrum_081__A5_3-1.flac",
+   "license": "Unlicense (CC0-equivalent)",
+   "creator": "jlearman / sfzinstruments jSteelDrum v2",
+   "role": "add_fit3",
+   "note": 81,
+   "velocity": 0.55,
+   "layer": 3
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/steel-drum/blind_final",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit set (21 rows): 7 pinned layer-4 notes + 14 additional notes from the same CC0/Unlicense sfzinstruments/jlearman.SteelDrum v2 library at velocity layers 1,2,3 (labelled 0.1/0.3/0.55 per SFZ vel ranges). Held-out validation (11 rows): 5 pinned check notes + 6 additional layer-1/layer-3 notes on other pans. Fit keys: brightness, decay, harmonics + shimmer (added because coordinate search on glitter/beating; shimmer was the main extra gain: 3-key fit only reached 0.5% fit / 2.8% val). mallet, width, and mallet=0.19 were tested and gave no validation gain, so left unchanged. Gain is concentrated on hard/loud hits (pinned check rows -11.7%, medium layer-3 rows -5.9%) while soft layer-1 rows are roughly neutral/slightly worse (+1%). Loss is dominated by the synth being much cleaner/more tonal than real recordings (spectral flatness ~0.001 vs 0.02-0.05; pitch spread 0-5c vs 1-15c), a synthesis limitation not fixable by these params and left as-is. Freesound hits were checked and rejected (steel tongue drum, not steelpan). check.mts and tsc --noEmit passed."
+}

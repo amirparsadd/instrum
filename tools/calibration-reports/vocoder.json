@@ -1,0 +1,216 @@
+{
+  "instrument": "vocoder",
+  "file": "packages/instruments/src/voice/vocoder.ts",
+  "changed": {
+    "carrier": {
+      "from": 0.55,
+      "to": 0.3
+    },
+    "sibilance": {
+      "from": 0.19,
+      "to": 0.03
+    },
+    "detune": {
+      "from": 0.24,
+      "to": 0.75
+    },
+    "formant": {
+      "from": 1.0,
+      "to": 0.8
+    },
+    "drive": {
+      "from": 0.51,
+      "to": 0.35
+    }
+  },
+  "fitLoss": {
+    "baseline": 18.666,
+    "fitted": 17.23,
+    "improvementPct": 7.69
+  },
+  "validationLoss": {
+    "baseline": 17.8986,
+    "fitted": 16.623,
+    "improvementPct": 7.13
+  },
+  "validated": true,
+  "validationProtocol": "Exact tools/calibrate.py feature/loss function via probes: fit set = 4 pinned fit rows + 5 additional Freesound vocoder recordings (refs_add 611664,16417,416904,264224,783055), 9 rows total; held-out validation = 2 pinned check rows (26,20) + 4 additional recordings not used in fitting (refs_add 880844,134045,652623,793), 6 rows total. Candidate chosen as the best point of a fit-only region grid (carrier 0.1-0.3, sibilance 0.03-0.09, formant 0.74-0.86, detune 0.75-0.95, drive 0.35-0.45); fit and validation across that 162-point region were both ~6-8% below baseline, though fine variation inside the region correlated negatively between fit and validation (r=-0.34), i.e. the direction is robust but exact decimals are not. Validation was inspected for ~11 candidate points during selection, so it is not strictly blind. Extra exploratory stress rows (339110, 750903) were not used for selection.",
+  "perRowLoss": {
+    "fit": {
+      "baseline": [
+        21.3,
+        14.1,
+        24.38,
+        16.25,
+        9.78,
+        18.77,
+        21.07,
+        26.02,
+        16.31
+      ],
+      "fitted": [
+        21.96,
+        12.2,
+        23.01,
+        13.74,
+        12.23,
+        16.62,
+        18.47,
+        23.3,
+        13.55
+      ]
+    },
+    "validation": {
+      "baseline": [
+        22.08,
+        20.76,
+        19.94,
+        17.67,
+        16.56,
+        10.38
+      ],
+      "fitted": [
+        21.19,
+        17.41,
+        16.4,
+        18.54,
+        16.75,
+        9.45
+      ]
+    }
+  },
+  "independentMetric": {
+    "description": "Log-mel-band (40 bands, 60 dB) spectral distance 75% + log-RMS envelope distance 25% over min(gate,3)+0.5 s; not the calibrator loss.",
+    "fit": {
+      "baseline": 0.0771,
+      "fitted": 0.0717,
+      "improvementPct": 7.1,
+      "rowsBetter": "7/9"
+    },
+    "validation": {
+      "baseline": 0.0804,
+      "fitted": 0.0777,
+      "improvementPct": 3.5,
+      "rowsBetter": "4/6"
+    }
+  },
+  "references": {
+    "pinned": 6,
+    "additional": 11,
+    "additionalUsedInFitOrValidation": 9,
+    "additionalExploratoryStress": 2,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://freesound.org/people/UdoPohlmann/sounds/134042/",
+      "creator": "UdoPohlmann",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/creativeheroes/sounds/149090/",
+      "creator": "creativeheroes",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/Benboncan/sounds/71867/",
+      "creator": "Benboncan",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/lennartgreen/sounds/248096/",
+      "creator": "lennartgreen",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/alik143/sounds/742496/",
+      "creator": "alik143",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/GERIEND/sounds/539210/",
+      "creator": "GERIEND",
+      "license": "Freesound (CC0/CC-BY as listed on sound page)",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/Jaywist/sounds/611664/",
+      "creator": "Jaywist",
+      "license": "CC BY 4.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/hanstimm/sounds/16417/",
+      "creator": "hanstimm",
+      "license": "CC BY-NC 4.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/parabolix/sounds/416904/",
+      "creator": "parabolix",
+      "license": "CC0",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/altemark/sounds/264224/",
+      "creator": "altemark",
+      "license": "CC BY-NC 4.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/soundcannon42/sounds/783055/",
+      "creator": "soundcannon42",
+      "license": "CC0",
+      "used": "fit"
+    },
+    {
+      "url": "https://freesound.org/people/Sadiquecat/sounds/880844/",
+      "creator": "Sadiquecat",
+      "license": "CC0 (attribution appreciated, not required)",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/UdoPohlmann/sounds/134045/",
+      "creator": "UdoPohlmann",
+      "license": "CC0",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/deadrobotmusic/sounds/652623/",
+      "creator": "deadrobotmusic",
+      "license": "CC0",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/Steven Phillips/sounds/793/",
+      "creator": "Steven Phillips",
+      "license": "CC BY 4.0",
+      "used": "validation"
+    },
+    {
+      "url": "https://freesound.org/people/FullMetalJedi/sounds/339110/",
+      "creator": "FullMetalJedi",
+      "license": "CC0",
+      "used": "exploratory-stress"
+    },
+    {
+      "url": "https://freesound.org/people/Jim-Bretherick/sounds/750903/",
+      "creator": "Jim-Bretherick",
+      "license": "CC0",
+      "used": "exploratory-stress"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/vocoder/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Vocoder is a synthetic voice; the real recordings are vocoded speech phrases rather than isolated sustained notes, so pitch labels are approximate and matching relies on coarse envelope/octave/harmonic features. Fit and held-out validation both improved (~7% calibrate loss; ~7%/~3.5% on an independent log-mel metric), per-row gains are broad (11/15 rows better; small regressions on 21.wav, 611664.wav, 134045.wav, 652623.wav). Direction of change: darker carrier (0.55->0.3), far less sibilant noise burst (0.19->0.03), wider detune (0.24->0.75), lower formants (1->0.8), slightly less drive (0.51->0.35); rate unchanged. Exact decimals are not identifiable from 15 speech recordings (fit/val fine variation anticorrelated), so values are rounded to step grid. dist/ was not rebuilt per brief, so probe/calibrate still see old built defaults; source verified with check.mts (deterministic, gateInvariant, finite, outOfRange []) and tsc --noEmit exit 0. Some additional sources are CC BY-NC (analysis only, not redistributed). No synthesis bug found. Driverspect: carrier/formant shifts are strong and plausible; sibilance->0.03 nearly removes the synthetic sibilant bursts and is the most debatable change perceptually."
+}

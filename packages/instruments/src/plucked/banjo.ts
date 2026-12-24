@@ -271,7 +271,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const clickLevel = pickNoise * art.noiseMul * (0.05 + 0.16 * Math.pow(vel, 1.2));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.016 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2300 + bright * 2600, 1200, 8000), 0.85);
     const tau = 0.0007 + 0.0013 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -285,7 +285,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const snapLevel = art.snap * 0.13 * Math.pow(vel, 1.3);
   if (snapLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.012 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(3600 + bright * 1800, 2400, 7500), 1.1);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;
@@ -298,7 +298,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.34 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 460, 1.0);
     const thumpHz = 190 + 80 * body;
     for (let i = 0; i < burstLen; i++) {
@@ -370,7 +370,7 @@ export const banjo = defineInstrument({
       label: 'Head Tension / Brightness',
       min: 0,
       max: 1,
-      default: 0.49,
+      default: 0.1,
       step: 0.01,
       description: 'Head tightness and pluck brightness — loose and plunky (0) to tight and cutting (1)',
     },
@@ -379,7 +379,7 @@ export const banjo = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0.04,
       step: 0.01,
       description: 'How long the string and head ring before fading — short and snappy (0) to lingering (1)',
     },
@@ -406,7 +406,7 @@ export const banjo = defineInstrument({
       label: 'Resonator Body',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.89,
       step: 0.01,
       description: 'Wooden resonator and pot cavity resonance around 270–620 Hz',
     },

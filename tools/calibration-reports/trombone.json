@@ -1,0 +1,34 @@
+{
+  "instrument": "trombone",
+  "file": "packages/instruments/src/brass/trombone.ts",
+  "changed": {
+    "bloom": { "from": 0.62, "to": 1 },
+    "breath": { "from": 0.14, "to": 0.3 },
+    "vibratoDepth": { "from": 16, "to": 4 },
+    "body": { "from": 0.78, "to": 0.95 }
+  },
+  "fitLoss": {
+    "baseline": 12.986372766910877,
+    "fitted": 12.50179805944157,
+    "improvementPct": 3.73,
+    "rows": "6 pinned VSCO-2-CE Tenor Trombone sus fit notes (41-63), all 6 improved (+0.7% to +7.4%)",
+    "fitKeysTried": {
+      "brightness+body+breath (suggested)": { "fitImprovementPct": 0.44, "valImprovementPct": -0.32, "params": { "brightness": 0.3, "body": 1, "breath": 0.24 }, "note": "rejected: body pinned at 1.0, no held-out gain" },
+      "all 6 numeric params (unconstrained)": { "fitImprovementPct": 4.4, "valImprovementPct": 3.38, "note": "rejected: body/bloom pinned at 1.0, brightness 0.2, vibRate 6.9; two held-out rows regressed" }
+    }
+  },
+  "validationLoss": {
+    "baseline": 14.080721704472934,
+    "fitted": 13.128898423678285,
+    "improvementPct": 6.76,
+    "rows": "4 pinned VSCO check notes (53-65, vel 0.5-0.9) + 11 University of Iowa MIS 2014 Tenor Trombone ff notes E2-Bb4 (notes 40-70, different performer/source, held out); all 15 rows improved (min +1.5%, max +9.8%)",
+    "pinnedCheckOnly": { "baseline": 12.969858105416398, "fitted": 12.471541561961619, "improvementPct": 3.84 },
+    "iowaHeldOutOnly": { "baseline": 14.484672104129857, "fitted": 13.367937282484343, "improvementPct": 7.71, "minRowImprovementPct": 3.77, "maxRowImprovementPct": 9.75 }
+  },
+  "validated": true,
+  "references": { "pinned": 10, "additional": 11, "listedInSourcesJson": true, "fitRows": 6, "validationRows": 15 },
+  "sources": "sources.json (21 entries: 10 pinned VSCO-2-CE CC0-1.0 + 11 University of Iowa MIS 2014 ff Tenor Trombone, free-use terms)",
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/trombone/blind-final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [], "tsc": "pass" },
+  "notes": "Applied 4 default changes: bloom 0.62->1 (at max, allowed), breath 0.14->0.3, vibratoDepth 16->4, body 0.78->0.95. brightness (0.34) and vibratoRate (4.8) left unchanged because fits did not justify moving them (brightness is near the fit/validation trade-off optimum; rate had negligible effect once depth was low). The suggested 3-key fit (brightness/body/breath) alone gave only +0.44% fit / -0.32% held-out, so it was rejected; adding bloom and vibratoDepth (both exposed numeric params) gave a consistent gain on both fit (+3.73%) and held-out (+6.76%, every row improved). Largest driver is vibratoDepth: baseline model pitch spread ~9 cents rms vs real trombone sustains mostly 1-8 cents (median ~3.5), so the default 16-cent vibrato was too wide for straight sustained samples; removing it accounts for roughly half the gain, the rest comes from more overtone bloom/body and more breath noise (flatness closer to real samples). CAVEATS: (1) remaining model limitation, not fixed here: real recordings have strongest partial at harmonics 2-4 with fundamental 7-15 dB down, while the model is fundamental-heavy at any parameter setting; this mismatch dominates absolute loss (~13) and keeps fit improvement modest (~4%). (2) bloom=1.0 sits on the upper bound; bloom 0.98 gave nearly identical results (+3.77% fit / +6.59% val) if a less extreme default is preferred. (3) tools/references.json baseline field (brightness 0.5, body 0.62, breath 0.3) is stale vs the actual source defaults; all baseline numbers here come from the real compiled defaults via probe.mjs. (4) dist was not rebuilt per the brief; the applied defaults were evaluated by passing them explicitly through probe.mjs, and check.mts + tsc verify the source edit. (5) Both sources are sampled tenor trombones (VSCO CC0, Iowa MIS); no bass trombone or muted/plunger recordings were validated."
+}

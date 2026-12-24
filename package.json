@@ -2,7 +2,7 @@
   "name": "instrum-monorepo",
   "private": true,
   "version": "0.1.0",
-  "description": "Instrum — every instrument, every movement, every environment. A programmable music engine for humans and AI agents.",
+  "description": "Instrum — the DAW for your agents. Sample-free instruments, MIDI / Guitar Pro / MusicXML import, and VST3 tooling in one TypeScript monorepo.",
   "license": "MIT",
   "packageManager": "pnpm@12.10.1",
   "engines": {
@@ -10,19 +10,26 @@
   },
   "scripts": {
     "build": "pnpm build:libs && pnpm --filter @instrum/web build",
-    "build:libs": "pnpm --filter @instrum/core build && pnpm --filter @instrum/instruments build && pnpm --filter instrum build",
+    "build:libs": "pnpm --filter @instrum/core build && pnpm --filter @instrum/instruments build && pnpm --filter @instrum/imports build && pnpm --filter instrum build",
     "dev": "pnpm --filter @instrum/web dev",
-    "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter instrum test && vitest run apps/web/src/lib/audition.test.ts",
+    "test": "pnpm --filter @instrum/core test && pnpm --filter @instrum/instruments test && pnpm --filter @instrum/imports test && pnpm --filter instrum test && vitest run apps/web/src/lib/audition.test.ts",
     "typecheck": "pnpm -r typecheck",
     "instrum": "node packages/cli/dist/index.js",
     "verify": "pnpm verify:instruments",
     "verify:instruments": "pnpm --filter @instrum/instruments verify",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "native:vst3:generate": "node native/vst3/scripts/generate.mjs",
+    "native:vst3:build": "node native/vst3/scripts/generate.mjs && cmake -S native/vst3 -B native/vst3/build -DCMAKE_BUILD_TYPE=Release && cmake --build native/vst3/build --parallel",
+    "native:host:build": "cmake -S native/host -B native/host/build -DCMAKE_BUILD_TYPE=Release && cmake --build native/host/build --target instrum-host --parallel",
+    "native:verify": "node native/vst3/scripts/verify.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",
+    "@instrum/core": "workspace:*",
+    "@instrum/instruments": "workspace:*",
     "@types/node": "^24.10.1",
+    "esbuild": "^0.28.2",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
     "typescript": "5.9.3",

@@ -266,7 +266,7 @@ function renderBassoon(ctx: VoiceContext): void {
 
   // ---- reed breath + tongue noise ------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp(
     (950 + brightness * 1150 + reed * 550 + body * 180) * art.noiseCenterMul,
     450,
@@ -351,7 +351,7 @@ export const bassoon = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0,
       step: 0.01,
       description: 'Upper-harmonic and 2.4 kHz buzz energy — dark, chocolatey bassoon (0) to bright and reedy (1)',
     },
@@ -360,7 +360,7 @@ export const bassoon = defineInstrument({
       label: 'Reed / Formant',
       min: 0,
       max: 1,
-      default: 0.49,
+      default: 0.88,
       step: 0.01,
       description: 'Strength of the double-reed formants (480 Hz hoot, 1.05 kHz nasal peak) — smooth to honky',
     },
@@ -378,7 +378,7 @@ export const bassoon = defineInstrument({
       label: 'Breath Noise',
       min: 0,
       max: 1,
-      default: 0.14,
+      default: 0,
       step: 0.01,
       description: 'Air noise and the woody tongue chiff at the start of each note',
     },
@@ -407,7 +407,7 @@ export const bassoon = defineInstrument({
       label: 'Attack',
       min: 0.006,
       max: 0.15,
-      default: 0.035,
+      default: 0.09,
       step: 0.002,
       unit: 's',
       description: 'How quickly the reed speaks — crisp and tongued (low) to soft and blooming (high)',

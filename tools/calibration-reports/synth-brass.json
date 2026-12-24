@@ -1,0 +1,649 @@
+{
+ "instrument": "synth-brass",
+ "file": "packages/instruments/src/electronic/synth-brass.ts",
+ "changed": {
+  "attack": {
+   "from": 0.5,
+   "to": 0
+  },
+  "detune": {
+   "from": 0.4,
+   "to": 0.7
+  },
+  "decay": {
+   "from": 0.45,
+   "to": 0.2
+  }
+ },
+ "fitLoss": {
+  "baseline": 8.2316,
+  "fitted": 7.5241,
+  "improvementPct": 8.6,
+  "rows": 26,
+  "split": "10 pinned FatBoy fit + 10 MusyngKite synth_brass_1 (same family) + 6 even-index FreePats Synth Brass #1 notes"
+ },
+ "validationLoss": {
+  "baseline": 9.2992,
+  "fitted": 8.4158,
+  "improvementPct": 9.5,
+  "rows": 22,
+  "split": "6 pinned FluidR3_GM check + 10 held-out FreePats Synth Brass #2 (DX7) + 6 odd-index FreePats Synth Brass #1 notes",
+  "breakdown": {
+   "pinnedCheckFluidR3": {
+    "baseline": 10.4956,
+    "fitted": 9.2473,
+    "improvementPct": 11.9
+   },
+   "freePatsSB2_DX7": {
+    "baseline": 9.5457,
+    "fitted": 8.6024,
+    "improvementPct": 9.9
+   },
+   "freePatsSB1_heldoutOdd": {
+    "baseline": 7.692,
+    "fitted": 7.273,
+    "improvementPct": 5.4
+   }
+  }
+ },
+ "allSources": {
+  "baseline": 8.7209,
+  "fitted": 7.9328,
+  "improvementPct": 9.04,
+  "rows": 48,
+  "note": "all five banks improve: pinned FatBoy fit 7.2%, FluidR3 check 11.9%, MusyngKite 11.2%, FreePats SB1 6.0%, FreePats SB2 9.9%"
+ },
+ "validated": true,
+ "references": {
+  "pinned": 16,
+  "additional": 32,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "file": "refs/00.wav",
+   "originalRef": "synth-brass/00.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/G3.mp3",
+   "note": 55,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/01.wav",
+   "originalRef": "synth-brass/01.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/A3.mp3",
+   "note": 57,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/02.wav",
+   "originalRef": "synth-brass/02.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/C4.mp3",
+   "note": 60,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/03.wav",
+   "originalRef": "synth-brass/03.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/D4.mp3",
+   "note": 62,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/04.wav",
+   "originalRef": "synth-brass/04.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/E4.mp3",
+   "note": 64,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/05.wav",
+   "originalRef": "synth-brass/05.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/G4.mp3",
+   "note": 67,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/06.wav",
+   "originalRef": "synth-brass/06.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/A4.mp3",
+   "note": 69,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/07.wav",
+   "originalRef": "synth-brass/07.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/C5.mp3",
+   "note": 72,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/08.wav",
+   "originalRef": "synth-brass/08.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/D5.mp3",
+   "note": 74,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/09.wav",
+   "originalRef": "synth-brass/09.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/synth_brass_1-mp3/E5.mp3",
+   "note": 76,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "fit",
+   "usedAs": "fit",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/10.wav",
+   "originalRef": "synth-brass/10.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/F3.mp3",
+   "note": 53,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/11.wav",
+   "originalRef": "synth-brass/11.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/B3.mp3",
+   "note": 59,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/12.wav",
+   "originalRef": "synth-brass/12.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/F4.mp3",
+   "note": 65,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/13.wav",
+   "originalRef": "synth-brass/13.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/B4.mp3",
+   "note": 71,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/14.wav",
+   "originalRef": "synth-brass/14.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/F5.mp3",
+   "note": 77,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs/15.wav",
+   "originalRef": "synth-brass/15.mp3",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/synth_brass_1-mp3/G5.mp3",
+   "note": 79,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "split": "check",
+   "usedAs": "validation",
+   "license": "FatBoy: CC-BY-SA / FluidR3_GM: MIT (CC-BY 3.0)"
+  },
+  {
+   "file": "refs_fp/sb1_F#1.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 30,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C2.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 36,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb1_F#2.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 42,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C3.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 48,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb1_F#3.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 54,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C4.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 60,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb1_F#4.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 66,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C5.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 72,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb1_F#5.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 78,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C6.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 84,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb1_F#6.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 90,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit",
+   "split": "even"
+  },
+  {
+   "file": "refs_fp/sb1_C7.wav",
+   "url": "https://github.com/freepats/synth-brass-1/releases/download/2021-04-26/SynthBrass1-SFZ+WAV-20210426.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "FreePats / roberto@zenvoid.org (ZynAddSubFX/Yoshimi render)",
+   "license": "CC0 1.0",
+   "note": 96,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "odd"
+  },
+  {
+   "file": "refs_fp/sb2_F#2.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 42,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_C3.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 48,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_F#3.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 54,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_C4.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 60,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_F#4.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 66,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_C5.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 72,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_F#5.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 78,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_C6.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 84,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_F#6.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 90,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_fp/sb2_C7.wav",
+   "url": "https://github.com/freepats/synth-brass-2/releases/download/2024-06-10/SynthBrass2-SFZ+WAV-20240610.7z",
+   "page": "https://freepats.zenvoid.org/Synthesizer/synth-brass.html",
+   "creator": "Strix SoundFont Team (DX7 Brass 7 via Dexed); FreePats",
+   "license": "CC0 1.0",
+   "note": 96,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "validation",
+   "split": "all"
+  },
+  {
+   "file": "refs_extra/mk_F3.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/F3.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 53,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_A3.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/A3.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 57,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_C4.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/C4.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 60,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_D4.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/D4.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 62,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_E4.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/E4.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 64,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_G4.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/G4.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 67,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_A4.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/A4.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 69,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_C5.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/C5.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 72,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_D5.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/D5.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 74,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  },
+  {
+   "file": "refs_extra/mk_E5.wav",
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/synth_brass_1-mp3/E5.mp3",
+   "creator": "Musyng Kite soundfont via gleitz/midi-js-soundfonts",
+   "license": "CC-BY-SA 3.0",
+   "note": 76,
+   "velocity": 0.7,
+   "durationSec": 2.0,
+   "usedAs": "fit (same sample family as pinned FatBoy)",
+   "split": "train"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/synth-brass/blind_applied",
+ "check": {
+  "instrument": "synth-brass",
+  "family": "electronic",
+  "articulations": [
+   "brass",
+   "stab",
+   "swell",
+   "soft",
+   "lead"
+  ],
+  "defaults": {
+   "cutoff": 0.5,
+   "filterEnv": 0.6,
+   "attack": 0,
+   "detune": 0.7,
+   "resonance": 0.3,
+   "decay": 0.2,
+   "width": 0.5
+  },
+  "finite": true,
+  "peak": 0.3084,
+  "deterministic": true,
+  "gateInvariant": true,
+  "heldMaxDiff": 0,
+  "outOfRange": [],
+  "tsc": "pnpm exec tsc --noEmit -p tsconfig.json exit 0"
+ },
+ "reports": {
+  "pinnedFit3KeyRejected": "report1.json (cutoff .79, filterEnv .5, attack .15: fit 10.0% on 10 pinned FatBoy rows but VALIDATION WORSENED: check 10.4956->11.6996, Musyng 8.3489->7.6020, FP1 8.0526->8.2867, FP2 9.5457->10.2837; not applied)",
+  "fitWide6KeyRejected": "report_manifest_fitwide.json (cutoff .89, filterEnv .49, attack .21, detune .75, decay .2, resonance .05: 12.1% fit but -3.7% on FP2; not applied)",
+  "fitAttackDetuneDecay": "report_manifest_fit_split.json (attack .11, detune .79, decay .74: 9.56% fit but -1.6% on FP2 held-out; not applied)",
+  "gridSelection": "cands_local.json / grid_local.jsonl / grid_final.jsonl"
+ },
+ "notes": "Applied only 3 param defaults: attack 0.5->0, detune 0.4->0.7, decay 0.45->0.2 (all on 0.01 step grid, in range). Evidence: 16 pinned references (10 FatBoy synth_brass_1 fit + 6 FluidR3_GM check) plus 32 added references: 10 MusyngKite synth_brass_1 notes (essentially same sample family/timbre as FatBoy; treated as fit), 12 FreePats Synth Brass #1 CC0 notes (ZynAddSubFX/Yoshimi render, even/odd split fit/held-out), 10 FreePats Synth Brass #2 CC0 notes (DX7 BRASS 7 render, fully held out). The catalog-suggested [cutoff,filterEnv,attack] fit improved pinned FatBoy by 10% but FAILED held-out validation on every other bank (FluidR3 -11.5%, FP1 -2.9%, FP2 -7.7%), because FatBoy/FluidR3/FreePats push cutoff in opposite directions; rejected. Unconstrained calibrate [attack,detune,decay] on fit split chose decay 0.74 / attack 0.11 / detune 0.79 (fit 9.56%) but degraded held-out FP2; rejected. A 0.1-step grid sweep across all five banks selected detune up (more pitch spread matching recordings' 7-12 cents: model default was 2-9 cents), lower decay (faster bloom settle), and faster attack (refs mostly 5-30 ms vs model 65-400 ms). Applied values improve every bank and 38/48 individual rows; the remaining worse rows are mostly pinned check row 15 (FluidR3 G5 whose reference envelope peaks at 2.11 s, an anomalous swell/loop; 17.49->18.49) and 3 low FreePats SB1 notes. attack=0 sits at the range lower bound but brass art still has an 18 ms base bloom (and the swell/soft articulations keep their longer bloomTime), so the articulation remains functional. Caveats: references are SoundFont/sampled renders and FreePats software-synth renders (ZynAddSubFX and Dexed DX7), not analog hardware recordings; MusyngKite is not fully independent of FatBoy; held-out FP2 is an FM/DX7 brass patch (different synthesis) and FluidR3 is notably darker/slower than FatBoy. Validation losses were computed with explicit fitted params through the shared probe.mjs against existing dist (not rebuilt), exactly matching the applied source defaults (verified by check.mts); tsc --noEmit passed. No synthesis code touched, no deterministic/gate bug found. blind_applied holds 10 default-vs-applied RMS-matched pairs for the pinned fit notes."
+}

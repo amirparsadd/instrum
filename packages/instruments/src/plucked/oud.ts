@@ -103,7 +103,7 @@ function addRishaClick(
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples - offset, Math.floor(0.024 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1700 + brightness * 2900, 800, sr * 0.4), 0.85);
   const tau = 0.0013 + 0.0012 * (1 - brightness);
   const tockF = 540 + brightness * 260;
@@ -351,7 +351,7 @@ export const oud = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0.68,
       step: 0.01,
       description: 'String brightness and top-end — dark and mellow (0) to bright and open (1)',
     },
@@ -360,7 +360,7 @@ export const oud = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.61,
+      default: 1,
       step: 0.01,
       description: 'How long the courses ring — short and dry (0) to long and singing (1)',
     },
@@ -369,7 +369,7 @@ export const oud = defineInstrument({
       label: 'Bowl Resonance',
       min: 0,
       max: 1,
-      default: 0.78,
+      default: 1,
       step: 0.01,
       description: 'Warmth and hollow woody character of the pear-shaped bowl body',
     },
@@ -387,7 +387,7 @@ export const oud = defineInstrument({
       label: 'Course Detune',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.45,
       step: 0.01,
       description: 'Detuning between the paired strings of each course — from a single string (0) to rich chorus (1)',
     },

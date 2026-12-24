@@ -1,0 +1,43 @@
+{
+  "instrument": "oud",
+  "file": "packages/instruments/src/plucked/oud.ts",
+  "changed": {
+    "brightness": { "from": 0.29, "to": 0.68 },
+    "sustain": { "from": 0.61, "to": 1.0 },
+    "body": { "from": 0.78, "to": 1.0 },
+    "chorus": { "from": 0.55, "to": 0.45 }
+  },
+  "fitLoss": { "baseline": 8.4236, "fitted": 7.2147, "improvementPct": 14.35 },
+  "validationLoss": { "baseline": 7.641, "fitted": 6.79, "improvementPct": 11.15 },
+  "validationDetails": {
+    "rows": 9,
+    "heldOut": [
+      "pinned hammondman a2 (note 45)",
+      "pinned MG_NYC Oud_A2a (note 45)",
+      "tarane468 #2 Oud Motif F#1 (note 42, measured F#2 92.5 Hz)",
+      "tarane468 #8 Oud Motif F#3 (note 66)",
+      "Old Akai 'Oud.wav' collection excerpts (notes 51, 46, 56, 48, 53)"
+    ],
+    "benchmarkStyle800msDistance": { "baseline": 5.983, "fitted": 5.42, "improvementPct": 9.41 }
+  },
+  "validated": true,
+  "references": { "pinned": 4, "additional": 13, "additionalSourceRecordings": 9, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://freesound.org/people/hammondman/sounds/172684/", "license": "CC0", "note": "pinned, c3.wav" },
+    { "url": "https://freesound.org/people/hammondman/sounds/172682/", "license": "CC0", "note": "pinned, g2.wav" },
+    { "url": "https://freesound.org/people/hammondman/sounds/172683/", "license": "CC0", "note": "pinned, a2.wav (held-out)" },
+    { "url": "https://freesound.org/people/MG_NYC/sounds/328871/", "license": "CC0", "note": "pinned, Oud_A2a.wav (held-out)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550873/", "license": "CC0", "note": "Oud Motif A1 (note 45)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550876/", "license": "CC0", "note": "Oud Motif D1 (note 38)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550880/", "license": "CC0", "note": "Oud Motif D2 (note 50)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550879/", "license": "CC0", "note": "Oud Motif F#2 (note 54)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550878/", "license": "CC0", "note": "Oud Motif A2 (note 57)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550877/", "license": "CC0", "note": "Oud Motif D3 (note 62)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550874/", "license": "CC0", "note": "Oud Motif F#1 (note 42, held-out)" },
+    { "url": "https://freesound.org/people/tarane468/sounds/550882/", "license": "CC0", "note": "Oud Motif F#3 (note 66, held-out)" },
+    { "url": "https://freesound.org/people/--DeletedUser--/sounds/160461/", "license": "CC0", "note": "Oud.wav collection, 5 excerpted notes held-out (51, 46, 56, 48, 53)" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/oud/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Pinned set was only 4 short notes (notes 43/45/48, two of them duplicates of the same A2 recording), so 9 additional CC0 freesound recordings were added: 8 held single-note 'Oud Motif' files from tarane468 (notes 38-66, Yamaha octave naming verified by pitch analysis) and excerpts from the old Akai 'Oud.wav' sample collection. Fit keys brightness/sustain/body/chorus via tools/calibrate.py: loss 8.424 -> 7.215 (14.35%). Held-out validation on 9 untouched rows: 7.641 -> 6.790 (11.15%), confirmed by an independent benchmark-style 800 ms spectral/envelope distance 5.983 -> 5.420 (9.41%). Chorus was added beyond the suggested fit keys; it improved both fit and validation (~2 pp) though its loss curve has a narrow minimum around 0.44-0.46. sustain and body hit the upper bound 1.0 (real oud courses ring long and the bowl has strong low-mid resonance); brightness rose from dark 0.29 to 0.68 for the brighter risha attack. Caveats: tools/references.json still lists a stale baseline (0.45/0.45/0.62), not used by the calibrator; per-row results are mixed (the dry old Akai excerpts for notes 48/51/56 got slightly worse while all other rows improved), and risha/tremolo/taqsim articulations were not separately calibrated (no isolated references). Peak amplitude of the check render is 1.297 (unchanged in code, gain/tail untouched). The in-function ctx.p fallbacks (e.g. 0.29/0.61/0.78/0.55) were intentionally left untouched per the rule limiting edits to params[].default. Rejected candidates (not used) are listed in sources.json."
+}

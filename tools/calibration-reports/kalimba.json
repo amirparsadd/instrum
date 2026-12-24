@@ -1,0 +1,68 @@
+{
+  "instrument": "kalimba",
+  "file": "packages/instruments/src/percussion/kalimba.ts",
+  "changed": {
+    "tine": {
+      "from": 0.34,
+      "to": 0.2
+    },
+    "decay": {
+      "from": 0.34,
+      "to": 0.69
+    },
+    "body": {
+      "from": 0.66,
+      "to": 0.27
+    },
+    "inharmonic": {
+      "from": 0.5,
+      "to": 0.35
+    }
+  },
+  "fitLoss": {
+    "baseline": 4.7111,
+    "fitted": 4.1,
+    "improvementPct": 12.97
+  },
+  "validationLoss": {
+    "baseline": 5.0533,
+    "fitted": 4.6921,
+    "improvementPct": 7.15
+  },
+  "validationSets": {
+    "pinnedHeldOutCheck4rows": {
+      "baseline": 5.0533,
+      "fitted": 4.6921,
+      "improvementPct": 7.15
+    },
+    "extraKenya_inFitOnly": true,
+    "tanzaniaOutOfDomain8rows": {
+      "baseline": 4.2871,
+      "fitted": 4.4599,
+      "improvementPct": -4.03
+    }
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 14,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/kalimba/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true
+  },
+  "notes": "Fitted on 12 Kenya mbira notes (6 pinned fit-split + 6 extra VCSL Kenya notes) with tine,decay,body,inharmonic; 3-key fit gave 11.0%-12.5%. Validated on 4 held-out pinned check notes (corrected 09.wav label 59->71): loss 5.0533->4.6921 (-7.15%) with all per-row losses except one improving. Out-of-domain Tanzania mbira (8 held-out notes) got 4.0% worse, consistent with a different instrument/buzz profile; not used in fit. click and buzz left unchanged (click tested, no gain). check.mts passes deterministic/gateInvariant/finite with no out-of-range defaults; tsc clean."
+}

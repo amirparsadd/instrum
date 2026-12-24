@@ -1,0 +1,124 @@
+{
+ "instrument": "clarinet",
+ "file": "packages/instruments/src/woodwinds/clarinet.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.34,
+   "to": 0.48
+  },
+  "breath": {
+   "from": 0.09,
+   "to": 0
+  },
+  "hollowness": {
+   "from": 0.94,
+   "to": 0.55
+  },
+  "vibratoDepth": {
+   "from": 11,
+   "to": 5
+  },
+  "attack": {
+   "from": 0.035,
+   "to": 0.09
+  }
+ },
+ "fitLoss": {
+  "baseline": 10.5001,
+  "fitted": 9.5238,
+  "improvementPct": 9.3
+ },
+ "validationLoss": {
+  "baseline": 9.6282,
+  "fitted": 8.5618,
+  "improvementPct": 11.08
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 8,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v1_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F%235_v3_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%234_v2_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%233_v3_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%232_v2_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v3_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.D4.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.F4.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.A4.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.F5.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.A3.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.Gb4.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.C5.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Clarinet/BbClarinet.ff.Eb5.stereo.aif",
+   "license": "University of Iowa MIS free-use terms (see site)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/clarinet/blind2",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit on 6 pinned VSCO-2-CE fit notes plus 4 University of Iowa MIS Bb-clarinet ff notes (D4,F4,A4,F5); validated on held-out 4 pinned VSCO check notes plus 4 different Iowa MIS notes (A3,Gb4,C5,Eb5). Held-out loss improved 11.1% (all 8 rows improved), all-14 loss improved 10.1%. Every parameter contributed monotonically on held-out data. Pinned reference 04 (F#5 URL) measured as F6 (1396 Hz) and its sha256 did not match the pinned hash, so the manifest relabeled it MIDI 89; pinned entry 90 is likely mislabeled or upstream-updated. Calibration runs against existing dist with explicit param overrides; check.mts on source passes. breath=0 means no default air noise (real clarinets are fairly dry but not zero; fit chose the boundary). attack=0.09 s is longer than a typical tongued onset because the sustained reference samples have slow swells and the loss metric aligns on first audible signal; it improved held-out rows too, but may sound softer than a crisp real attack. hollowness 0.55 raises even-harmonic content (real clarinet spectra do contain measurable even partials) while brightness 0.48 preserves upper-harmonic energy."
+}

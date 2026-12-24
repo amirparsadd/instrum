@@ -297,7 +297,7 @@ function renderClavinet(ctx: VoiceContext): void {
   const clickLevel = (0.05 + 0.24 * Math.pow(vel, 1.3)) * art.clickMul * (0.5 + 0.65 * driveAmt + 0.35 * pickup);
   if (clickLevel > 0.0015) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.02 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const hp = new Biquad(sr, 'highpass', 900, 0.8);
     const bp = new Biquad(sr, 'bandpass', clamp(2000 + 1700 * pickup, 1000, 6500), 1.0);
     const click = new Float32Array(clickLen);
@@ -360,7 +360,7 @@ export const clavinet = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.61,
+      default: 1,
       step: 0.01,
       description: 'String sustain before the note fades — tight snaps (0) to long ringing riffs (1)',
     },
@@ -369,7 +369,7 @@ export const clavinet = defineInstrument({
       label: 'Damping',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0,
       step: 0.01,
       description: 'High-frequency damping of the string — bright and wiry (0) to thumpy and dull (1)',
     },
@@ -396,7 +396,7 @@ export const clavinet = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.21,
       step: 0.01,
       description: 'Overall low-pass voicing of the pickup output',
     },

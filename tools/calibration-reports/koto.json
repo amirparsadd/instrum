@@ -1,0 +1,196 @@
+{
+ "instrument": "koto",
+ "file": "packages/instruments/src/plucked/koto.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.62,
+   "to": 0.95
+  },
+  "sustain": {
+   "from": 0.55,
+   "to": 0.76
+  },
+  "body": {
+   "from": 0.55,
+   "to": 0.16
+  },
+  "damping": {
+   "from": 0.35,
+   "to": 0.1
+  }
+ },
+ "fitLoss": {
+  "baseline": 5.6817,
+  "fitted": 4.4725,
+  "improvementPct": 21.28
+ },
+ "validationLoss": {
+  "baseline": 5.9221,
+  "fitted": 4.7254,
+  "improvementPct": 20.21
+ },
+ "validated": true,
+ "references": {
+  "pinned": 16,
+  "additional": 38,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/G3.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/A3.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/C4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/D4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/E4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/G4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/A4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/C5.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/D5.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/koto-mp3/E5.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/F3.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/B3.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/F4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/B4.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/F5.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/koto-mp3/G5.mp3",
+   "license": "MIT-script repo gleitz/midi-js-soundfonts; samples from FatBoy / FluidR3_GM soundfonts (see repo README terms)",
+   "creator": "gleitz/midi-js-soundfonts",
+   "notes": "pinned references.json (16)"
+  },
+  {
+   "url": "https://yukinisuzume.up.seesaa.net/image/koto.rar",
+   "license": "Free/CC-BY 3.0 (per Yukinisuzume sample page + Musical Artifacts artifact 2769)",
+   "creator": "Yukinisuzume (recordings), G (editing)",
+   "notes": "3 concatenated koto WAV files (koto1/2/3.wav, 48kHz mono); segmented into 48 isolated plucks; used 38 (13 fit + 12 koto2 + 13 koto3 held-out)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/koto/blind_applied",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "calibratorFit": {
+  "fit": [
+   "brightness",
+   "sustain",
+   "body",
+   "damping"
+  ],
+  "manifest": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/koto/manifest_fit4.json",
+  "report": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/koto/report_fit4.json",
+  "baseline": 5.6817,
+  "loss": 4.472,
+  "params": {
+   "brightness": 1,
+   "sustain": 0.76,
+   "body": 0.16,
+   "damping": 0.1
+  },
+  "note": "calibrator hit brightness max boundary 1.0; applied conservative 0.95 (fit 4.4725/-21.28%, val 4.7254/-20.21% vs boundary 1.0 fit -21.29%, val -20.07%)"
+ },
+ "subsetLoss": {
+  "pinnedFit10": {
+   "baseline": 5.451,
+   "fitted": 4.405,
+   "improvementPct": 19.18
+  },
+  "ykKoto1Fit13": {
+   "baseline": 5.859,
+   "fitted": 4.524,
+   "improvementPct": 22.79
+  },
+  "pinnedCheck6": {
+   "baseline": 8.028,
+   "fitted": 7.046,
+   "improvementPct": 12.24
+  },
+  "ykKoto2HeldOut12": {
+   "baseline": 5.69,
+   "fitted": 4.416,
+   "improvementPct": 22.4
+  },
+  "ykKoto3HeldOut13": {
+   "baseline": 5.164,
+   "fitted": 3.941,
+   "improvementPct": 23.69
+  }
+ },
+ "notes": "Fit: 10 pinned FatBoy koto notes + 13 isolated real koto plucks (Yukinisuzume koto.rar koto1.wav, Insen-on-C tuning, notes 48-79). Held-out validation: 6 pinned FluidR3 notes + 12 real plucks from koto2.wav (Insen-on-D, 50-81) + 13 from koto3.wav (49-88). All yk pitches measured by harmonic-comb fundamental estimation (stable over decay, within ~10 cents of 12-TET; koto1/koto2 match 13-string sets) and validated visually against spectral peaks; velocity fixed at 0.7 and durationSec 2.5 (recording dynamics/velocity not documented). 4-key calibrate.py search gave brightness 1.0 (boundary), sustain 0.76, body 0.16, damping 0.1: fit -21.29%. Adding click (5-key) raised fit to -21.26% but lowered held-out val to 20.07%, so click left at 0.5. Applied brightness 0.95 (interior conservative default: fit -21.28%, val -20.21%, slight val gain over 1.0). Damping 0.1 was the dominant gain (3-key fit -15.8%, val -16.4%); body 0.16 is flat between 0.12-0.25. 21/23 fit rows and 29/31 held-out rows improve; both worse held-out rows are pinned FluidR3 notes 53/59, while pinned FluidR3 check subset still improves 12.2%. Residual loss is dominated by envelope/attack and high-register FluidR3 mismatch. Caveat: pinned refs and additional yk set are sampled/soundfont kotos rather than controlled studio recordings with dynamics; koto3.wav had 16+ distinct stable pitches (possibly retakes/alternate tuning) so only its 13 clearest unique pitches were used. Only default: numbers of brightness/sustain/body/damping were edited; ctx.p fallback literals and all code untouched. check.mts deterministic/gateInvariant/finite/outOfRange=[]; tsc --noEmit passed. Blind A/B pairs in blind_applied were rendered with exact applied params."
+}

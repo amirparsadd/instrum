@@ -142,7 +142,7 @@ function addBachi(
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples - offset, Math.floor(0.032 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2100 + brightness * 2500, 900, sr * 0.4), 0.95);
   const tau = 0.0009 + 0.0009 * (1 - brightness);
   const skinF = 240 + 140 * body;
@@ -169,7 +169,7 @@ function addSnap(ctx: VoiceContext, level: number, pan: number, brightness: numb
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples, Math.floor(0.14 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1300 + brightness * 1700, 800, sr * 0.4), 0.55);
   const lp = new Biquad(sr, 'lowpass', 420, 0.7);
   const work = ctx.work;
@@ -339,7 +339,7 @@ export const shamisen = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.76,
+      default: 0.95,
       step: 0.01,
       description: 'String and plectrum brightness — dark and woody (0) to cutting and sharp (1)',
     },
@@ -348,7 +348,7 @@ export const shamisen = defineInstrument({
       label: 'String Decay',
       min: 0,
       max: 1,
-      default: 0.58,
+      default: 0.97,
       step: 0.01,
       description: 'Length of the string ring — tight and staccato (0) to longer and fuller (1)',
     },
@@ -357,7 +357,7 @@ export const shamisen = defineInstrument({
       label: 'Skin Body Resonance',
       min: 0,
       max: 1,
-      default: 0.6,
+      default: 0.9,
       step: 0.01,
       description: 'Strength of the nasal skin-box resonances around 165–1250 Hz',
     },
@@ -375,7 +375,7 @@ export const shamisen = defineInstrument({
       label: 'String Damping',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.13,
       step: 0.01,
       description: 'High-frequency damping in the string — more damping is drier and duller',
     },

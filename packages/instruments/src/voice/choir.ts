@@ -204,6 +204,9 @@ function renderChoir(ctx: VoiceContext): void {
     const [panL, panR] = panGainsOf(pan);
     const singerGain = ensembleGain * ctx.rng.range(0.8, 1.0);
 
+    // The gentle 5% swell levels off after a fixed absolute time instead of being
+    // stretched across the whole gate, so a held voice is identical for any note length.
+    const swellSpan = 0.6;
     // Precompute the singer's level at release (same for L/R).
     let levelAtGate = 0;
     if (activeGate > 0) {
@@ -211,7 +214,7 @@ function renderChoir(ctx: VoiceContext): void {
         const x = activeGate / att;
         levelAtGate = x * x * (3 - 2 * x);
       } else {
-        levelAtGate = 1 + 0.05 * smoothstep(att, Math.max(att + 0.4, activeGate), activeGate);
+        levelAtGate = 1 + 0.05 * smoothstep(att, att + swellSpan, activeGate);
       }
     }
 
@@ -225,7 +228,7 @@ function renderChoir(ctx: VoiceContext): void {
         const x = t / att;
         e = x * x * (3 - 2 * x);
       } else if (t <= activeGate) {
-        e = 1 + 0.05 * smoothstep(att, Math.max(att + 0.4, activeGate), t);
+        e = 1 + 0.05 * smoothstep(att, att + swellSpan, t);
       } else {
         e = levelAtGate * Math.exp(-(t - activeGate) / relTau);
         if (e < 1e-5) break;
@@ -281,8 +284,8 @@ function renderChoir(ctx: VoiceContext): void {
     const bpR = new Biquad(sr, 'bandpass', noiseF * 1.07, 0.62);
     const hpL = new Biquad(sr, 'highpass', 420, 0.7);
     const hpR = new Biquad(sr, 'highpass', 420, 0.7);
-    const nzL = new Noise('white', ctx.rng);
-    const nzR = new Noise('white', ctx.rng);
+    const nzL = new Noise('white', ctx.rng.fork());
+    const nzR = new Noise('white', ctx.rng.fork());
     const cross = 0.16 + 0.24 * width;
     const direct = 1 - cross * 0.5;
 
@@ -380,7 +383,7 @@ export const choir = defineInstrument({
       label: 'Singer Detune',
       min: 0,
       max: 1,
-      default: 0.42,
+      default: 0.52,
       step: 0.01,
       description: 'Pitch spread and timing scatter between singers — from tightly unison (0) to a loose, chorusing crowd (1)',
     },
@@ -418,7 +421,7 @@ export const choir = defineInstrument({
       label: 'Breath',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0,
       step: 0.01,
       description: 'Amount of airy breath noise and soft "h" onset blended into the choir',
     },
@@ -427,7 +430,7 @@ export const choir = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.44,
       step: 0.01,
       description: 'Vowel colour — dark and rounded (0) to bright, soaring upper formants (1)',
     },

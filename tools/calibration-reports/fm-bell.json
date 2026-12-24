@@ -1,0 +1,100 @@
+{
+  "instrument": "fm-bell",
+  "file": "packages/instruments/src/electronic/fm-bell.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.39,
+      "to": 0
+    },
+    "decay": {
+      "from": 0.44,
+      "to": 0.34
+    },
+    "overtone": {
+      "from": 0.19,
+      "to": 0
+    },
+    "shimmer": {
+      "from": 0.3,
+      "to": 0
+    }
+  },
+  "fitLoss": {
+    "baseline": 7.3501,
+    "fitted": 5.2244,
+    "improvementPct": 28.9
+  },
+  "validationLoss": {
+    "baseline": 8.6966,
+    "fitted": 7.8608,
+    "improvementPct": 9.6
+  },
+  "validated": true,
+  "references": {
+    "pinned": 4,
+    "additional": 12,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://cdn.freesound.org/previews/885/885362_19717472-hq.mp3",
+      "license": "Freesound preview"
+    },
+    {
+      "url": "https://cdn.freesound.org/previews/712/712390_11045610-hq.mp3",
+      "license": "Freesound preview"
+    },
+    {
+      "url": "https://cdn.freesound.org/previews/26/26419_19852-hq.mp3",
+      "license": "Freesound preview"
+    },
+    {
+      "url": "https://cdn.freesound.org/previews/484/484665_2448533-hq.mp3",
+      "license": "Freesound preview"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C4_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E4_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C5_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E5_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_G%235_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_G%234_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C6_r01_main.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_G5_01.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%201/chimes_C4_p_rr1.wav",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/fm-bell/blind2",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit used 2 pinned-fit (21,23) + 6 VCSL Hand Chimes/Glockenspiel rows (8 total); held-out validation used the 2 pinned check rows (22,20) + 3 VCSL rows (chime G#4, chime C6, tubular bell C4), 9.6% mean loss drop (4/5 rows improved or flat). Caveat: the two pinned freesound check rows alone were flat/slightly worse (8.70->8.74, -0.5%), and tubular bell was essentially flat (11.15->11.12); gains come mainly from the held-out hand chimes, which are the closest pitched real analogue to this synthetic bell. VCSL chime/glock labels were shifted +12 semitones after onset spectrum showed they sound an octave above written pitch. Fitted values landed on the lower boundary (0) for brightness/overtone/shimmer; those parameters remain non-degenerate at 0 (base mod index and residual shimmer gain persist). Note file header comment still references original characteristic sound; only defaults were edited. check.mts passed deterministic/gateInvariant/finite with outOfRange []; tsc --noEmit clean."
+}

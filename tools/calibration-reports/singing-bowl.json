@@ -1,0 +1,49 @@
+{
+  "instrument": "singing-bowl",
+  "file": "packages/instruments/src/experimental/singing-bowl.ts",
+  "changed": {
+    "sustain": { "from": 0.6, "to": 0.99 },
+    "beating": { "from": 0.45, "to": 0.65 },
+    "brightness": { "from": 0.34, "to": 0.22 },
+    "partials": { "from": 0.66, "to": 0.85 }
+  },
+  "fitLoss": { "baseline": 7.073, "fitted": 5.801, "improvementPct": 18.0 },
+  "validationLoss": { "baseline": 10.461, "fitted": 9.167, "improvementPct": 12.4 },
+  "validationDetails": {
+    "freshHoldout": { "rows": 4, "notes": [53, 45, 75, 65], "baseline": 10.461, "fitted": 9.167, "improvementPct": 12.4, "perRowImproved": "4/4" },
+    "pinnedAndEarlierCheck": { "rows": 5, "baseline": 7.989, "fitted": 7.873, "improvementPct": 1.4 },
+    "pinnedHoldout": { "rows": 2, "baseline": 17.257, "fitted": 15.759, "improvementPct": 8.7 },
+    "combinedHeldOut11Rows": { "baseline": 10.573, "fitted": 9.777, "improvementPct": 7.5 }
+  },
+  "validated": true,
+  "references": { "pinned": 5, "additional": 12, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://freesound.org/people/juskiddink/sounds/122650/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/steffcaffrey/sounds/449951/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/zambolino/sounds/439235/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/FlashTrauma/sounds/398285/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/macdaddyno1/sounds/352611/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/Fumbananana420/sounds/697529/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/sonocrea/sounds/848194/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/Qvantor/sounds/879800/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/iainmccurdy/sounds/577856/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/JAMBATI/sounds/880362/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/TheGreenEyedGhost/sounds/707797/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/xUMR/sounds/478658/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/ari__inez/sounds/828529/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/juskiddink/sounds/122647/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/the_very_Real_Horst/sounds/240934/", "license": "CC0 1.0" },
+    { "url": "https://freesound.org/people/naturenotesuk/sounds/667491/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/cerval_23/sounds/484282/", "license": "CC0 1.0" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/singing-bowl/blind_applied",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "artifacts": {
+    "fitManifest": "fit2_manifest.json (6 single-strike recordings: 1 pinned + 5 additional, notes 60-77)",
+    "checkManifest": "check_manifest.json (5 earlier held-out rows: 2 pinned + 3 additional)",
+    "freshValidationManifest": "fresh_manifest.json (4 untouched recordings located after parameter selection, notes 45-75)",
+    "calibrateFitOnlyReport": "report_final.json (uses fit keys sustain/beating/brightness/partials; calibration-only optimum was sustain 0.99, beating 0.7, brightness 0.3, partials 0.8 -> 17.8% on fit but only ~0% on held-out, so final values were rounded to the robust region that improves fit AND all holdout sets)",
+    "evalScripts": ["evalperrow.py", "sweep.py", "make_blind.py", "analyze.py", "inspect_env.py"]
+  },
+  "notes": "Pinned set had only 5 refs (2 readable single-strike), so 16 additional Freesound previews (CC0/CC-BY) were downloaded; 12 were used after trimming to isolated strikes, 4 were unusable (multi-hit/drone/ambiguous). Fit set = 6 clean single strikes (D5, C5, A4, C4, F5, D4). A calibrate.py run with the suggested keys [brightness,partials,mallet] improved fit <1% and worsened held-out (+0.8%), and a 6-key run (18% fit) overfit (held-out -0.8%). The applied 4-parameter region was selected by coarse grid over sustain/beating/brightness/partials using a 5-row check set and verified on a 4-row fresh set never used in selection (all 4 fresh rows improve, +12.4%). mallet/attack/width were left unchanged (negligible loss impact, <0.2%). Main remaining regression: pinned high bowl 398285 (note 82) gets worse with longer sustain (8.58 -> 10.37); overall 14 of 17 evaluated rows improve (regressions are the pinned high bowl 398285, the short ping 478658 and beat-heavy 600 Hz strike 828529, all small except 398285). Model limitation (not fixed here): the synth uses fixed partial ratios [1,2.71,5.12,8.4,11.9] and very slow doublet beating, whereas real bowls show beat rates around 1-3 Hz, widely different partial strengths per bowl, and sometimes 2x/5.4x ratios; no parameter edit can fix those. True source default (0.34/0.66/0.56) differs from reference 'baseline' metadata (0.5/0.5/0.4) in references.json, so calibration was run against the built dist defaults (identical to source). check.mts after edit: deterministic true, gateInvariant true, finite true, outOfRange [], defaults 0.99/0.65/0.22/0.85/0.56/0.6/0.4. tsc --noEmit passed. Only 4 default: lines changed."
+}

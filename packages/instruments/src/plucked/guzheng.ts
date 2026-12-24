@@ -99,7 +99,7 @@ function addPickNoise(ctx: VoiceContext, level: number, pan: number, brightness:
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples, Math.floor(0.02 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2900 + brightness * 2700, 1200, sr * 0.42), 0.9);
   const tau = 0.0009 + 0.001 * (1 - brightness);
   const chirpF = 3400 + brightness * 1800;

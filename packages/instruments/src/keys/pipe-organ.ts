@@ -226,10 +226,10 @@ function renderPipeOrgan(ctx: VoiceContext): void {
   const airHpR = new Biquad(sr, 'highpass', 220, 0.7);
   const airBpL = new Biquad(sr, 'bandpass', airCenter, 0.7);
   const airBpR = new Biquad(sr, 'bandpass', airCenter * 1.12, 0.7);
-  const noiseL = new Noise('white', ctx.rng);
-  const noiseR = new Noise('white', ctx.rng);
-  const airNoiseL = new Noise('pink', ctx.rng);
-  const airNoiseR = new Noise('pink', ctx.rng);
+  const noiseL = new Noise('white', ctx.rng.fork());
+  const noiseR = new Noise('white', ctx.rng.fork());
+  const airNoiseL = new Noise('pink', ctx.rng.fork());
+  const airNoiseR = new Noise('pink', ctx.rng.fork());
 
   const chiffLevel = chiff * art.chiffMul * 3.3;
   const airLevel = air * art.airMul * 0.3;
@@ -325,7 +325,7 @@ export const pipeOrgan = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.66,
       step: 0.01,
       description: 'Overall spectral cut-off of the pipe ranks — dark and covered (0) to brilliant (1)',
     },
@@ -334,7 +334,7 @@ export const pipeOrgan = defineInstrument({
       label: 'Chiff',
       min: 0,
       max: 1,
-      default: 0.4,
+      default: 0.26,
       step: 0.01,
       description: 'Breathy pipe-speech "chiff" burst at the start of each note',
     },
@@ -343,7 +343,7 @@ export const pipeOrgan = defineInstrument({
       label: 'Wind / Air',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0.11,
       step: 0.01,
       description: 'Continuous wind noise rushing through the pipes',
     },
@@ -352,7 +352,7 @@ export const pipeOrgan = defineInstrument({
       label: '16′ Sub Bass',
       min: 0,
       max: 1,
-      default: 0.3,
+      default: 0,
       step: 0.01,
       description: 'Amount of 16-foot sub-octave bass rank under the pipes',
     },

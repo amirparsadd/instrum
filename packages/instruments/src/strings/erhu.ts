@@ -345,7 +345,7 @@ function renderErhu(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.016 + 0.085 * bowNoise * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2400 + effBright * 2200 + (art.noiseAdd ?? 0), 800, 7500), 0.8);
   const outL = ctx.out.left;
   const outR = ctx.out.right;
@@ -417,7 +417,7 @@ export const erhu = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.09,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — mellow and reedy (0) to sharp, buzzing and brilliant (1)',
     },
@@ -426,7 +426,7 @@ export const erhu = defineInstrument({
       label: 'Vibrato Rate',
       min: 4,
       max: 8.5,
-      default: 6,
+      default: 6.45,
       step: 0.05,
       unit: 'Hz',
       description: 'Speed of the left-hand vibrato',
@@ -436,7 +436,7 @@ export const erhu = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 70,
-      default: 28,
+      default: 18,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the vibrato in cents (the Wide Vibrato articulation adds an extra amount on top)',
@@ -446,7 +446,7 @@ export const erhu = defineInstrument({
       label: 'Bow Noise',
       min: 0,
       max: 1,
-      default: 0.24,
+      default: 0,
       step: 0.01,
       description: 'Amount of bow-hair hiss and breathy bow bite around the tone',
     },
@@ -455,7 +455,7 @@ export const erhu = defineInstrument({
       label: 'Snakeskin Resonance',
       min: 0,
       max: 1,
-      default: 0.76,
+      default: 0.41,
       step: 0.01,
       description: 'Strength of the small resonator and its nasal 1.1–1.8 kHz cluster — thin and open (0) to honky and vocal (1)',
     },

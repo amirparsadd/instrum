@@ -246,7 +246,7 @@ function renderOboe(ctx: VoiceContext): void {
 
   // ---- reed noise + onset burst --------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp((2500 + brightness * 1100 + reed * 800) * art.noiseCenterMul, 600, Math.min(8000, nyq * 0.85));
   const bp = new Biquad(sr, 'bandpass', center, 0.95);
   const chiffTau = Math.max(0.005, art.chiffTau);
@@ -327,7 +327,7 @@ export const oboe = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0.05,
       step: 0.01,
       description: 'Upper harmonic energy — dark, covered oboe (0) to bright, cutting and brilliant (1)',
     },
@@ -336,7 +336,7 @@ export const oboe = defineInstrument({
       label: 'Reed / Nasal Formant',
       min: 0,
       max: 1,
-      default: 0.49,
+      default: 0.2,
       step: 0.01,
       description: 'Strength of the double-reed formant peaks around 1.1 kHz and 2.7 kHz — from smooth to deeply nasal',
     },
@@ -345,7 +345,7 @@ export const oboe = defineInstrument({
       label: 'Breath / Reed Noise',
       min: 0,
       max: 1,
-      default: 0.14,
+      default: 0.02,
       step: 0.01,
       description: 'Air and reed buzz riding on the tone, plus the chiff at the start of each note',
     },
@@ -354,7 +354,7 @@ export const oboe = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 70,
-      default: 16,
+      default: 9,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the delayed vibrato in cents (0 = straight, pinched tone)',
@@ -374,7 +374,7 @@ export const oboe = defineInstrument({
       label: 'Attack',
       min: 0.006,
       max: 0.15,
-      default: 0.04,
+      default: 0.09,
       step: 0.002,
       unit: 's',
       description: 'How quickly the reed speaks — snappy and tongued (low) to soft and swelled (high)',

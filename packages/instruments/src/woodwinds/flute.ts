@@ -269,7 +269,7 @@ function renderFlute(ctx: VoiceContext): void {
 
   // ---- shaped breath noise with onset chiff ---------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const registerAir = 0.78 + 0.22 * clamp(f / 440, 0.35, 1.2);
   const center = clamp(
     (1400 + tone * 2300 + brightness * 1000) * registerAir * art.noiseCenterMul,
@@ -355,7 +355,7 @@ export const flute = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0.05,
       step: 0.01,
       description: 'Amount of moving air around the tone — from a focused, clear flute to a windy whisper',
     },
@@ -364,7 +364,7 @@ export const flute = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.23,
       step: 0.01,
       description: 'Upper-harmonic energy and air-band presence — mellow and hollow (0) to brilliant and silvery (1)',
     },
@@ -373,7 +373,7 @@ export const flute = defineInstrument({
       label: 'Tone Colour',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.15,
       step: 0.01,
       description: 'Pure wooden pipe (0) to metallic silver edge with brighter, higher air noise (1)',
     },
@@ -382,7 +382,7 @@ export const flute = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 60,
-      default: 14,
+      default: 8,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the delayed breath vibrato in cents (0 = straight tone)',
@@ -402,7 +402,7 @@ export const flute = defineInstrument({
       label: 'Attack / Chiff',
       min: 0.008,
       max: 0.16,
-      default: 0.055,
+      default: 0.14,
       step: 0.002,
       unit: 's',
       description: 'Softness of the breath onset — longer values give a gentle, blooming entry',

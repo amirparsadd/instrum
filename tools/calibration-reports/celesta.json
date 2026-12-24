@@ -1,0 +1,69 @@
+{
+ "instrument": "celesta",
+ "file": "packages/instruments/src/keys/celesta.ts",
+ "changed": {
+  "hardness": {
+   "from": 0.45,
+   "to": 0.35
+  },
+  "decay": {
+   "from": 0.66,
+   "to": 1
+  },
+  "resonator": {
+   "from": 0.66,
+   "to": 1
+  }
+ },
+ "fitLoss": {
+  "baseline": 4.0065,
+  "fitted": 2.5842,
+  "improvementPct": 35.5
+ },
+ "validationLoss": {
+  "pinnedHeldOut": {
+   "baseline": 3.9247,
+   "fitted": 2.5813,
+   "improvementPct": 34.23,
+   "rows": 5
+  },
+  "additionalMacsatHeldOut": {
+   "baseline": 6.1205,
+   "fitted": 5.4622,
+   "improvementPct": 10.76,
+   "rows": 9
+  },
+  "combinedHeldOut": {
+   "baseline": 5.3363,
+   "fitted": 4.4333,
+   "improvementPct": 16.92,
+   "rows": 14
+  }
+ },
+ "validated": true,
+ "references": {
+  "pinned": 12,
+  "additional": 9,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://freesound.org/people/pjcohen/packs/23108/",
+   "creator": "pjcohen",
+   "license": "CC Attribution 4.0 (Freesound sound pages; pinned in tools/references.json)"
+  },
+  {
+   "url": "https://freesound.org/people/Macsat-Rd/packs/23781/",
+   "creator": "Macsat-Rd",
+   "license": "CC0 1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/celesta/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit used the 7 pinned 'fit' split pjcohen celesta notes (MIDI 56-90) with fit keys hardness/decay/resonator; loss 4.007 -> 2.584 (35.5%). Held-out validation: 5 pinned 'check' notes 3.925 -> 2.581 (34.2%); 9 independent Macsat-Rd CC0 celesta recordings (separate instrument/room) 6.121 -> 5.462 (10.8%); combined 14 held-out rows 5.336 -> 4.433 (16.9%). Both decay and resonator optima sat at the top of their [0,1] range (real celesta rings longer and has stronger woody fundamental resonance than the old defaults); hardness optimum is a flat valley 0.28-0.42, calibrate picked 0.35. Adding hammer or detune to the fit gave only +0.2-0.4% extra fit loss reduction and was rejected to keep the change minimal. check.mts passed (deterministic, gateInvariant, finite, no out-of-range defaults); tsc --noEmit passed. Note: validation was scored with explicit fitted params through the existing dist bridge, since rebuilding packages/instruments/dist is disallowed by the brief; the applied source defaults equal those params exactly. Pinned references are reverb-tailed Freesound previews (6 s truncated at 700 KB), so the fit partly reflects room/recording tail as well as the instrument; the Macsat held-out set (drier, varied tails) confirms the direction but with a smaller margin."
+}

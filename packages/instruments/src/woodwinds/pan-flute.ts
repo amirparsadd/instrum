@@ -245,8 +245,8 @@ function renderPanFlute(ctx: VoiceContext): void {
 
   // ---- Air: broad breath noise, jet hiss and onset chuff -------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBody = clamp(f * 1.7, 650, 3600);
   const fJet = clamp(2400 + f * 2.2, 2400, 5600);
   const fChiff = clamp(900 + f * 1.4, 1200, 4200);
@@ -331,7 +331,7 @@ export const panFlute = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.44,
+      default: 0.05,
       step: 0.01,
       description: 'How much breath air surrounds and precedes the tone',
     },
@@ -340,7 +340,7 @@ export const panFlute = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.26,
+      default: 0.15,
       step: 0.01,
       description: 'Warm and hollow (0) to open and projecting (1) upper partials',
     },
@@ -379,7 +379,7 @@ export const panFlute = defineInstrument({
       label: 'Tube Resonance',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 0.92,
       step: 0.01,
       description: 'Strength of the bamboo tube resonance and how hollowly the even partials are suppressed',
     },

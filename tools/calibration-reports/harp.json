@@ -1,0 +1,127 @@
+{
+ "instrument": "harp",
+ "file": "packages/instruments/src/plucked/harp.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.55,
+   "to": 0.16
+  },
+  "sustain": {
+   "from": 0.6,
+   "to": 0.46
+  },
+  "body": {
+   "from": 0.6,
+   "to": 0.99
+  },
+  "pluckPosition": {
+   "from": 0.45,
+   "to": 0.8
+  }
+ },
+ "fitLoss": {
+  "baseline": 7.832,
+  "fitted": 6.85,
+  "improvementPct": 12.54
+ },
+ "validationLoss": {
+  "baseline": 5.428,
+  "fitted": 5.152,
+  "improvementPct": 5.08
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 10,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G5_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E1_f.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F4_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G1_mp.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D7_f.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F6_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B5_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D4_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A6_mf.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A2_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D2_f1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_E3_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_C5_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A4_f1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_G3_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_F2_f1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D6_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_B3_mf1.wav",
+   "license": "CC0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_E5_f1.wav",
+   "license": "CC0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/harp/blind4",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true
+ },
+ "notes": "Fit used 6 pinned VSCO-2-CE fit rows + 4 VCSL rows; validation used 4 pinned check rows + 4 held-out VCSL rows. Fitted 3-key run (brightness/body/sustain) gave 10.4% fit / 2.2% holdout; adding pluckPosition gave 12.5% fit / 5.1% holdout and was applied. Per-row holdout is mixed (high notes slightly worse: A6 4.96->5.16, A4 3.49->4.20; low/mid notes clearly better: G3 7.99->6.07, F2 7.04->5.60). Both reference sets come from Versilian Studios (VSCO-2-CE / VCSL), so validation is not from a fully independent performer/room. Fitted brightness (0.16) is much darker than the old default, consistent with the synth being over-bright versus close-miked harp recordings; nearby values (0.20-0.30) performed similarly on holdout, so this is a broad plateau not a sharp overfit. No synthesis bugs found; check.mts and tsc passed."
+}

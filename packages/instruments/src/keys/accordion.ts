@@ -238,7 +238,7 @@ function renderAccordion(ctx: VoiceContext): void {
   const gateSample = Math.min(usable, Math.floor(ctx.gate * sr));
   const stacDecay = Math.exp(-1 / ((0.08 + 0.05 * (1 - vel)) * sr));
   const swellLen = Math.max(0.2, ctx.gate * 0.92);
-  const noise = new Noise('pink', ctx.rng);
+  const noise = new Noise('pink', ctx.rng.fork());
   const airBp = new Biquad(sr, 'bandpass', 1500 + 700 * bright, 0.85);
   const airLevel = air * art.airMul * 0.42;
   const lfoStart = ctx.rng.range(0, TAU);
@@ -320,7 +320,7 @@ export const accordion = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.7,
       step: 0.01,
       description: 'Reed formant emphasis and high-harmonic presence',
     },
@@ -329,7 +329,7 @@ export const accordion = defineInstrument({
       label: 'Bellows Air',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0.04,
       step: 0.01,
       description: 'Breathy air noise from the bellows and reed valves',
     },

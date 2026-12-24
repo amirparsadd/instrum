@@ -1,11 +1,11 @@
 import { Biquad, bounded, curve, defineInstrument, TAU, type VoiceContext } from '@instrum/core';
 
 const controls = [
-  ['brightness', 'Brightness', 0.55, 'Level of upper string modes'],
-  ['damping', 'Damping', 0.38, 'How quickly harmonics lose energy'],
-  ['pick', 'Pick', 0.45, 'Contact noise at the start of the note'],
+  ['brightness', 'Brightness', 0.9, 'Level of upper string modes'],
+  ['damping', 'Damping', 0.05, 'How quickly harmonics lose energy'],
+  ['pick', 'Pick', 0.1, 'Contact noise at the start of the note'],
   ['drive', 'Drive', 0.18, 'Pickup saturation'],
-  ['release', 'Release', 0.23, 'Time to mute the vibrating string'],
+  ['release', 'Release', 0.55, 'Time to mute the vibrating string'],
 ] as const;
 
 function render(ctx: VoiceContext) {
@@ -42,6 +42,9 @@ function render(ctx: VoiceContext) {
     phase: ctx.rng.range(-0.16, 0.16) + i * 0.35,
   }));
   const contact = new Biquad(sr, 'bandpass', art === 'finger' ? 780 : 1560, 0.82);
+  // Per-sample pick noise on its own stream: the loop runs for gate + tail samples, so
+  // drawing from the main RNG here would make later stages depend on the note length.
+  const touchNoise = ctx.rng.fork();
   let move = 0,
     base = 0,
     phase = 0,
@@ -83,7 +86,7 @@ function render(ctx: VoiceContext) {
         Math.min(1, (0.47 - hz / sr) * 20);
     }
     const scrape = t >= gate ? 0.15 * Math.sin(Math.PI * Math.min(1, (t - gate) / 0.021)) : 0;
-    const touch = contact.process(ctx.rng.range(-1, 1)) * (noise * 0.88 + scrape);
+    const touch = contact.process(touchNoise.range(-1, 1)) * (noise * 0.88 + scrape);
     const gain = 1 + drive(t) * 4;
     work[i] =
       (v * tail * Math.min(1, t / 0.003) * Math.tanh((sample + touch) * gain * 0.45)) / Math.sqrt(gain);

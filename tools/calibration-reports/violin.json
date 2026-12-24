@@ -1,0 +1,170 @@
+{
+ "instrument": "violin",
+ "file": "packages/instruments/src/strings/violin.ts",
+ "changed": {},
+ "fitLoss": {
+  "baseline": 14.6257,
+  "fitted": 14.4671,
+  "improvementPct": 1.08
+ },
+ "validationLoss": {
+  "baseline": 15.7199,
+  "fitted": 15.5536,
+  "improvementPct": 1.06
+ },
+ "validated": false,
+ "candidateParams": {
+  "brightness": 0.25,
+  "body": 0.82,
+  "rosin": 1.0
+ },
+ "candidateParams5Keys": {
+  "brightness": 0.25,
+  "body": 0.86,
+  "rosin": 1.0,
+  "vibratoRate": 6.7,
+  "vibratoDepth": 20
+ },
+ "candidateFit5Keys": {
+  "baseline": 14.6257,
+  "fitted": 14.4407,
+  "improvementPct": 1.27
+ },
+ "gridSearch": {
+  "fitBest": {
+   "params": {
+    "brightness": 0.3,
+    "body": 0.8,
+    "rosin": 1.0
+   },
+   "fitLoss": 14.4687,
+   "valLoss": 15.5756
+  },
+  "note": "100-point grid over brightness/body/rosin; best fit loss ~14.47 vs baseline 14.63 (max possible gain ~1.1%); best validation loss ~15.54 (max ~1.15%)."
+ },
+ "references": {
+  "pinned": 10,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A6_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E5_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C6_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E4_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G3_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G6_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A3_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A3_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E5_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A5_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C6_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E6_f.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E6_p.wav",
+   "license": "CC0-1.0",
+   "creator": "Versilian Studios (VSCO-2-CE)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/violin/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Source file left untouched. Fit on 12 real VSCO-2-CE Solo Violin Arco Vib recordings (6 pinned fit + 6 additional) found only 1.08% loss reduction (14.626 -> 14.467), with extreme boundary-seeking values (brightness 0.39->0.25, body 0.76->0.82, rosin 0.61->1.00). Adding vibratoRate/vibratoDepth gave 1.27% fit / 1.40% held-out. A 100-point grid over brightness/body/rosin confirmed the global optimum is only ~1.1-1.2% better than current defaults on both fit and held-out (10 recordings: 4 pinned check + 6 additional, baseline 15.72 -> candidate 15.55, 1.06%). This is marginal, not clearly better, and pushes rosin to its maximum, so per the brief no defaults were changed; validation direction was consistent but too small to justify. check.mts on untouched source: deterministic, gateInvariant, finite, outOfRange empty. Residual loss is dominated by mismatches not reachable through exposed params (e.g. reference attack/swell envelope, absolute vibrato onset, bow-noise spectral shape)."
+}

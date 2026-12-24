@@ -27,6 +27,8 @@ export function createRng(seed: number | string = 1): Rng {
     return items[Math.floor(next() * items.length)] as T;
   };
   next.sign = () => (next() < 0.5 ? -1 : 1);
+  next.fork = () =>
+    createRng(`${Math.floor(next() * 0x100000000)}:${Math.floor(next() * 0x100000000)}`);
   next.gaussian = () => {
     // Box–Muller transform.
     const u = Math.max(next(), 1e-12);

@@ -268,7 +268,7 @@ function renderVibraphone(ctx: VoiceContext): void {
   const clickLevel = mallet * (0.25 + 0.75 * Math.pow(vel, 1.3)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.035 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(900 + effHard * 3300 + f0 * 0.5, 450, 8500), 0.7);
     const tau = 0.0064 - 0.0032 * effHard;
     const click = new Float32Array(clickLen);
@@ -358,7 +358,7 @@ export const vibraphone = defineInstrument({
       label: 'Mallet Hardness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0,
       step: 0.01,
       description: 'Harder mallets excite the 4th and 10th bar partials and sharpen the strike',
     },
@@ -367,7 +367,7 @@ export const vibraphone = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'Length of the glowing metallic ring',
     },
@@ -376,7 +376,7 @@ export const vibraphone = defineInstrument({
       label: 'Overtone Amount',
       min: 0,
       max: 1,
-      default: 0.5,
+      default: 0.11,
       step: 0.01,
       description: 'Level of the tuned 4th and 10th partials above the fundamental',
     },

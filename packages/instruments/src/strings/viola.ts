@@ -307,7 +307,7 @@ function renderViolaPizz(ctx: VoiceContext, vel: number, brightness: number, bod
   ctx.mix(work, { gain: velGain, pan, length: n });
 
   const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1100 + brightness * 1500, 400, 6000), 1.0);
   for (let i = 0; i < clickLen; i++) {
     const t = i / sr;
@@ -382,7 +382,7 @@ function renderViola(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.02 + 0.085 * rosin * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2000 + effBright * 1900 + (art.noiseAdd ?? 0), 700, 7000), 0.85);
   const outL = ctx.out.left;
   const outR = ctx.out.right;
@@ -483,7 +483,7 @@ export const viola = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0,
       step: 0.01,
       description: 'Amount of bow-hair hiss and bite riding on the bowed tone',
     },

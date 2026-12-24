@@ -1,0 +1,63 @@
+{
+  "instrument": "brass-section",
+  "file": "packages/instruments/src/brass/brass-section.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.71,
+      "to": 0.9
+    },
+    "bloom": {
+      "from": 0.71,
+      "to": 1
+    }
+  },
+  "fitLoss": {
+    "baseline": 13.6678,
+    "fitted": 11.9833,
+    "improvementPct": 12.32
+  },
+  "validationLoss": {
+    "baseline": 13.5882,
+    "fitted": 12.7215,
+    "improvementPct": 6.38,
+    "breakdown": {
+      "fluidR3Check6": {
+        "baseline": 13.5919,
+        "fitted": 13.1052,
+        "improvementPct": 3.58
+      },
+      "musyngKiteAdditional7": {
+        "baseline": 13.5851,
+        "fitted": 12.3927,
+        "improvementPct": 8.78
+      }
+    }
+  },
+  "validated": true,
+  "references": {
+    "pinned": 16,
+    "additional": 7,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/brass_section-mp3/",
+      "license": "CC-BY-SA 4.0/3.0 (FatBoy soundfont, via gleitz/midi-js-soundfonts)"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/brass_section-mp3/",
+      "license": "CC-BY 3.0 (FluidR3_GM)"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/brass_section-mp3/",
+      "license": "CC-BY-SA 3.0 (Musyng Kite)"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/brass-section/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true
+  },
+  "notes": "All references are isolated-note brass-section samples from three independent soundfonts (FatBoy fit, FluidR3_GM and MusyngKite held out). Fitted brightness 0.9 and bloom 1.0; breath search stayed at 0.3 (combined fit suggested 0.36 but it was worse on held-out, so left unchanged). Fit set loss 13.67->11.98 (12.32%), held-out FluidR3 13.59->13.11 (3.58%), held-out MusyngKite 13.59->12.39 (8.78%). Added samples are soundfont multisamples rather than studio recordings; no bug fixes made. check.mts and tsc --noEmit passed."
+}

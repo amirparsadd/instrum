@@ -1,0 +1,82 @@
+{
+ "instrument": "guzheng",
+ "file": "packages/instruments/src/plucked/guzheng.ts",
+ "changed": {},
+ "fitLoss": {
+  "baseline": 7.927,
+  "fitted": 7.707,
+  "improvementPct": 2.78,
+  "manifest": "manifest_allxs_d2.json (33 single-note XSXB guzheng takes, durationSec 2.0, fit keys brightness/resonance/sustain/shimmer)"
+ },
+ "validationLoss": {
+  "baseline": 10.0444,
+  "fitted": 9.8221,
+  "improvementPct": 2.21,
+  "manifest": "manifest_held.json (3 pinned check recordings + 11 held-out XSXB takes at other pitches/round-robins, durationSec 1.5)",
+  "secondary": {
+   "xsxb_rr2_holdout": {
+    "baseline": 6.9097,
+    "fitted": 6.7565,
+    "improvementPct": 2.22
+   },
+   "pinned_check_only": {
+    "baseline": 18.1466,
+    "fitted": 17.7999,
+    "improvementPct": 1.91
+   }
+  }
+ },
+ "validated": false,
+ "candidateNotApplied": {
+  "brightness": {
+   "from": 0.68,
+   "to": 0.79
+  },
+  "resonance": {
+   "from": 0.6,
+   "to": 0.99
+  },
+  "shimmer": {
+   "from": 0.45,
+   "to": 0.84
+  },
+  "note": "Consistent but marginal (~2-2.8%) improvement; per brief a 3-5% loss drop is needed to be meaningful, so defaults were left untouched."
+ },
+ "references": {
+  "pinned": 8,
+  "additional": 34,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://freesound.org/people/Pufermufin/sounds/396868/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/people/neolein/sounds/472707/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/people/nanliu_music/sounds/847157/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/people/xserra/sounds/162088/",
+   "license": "CC-BY 4.0"
+  },
+  {
+   "url": "https://github.com/sparklecatta-lang/XSXB-Band-Samples",
+   "license": "CC0 1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/guzheng/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": [],
+  "peak": 0.8669,
+  "tscExit": 0
+ },
+ "notes": "No change applied (file untouched). Pinned references are mostly musical excerpts (2 of 3 check rows are noisy/overlapping), so I added 34 isolated single-note guzheng FLACs from the CC0 XSXB-Band-Samples repo (same upstream Pufermufin 396868 CC0 recording as pinned 20.mp3; one outlier, guzheng-86, excluded). Fit with calibrate.py on 33 XSXB takes (long window 2.0s, keys brightness/resonance/sustain/shimmer) gave brightness 0.79, resonance 0.99, sustain 0.62 (unchanged), shimmer 0.84: -2.78% train loss. On held-out data this gave -2.22% (XSXB rr2 takes, 8/11 rows improved), -2.21% on full held manifest and -1.91% on the 3 pinned checks; the suggested pinned keys (brightness/resonance/pluckNoise) gave only -1.1..-2.6% and did not generalize cleanly. Higher sustain (0.76-0.82) improved the fit set but degraded the held-out set (overfit), so it was rejected. All improvements are marginal (below the brief's 3-5% meaningful threshold) and a measured metric reward for shimmer comes partly from its effect on the pitch-spread statistic; therefore defaults were left unchanged. Untouched file passes check.mts (deterministic, gateInvariant, finite, no out-of-range defaults) and tsc --noEmit."
+}

@@ -254,8 +254,8 @@ function renderPad(ctx: VoiceContext): void {
 
   // ---- Optional colour processors (only allocated when used) ----
   const airOn = art.airMix > 0;
-  const noiseL = airOn ? new Noise('pink', ctx.rng) : null;
-  const noiseR = airOn ? new Noise('pink', ctx.rng) : null;
+  const noiseL = airOn ? new Noise('pink', ctx.rng.fork()) : null;
+  const noiseR = airOn ? new Noise('pink', ctx.rng.fork()) : null;
   const airFL = airOn ? new SVF(sr, 'bp') : null;
   const airFR = airOn ? new SVF(sr, 'bp') : null;
   const airGain = art.airMix * 0.95;
@@ -474,7 +474,7 @@ export const synthPad = defineInstrument({
       label: 'Cutoff',
       min: 150,
       max: 5000,
-      default: 1100,
+      default: 610,
       step: 10,
       unit: 'Hz',
       description: 'Base low-pass frequency of the pad — lower is darker and softer, higher is more open',
@@ -484,7 +484,7 @@ export const synthPad = defineInstrument({
       label: 'Detune',
       min: 0,
       max: 40,
-      default: 20.5,
+      default: 22,
       step: 0.5,
       unit: 'cents',
       description: 'Spread of the supersaw voice stack — from tight and focused to wide and chorused',
@@ -494,7 +494,7 @@ export const synthPad = defineInstrument({
       label: 'Movement',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.14,
       step: 0.01,
       description: 'Rate and depth of the filter LFO and slow stereo drift',
     },
@@ -503,7 +503,7 @@ export const synthPad = defineInstrument({
       label: 'Attack',
       min: 0.05,
       max: 3,
-      default: 0.65,
+      default: 0.35,
       step: 0.01,
       unit: 's',
       description: 'Time for each note to swell in',
@@ -513,7 +513,7 @@ export const synthPad = defineInstrument({
       label: 'Release',
       min: 0.2,
       max: 4.5,
-      default: 1.8,
+      default: 3.45,
       step: 0.05,
       unit: 's',
       description: 'Time for the pad to fade away after the keys are released',
@@ -523,7 +523,7 @@ export const synthPad = defineInstrument({
       label: 'Stereo Width',
       min: 0,
       max: 1,
-      default: 0.75,
+      default: 0.89,
       step: 0.01,
       description: 'How widely the detuned voices are spread across left and right',
     },
@@ -532,7 +532,7 @@ export const synthPad = defineInstrument({
       label: 'Resonance',
       min: 0.4,
       max: 6,
-      default: 1.0,
+      default: 0.4,
       step: 0.05,
       description: 'Gentle filter emphasis — adds focus and a soft vowel-like peak',
     },

@@ -1,0 +1,30 @@
+{
+  "instrument": "synth-lead",
+  "file": "packages/instruments/src/electronic/synth-lead.ts",
+  "changed": {
+    "cutoff": { "from": 2970, "to": 6020 },
+    "resonance": { "from": 1.3, "to": 2.2 },
+    "filterEnv": { "from": 0.71, "to": 1 },
+    "decay": { "from": 0.35, "to": 0.92 },
+    "subLevel": { "from": 0.35, "to": 0.06 }
+  },
+  "fitLoss": { "baseline": 14.8774, "fitted": 13.2118, "improvementPct": 11.2 },
+  "validationLoss": { "baseline": 12.2958, "fitted": 10.5733, "improvementPct": 14.0 },
+  "validated": true,
+  "references": { "pinned": 6, "additional": 20, "listedInSourcesJson": true },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/Analogsynth2_low.mp3",
+      "creator": "Tone.js audio repository (Berklee sample library; Analogsynth2_low/lowmid/mid/highmid/high/higher)",
+      "license": "not declared in upstream repo (6 pinned entries in tools/references.json)"
+    },
+    {
+      "url": "https://github.com/User1362/cc0-obxf-multisamples",
+      "creator": "User1362 / OB-Xf 1.0.3 patch authors (Leads/Super_Saw, Mean_Lead, Rock_Unison, 8VM_Lead, Street_Hawk)",
+      "license": "CC0-1.0 (rendered from CC0 OB-Xf patches; analog-modelled synth samples, not raw hardware recordings)"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/synth-lead/blind_final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true },
+  "notes": "Fit on the 4 pinned 'fit' Berklee Analogsynth2 recordings (notes 48/84/90/96) with keys cutoff, resonance, filterEnv, decay, subLevel using tools/calibrate.py; report_final.json and blind_final/ are from that run. Validation used the 2 held-out pinned recordings (04/00) plus 4 notes (48/60/72/84) of the held-out CC0 OB-Xf Super_Saw lead: 10.9% improvement on the 2 pinned held-out rows (15.285->13.620) and 16.2% on Super_Saw (10.801->9.050), 14.0% combined; a broader 10-file OB-Xf leads set improved 3.0% (11.383->11.045). check.mts from source reports deterministic/gateInvariant/finite true, outOfRange [], new defaults; tsc --noEmit passed. Caveats: (1) the pinned Berklee recordings have strong periodic LFO amplitude modulation (~1.5 Hz), which injects noise into the loss and likely explains the high fitted cutoff and filterEnv=1 at its max; fitted values were applied exactly as rounded on each param's step grid. (2) A different Berklee preset (Analogsynth_octaves_*, with sub-octave) got worse under the new defaults (12.63->15.52), confirming the fit targets the natural saw-lead preset and is not universal across presets. (3) No repo rebuild was run (per brief); packages/instruments/dist still has the old defaults until rebuilt, while check.mts imports the edited source directly."
+}

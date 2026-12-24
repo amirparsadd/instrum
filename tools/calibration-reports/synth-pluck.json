@@ -1,0 +1,204 @@
+{
+ "instrument": "synth-pluck",
+ "file": "packages/instruments/src/electronic/synth-pluck.ts",
+ "changed": {
+  "cutoff": {
+   "from": 1750,
+   "to": 1000
+  },
+  "decay": {
+   "from": 0.15,
+   "to": 0.1
+  }
+ },
+ "fitLoss": {
+  "baseline": 6.9026,
+  "fitted": 6.0717,
+  "improvementPct": 12.0
+ },
+ "validationLoss": {
+  "baseline": 6.1658,
+  "fitted": 5.3114,
+  "improvementPct": 13.9
+ },
+ "validated": true,
+ "references": {
+  "pinned": 11,
+  "additional": 29,
+  "listedInSourcesJson": true
+ },
+ "additionalUsed": {
+  "junoPwPluck": 13,
+  "apluckGb": 1,
+  "catfoxPluck1C": 1,
+  "openSamplesPercussivePluck": 8,
+  "excludedOrUnused": 19
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy04.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy10.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy07.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy08.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy05.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy09.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy06.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy01.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy11.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy02.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/c74fc80f8db8038f6a33648ffef5ac00a07ad402/arpy/arpy03.wav",
+   "license": "No explicit license in repository (pinned reference set)"
+  },
+  {
+   "url": "https://freesound.org/s/302775/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302783/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302784/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302785/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302786/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302787/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302788/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302789/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302790/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302791/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302792/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302793/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/302794/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://freesound.org/s/834445/",
+   "license": "CC BY 4.0"
+  },
+  {
+   "url": "https://freesound.org/s/847305/",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Korg%20M1/Samples/Pluck.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Time_Warp.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Atmospluck.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Polysynth.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/ARPsychea.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/D50FantaPerc.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Ethnopluck.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/JX_SqrCarpet.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Poly_Pulse.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Poly_Saws.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Roland%20JV-2080/Samples/Syncrosonix.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Korg%20X5DR/Samples/Maxi_Stab.wav",
+   "license": "Open Samples Permissive Use Public License"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pumodi/open-samples/main/Synthesizers/Korg%20X5DR/Samples/Ultra_Perc.wav",
+   "license": "Open Samples Permissive Use Public License"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/synth-pluck/blind_final",
+ "blindPairsNote": "blind_final contains 34 RMS-matched default-vs-applied pairs generated with the same format as calibrate.py --blind; calibrate.py run outputs are in report1.json (pinned-only), report_bal.json (source-balanced fit), with their own blind1/ and blind_bal/ dirs.",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Calibrated with calibrate.py and its exact feature/loss on 11 pinned Dirt-Samples arpy plucks (7 fit / 4 held-out) plus 21 held-out and 17 fit additional real synth plucks from Freesound (modularsamples Roland Juno 6 PW Pluck CC0, yondercomputer APLUCK_8_Gb CC-BY, CAT-FOX_ALEX Pluck 1-C CC0) and pumodi/open-samples (Roland JV-2080 Time_Warp/Atmospluck/Polysynth). Pinned-only calibrate.py fit (cutoff 980, decay 0.04, filterEnv 0.60) improved pinned fit 7.17->1.33 (81.5%) and pinned held-out 7.48->1.60 (78.6%), but decay slammed to its 0.04 minimum (pinned files are 0.13 s one-shots so the padded comparison window over-weights fast silence) and it degraded Juno 6 recordings 2.94->4.72 (-40%). A source-balanced fit manifest (report_bal.json) moved calibrate.py to cutoff 510, decay 0.11, filterEnv 0.65 (fit -9.9%, held-out -8.8%). A direct loss sweep with the same calibrate.features() showed a broad optimum plateau around cutoff 900-1000 Hz, decay 0.10-0.11 s, filterEnv 0.65-0.71 (filterEnv had negligible effect, so left at 0.71). Applied rounded values cutoff 1000, decay 0.10: fit 6.903->6.072 (-12.0%, 10/17 rows improved), held-out 6.166->5.311 (-13.9%, 12/17 rows improved). Per source family (all 34 rows): pinned arpy 7.27->4.1 (-44%), Juno 6 2.92->2.62 (-10%), CAT-FOX 4.25->2.33 (-45%), APLUCK 8.14->4.91 (-40%); only the three slow/sustained JV-2080 rompler patches (Time_Warp, Atmospluck, Polysynth at C2/C3) got worse (11.56->13.7, +18%), a disclosed caveat. Other JV-2080/M1/X5DR files were sustained pads, chords or percussion and were excluded. Not changed: filterEnv (fit effect within noise), resonance/detune/width/drive (not supported by evidence). check.mts: deterministic true, gateInvariant true, finite true, outOfRange []; tsc --noEmit passed."
+}

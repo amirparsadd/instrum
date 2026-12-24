@@ -250,8 +250,8 @@ function renderShakuhachi(ctx: VoiceContext): void {
 
   // ---- Breath: body air + low utaguchi + high hiss --------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBody = clamp(f * 2.15 * art.noiseShift, 900, 4200);
   const fLow = clamp(f * 0.95, 520, 1500);
   const fHiss = clamp(3600 * art.noiseShift + f * 1.2, 2800, 5800);
@@ -322,7 +322,7 @@ export const shakuhachi = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0.04,
       step: 0.01,
       description: 'Amount of blowing air noise around the tone',
     },
@@ -331,7 +331,7 @@ export const shakuhachi = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.32,
+      default: 0.21,
       step: 0.01,
       description: 'Dark, covered tone (0) to open, bright and edgy (1)',
     },
@@ -360,7 +360,7 @@ export const shakuhachi = defineInstrument({
       label: 'Bamboo Resonance',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0,
       step: 0.01,
       description: 'Strength of the bamboo bore resonances and low air body',
     },

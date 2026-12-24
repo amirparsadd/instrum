@@ -1,0 +1,16 @@
+{
+  "instrument": "tuba",
+  "file": "packages/instruments/src/brass/tuba.ts",
+  "changed": {},
+  "fitLoss": { "baseline": 9.987, "fitted": 9.775, "improvementPct": 2.12 },
+  "validationLoss": { "baseline": 14.035, "fitted": 15.224, "improvementPct": -8.47 },
+  "validated": false,
+  "references": { "pinned": 10, "additional": 9, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/sgossner/VSCO-2-CE", "license": "CC0-1.0" },
+    { "url": "https://theremin.music.uiowa.edu/MIStuba.html", "license": "University of Iowa MIS: free for research/creative/non-commercial use with attribution" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/tuba/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true },
+  "notes": "No change applied. Fitting brightness/sub/breath on the 6 pinned fit notes moved brightness 0.4->0.05, sub 0.55->0.66, breath 0.32->0.42 with only 2.12% loss drop (adding bloom or vibratoDepth reached 2.15-2.27%). Held-out check: the fitted params made loss WORSE by 8.47% on the 4 pinned check notes (14.035 -> 15.224) and by 8.08% on 9 additional held-out University of Iowa MIS tuba notes (12.096 -> 13.073). A grid over brightness x sub x breath on fit/check/Iowa showed no setting improving all three sets (defaults are close to the balanced optimum), so the fit is overfitting, not a real improvement. Root cause appears to be model limitations rather than exposed defaults: the VSCO fit notes show much stronger velocity-dependent brightness (soft notes nearly sinusoidal, loud notes rich up to the 12th partial) than the synth's fixed spectral tilt (brightness varies by only 0.3*(vel-0.6)), the fixed natural attack (~25-40 ms) is shorter than the measured reference attacks (65-265 ms), and tube partial decay is faster in the references than the synth's bloom/swell. Also noted: the pinned references are truncated at 700,000 bytes (~4 s) by design; repacking the Iowa multi-note AIFF scales required heuristic slot segmentation (10 mf notes from C2-C4 used for validation). check.mts on the untouched file: deterministic true, gateInvariant true, finite true, outOfRange []. File left byte-identical (git status clean)."
+}

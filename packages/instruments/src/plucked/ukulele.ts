@@ -241,7 +241,7 @@ function renderUkulele(ctx: VoiceContext): void {
   const clickLevel = pickNoise * art.noiseMul * (0.045 + 0.14 * Math.pow(vel, 1.25));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.018 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1900 + bright * 2500, 1000, 7000), 0.9);
     const tau = 0.0009 + 0.0015 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -255,7 +255,7 @@ function renderUkulele(ctx: VoiceContext): void {
   const thumpLevel = art.thump * (0.34 + 0.12 * body) * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.075 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 420, 1.0);
     const strumTau = 0.012;
     const tapHz = 230 + 70 * body;
@@ -331,7 +331,7 @@ export const ukulele = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.7,
+      default: 0.4,
       step: 0.01,
       description: 'Sparkle and pluck brightness — mellow and woody (0) to bright and sunny (1)',
     },
@@ -340,7 +340,7 @@ export const ukulele = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.9,
       step: 0.01,
       description: 'Strength of the small wooden body resonances around 330–770 Hz',
     },
@@ -349,7 +349,7 @@ export const ukulele = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.95,
       step: 0.01,
       description: 'How long the short strings ring before fading',
     },
@@ -358,7 +358,7 @@ export const ukulele = defineInstrument({
       label: 'String Damping',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.2,
       step: 0.01,
       description: 'Damping of high string partials; also darkens and shortens the note',
     },

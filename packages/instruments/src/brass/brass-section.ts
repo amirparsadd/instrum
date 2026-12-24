@@ -520,7 +520,7 @@ function renderBrassSection(ctx: VoiceContext): void {
   // Ensemble breath / air layer (single centered noise bed).
   if (breath > 0.001 && noiseTabA !== null && noiseTabB !== null) {
     const effBright = clamp01(brightness + (vel - 0.6) * 0.34 + art.brightAdd);
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1500 + effBright * 1800, 450, 7000);
     const bp = new Biquad(sr, 'bandpass', center, 0.62);
     const chiffDecay = Math.exp(-invSr / (0.02 + 0.014 * (1 - effBright)));
@@ -601,7 +601,7 @@ export const brassSection = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 0.9,
       step: 0.01,
       description: 'Overall brilliance of the section — warm and covered (0) to blazing and cutting (1)',
     },
@@ -647,7 +647,7 @@ export const brassSection = defineInstrument({
       label: 'Brass Bloom',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'How strongly the section overtones open up after each attack',
     },

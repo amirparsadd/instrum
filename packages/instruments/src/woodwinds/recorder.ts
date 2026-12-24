@@ -249,8 +249,8 @@ function renderRecorder(ctx: VoiceContext): void {
 
   // ---- Breath noise + contact chiff ---------------------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fAir = clamp(f * 3.2, 1500, 5200);
   const fChiff = clamp(1700 + f * 1.9, 1700, 5600);
   const bpAir = new SVF(sr, 'bp');
@@ -330,7 +330,7 @@ export const recorder = defineInstrument({
       label: 'Breath Noise',
       min: 0,
       max: 1,
-      default: 0.24,
+      default: 0.04,
       step: 0.01,
       description: 'Amount of air noise around the tone',
     },
@@ -339,7 +339,7 @@ export const recorder = defineInstrument({
       label: 'Chiff',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.65,
       step: 0.01,
       description: 'Strength of the short noisy burst at the start of each tongued note',
     },
@@ -348,7 +348,7 @@ export const recorder = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0,
       step: 0.01,
       description: 'Soft and hollow (0) to bright and reedy (1) upper harmonics',
     },
@@ -387,7 +387,7 @@ export const recorder = defineInstrument({
       label: 'Woodiness',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.8,
       step: 0.01,
       description: 'Strength of the wooden tube resonances at 950 Hz, 2.3 kHz and 4.2 kHz',
     },

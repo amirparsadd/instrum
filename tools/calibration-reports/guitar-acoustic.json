@@ -1,0 +1,175 @@
+{
+ "instrument": "guitar-acoustic",
+ "file": "packages/instruments/src/plucked/guitar-acoustic.ts",
+ "changed": {},
+ "fitLoss": {
+  "baseline": 5.3527,
+  "fitted": 5.2645,
+  "improvementPct": 1.65,
+  "note": "Best in-sample calibrate.py fit (combined pinned+Meta fit rows) was brightness 0.23, body 0.80, pickNoise 0.59, damping 0.81 (report-all-c.json); it did not validate."
+ },
+ "validationLoss": {
+  "baseline": 5.8355,
+  "fitted": 6.0757,
+  "improvementPct": -4.11,
+  "note": "Held-out (6 pinned check + 8 Meta check rows) calibrate loss got WORSE with the fitted params (-4.11%). On the 800 ms tools/benchmark.py-style distance the same fit also failed held-out: 5.9728 -> 6.0681 (-1.60%)."
+ },
+ "validated": false,
+ "references": {
+  "pinned": 15,
+  "additional": 8,
+  "totalFitRows": 21,
+  "totalValidationRows": 14,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_061_Db4_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_058_Bb3_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_064__E4_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_055__G3_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_071__B4_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_052__E3_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_068_Ab4_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_074__D5_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_049_Db3_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_046_Bb2_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_040__E2_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_043__G2_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_077__F5_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_080_Ab5_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/026-Acoustic%20Guitar%20%28steel%29/MartinGM2_083__B5_1.wav",
+   "license": "see upstream Discord SFZ GM Bank (sfzinstruments/Discord-SFZ-GM-Bank)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel01_G2_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel03_G2_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel02_B3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringA_Vel01_D3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringA_Vel02_C4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringA_Vel03_C4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringD_Vel02_Fs3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringD_Vel03_A3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringG_Vel01_B3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringG_Vel02_D4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringB_Vel01_E4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel01_C5_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel02_E2_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel03_A2_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringD_Vel01_G3_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringG_Vel03_E4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringB_Vel02_G4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringB_Vel03_A4_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_D5_01.ogg",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel03_A5_01.ogg",
+   "license": "CC0-1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/guitar-acoustic/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "No change applied. Pinned-only fit (brightness 0.97, damping 0.17-0.28) and Meta-only fit (brightness 0.23, damping 0.81) pushed opposite directions, indicating library-specific overfit. The combined fit improved in-sample calibrate loss by only 1.65% and WORSENED held-out calibrate loss by 4.11% (benchmark-distance held-out also -1.60%). A manual sweep over single controls (benchmark 800 ms distance) found small improvements on all four splits from body 0.55->0.75 (+0.4-0.8%), pickNoise 0.45->0.65 (~+0.2%) and sustain 0.55->0.42 (+0.7-3%), but on calibrate.py loss sustain hurt held-out (-1.4%) and body/pickNoise were <0.3% (marginal), so the evidence was below the meaningful threshold and metrics disagreed. File left untouched. Additional real recordings were 8+12 Meta Steel Guitar CC0 samples (facebookincubator/Meta-open-sound, OGG) spanning six strings and three velocities. Blind pair dir blind1 is from the initial pinned-only fit, which also failed validation; do not treat it as a successful fit."
+}

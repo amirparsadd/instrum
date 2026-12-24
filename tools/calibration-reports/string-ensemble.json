@@ -1,0 +1,144 @@
+{
+ "instrument": "string-ensemble",
+ "file": "packages/instruments/src/strings/string-ensemble.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.5,
+   "to": 0.68
+  },
+  "bowNoise": {
+   "from": 0.19,
+   "to": 0
+  },
+  "attack": {
+   "from": 0.18,
+   "to": 0.38
+  }
+ },
+ "fitLoss": {
+  "baseline": 13.2412,
+  "fitted": 11.2484,
+  "improvementPct": 15.05
+ },
+ "validationLoss": {
+  "baseline": 12.0279,
+  "fitted": 10.8421,
+  "improvementPct": 9.86,
+  "breakdown": {
+   "pinnedHeldOutCheck": {
+    "baseline": 14.0314,
+    "fitted": 12.6774,
+    "improvementPct": 9.65
+   },
+   "additionalViolaCello": {
+    "baseline": 11.3601,
+    "fitted": 10.2303,
+    "improvementPct": 9.95
+   }
+  }
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "file": "extra/viola_A3_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/viola_C2_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/viola_D5_v2.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D5_v2_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/viola_G4_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/viola_E2_v2.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v2_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/viola_B4_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_A2_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_C3_v2.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v3_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_D4_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_G3_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_B1_v2.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B1_v3_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "file": "extra/cello_B3_v1.wav",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav",
+   "source": "VSCO-2-CE (Viola Section / Cello Section, susvib)",
+   "license": "CC0",
+   "used": "held-out validation only"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v2.wav",
+   "license": "CC0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/string-ensemble/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Calibrate.py greedy fit on 6 pinned VSCO-2-CE Violin Section susVib notes gave brightness 0.69, bowNoise 0, attack 0.315 (14.6% fit improvement) but stopped early; a finer grid around the optimum found a slightly better, conservative interior-ish setting brightness 0.68, bowNoise 0, attack 0.38 (attack max is 0.4; 0.40 was only ~0.02% better on held-out, so 0.38 chosen). Validated on 16 unseen recordings: 4 pinned check-split violin-section notes and 12 newly downloaded VSCO-2-CE Viola/Cello Section susvib notes (not used in fitting). All held-out subsets improved, all 16/16 held-out rows improved individually. The calibrator's loss is a composite spectral/envelope/pitch feature distance, not a listening test; blind A/B pairs from the greedy fit are in blind1/. Note tools/references.json baseline cache listed bowNoise 0.35/attack 0.12 which did not match source defaults (0.19/0.18); baseline was measured against actual source defaults. No synthesis bugs addressed. tsc --noEmit passed."
+}

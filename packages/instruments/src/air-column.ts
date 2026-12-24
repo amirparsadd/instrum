@@ -15,7 +15,11 @@ export function connection(ctx: VoiceContext): number {
 // Jet/reed/lip pitch settles as the pressure locks onto a bore resonance.
 // Store the same pressure curve for the radiation stage to use for timbre.
 export function settleAirColumn(ctx: VoiceContext, inc: Float32Array, depth: number) {
-  const { sampleRate: sr, rng, velocity } = ctx;
+  const { sampleRate: sr, velocity } = ctx;
+  // The drift walk below draws once per 21 ms of the *whole* buffer. Using a
+  // forked stream keeps those length-dependent draws from shifting the main
+  // RNG, so the held part of a note is identical whatever the gate is.
+  const rng = ctx.rng.fork();
   const carry = connection(ctx);
   const approach = clamp((ctx.previousNote?.note ?? ctx.note) - ctx.note, -3, 3);
   let offset =

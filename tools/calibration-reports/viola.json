@@ -1,0 +1,271 @@
+{
+ "instrument": "viola",
+ "file": "packages/instruments/src/strings/viola.ts",
+ "changed": {
+  "rosin": {
+   "from": 0.29,
+   "to": 0
+  }
+ },
+ "fitLoss": {
+  "baseline": 12.493,
+  "fitted": 11.782,
+  "improvementPct": 5.69
+ },
+ "validationLoss": {
+  "baseline": 13.352,
+  "fitted": 12.798,
+  "improvementPct": 4.15
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 13,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulD.Eb5.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/05.wav",
+   "note": 75,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "4dd59e1334f5134625ae9a5b6fb362e2cda7c953b27d6a2dd5a937365398e652"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulA.F5.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/04.wav",
+   "note": 77,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "386b46716db1642d62e76907092de7514f3933be8d9ec098dd01c52860b99b59"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulA.Bb4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/06.wav",
+   "note": 70,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "35a5894a181fe8854d7ce510438b4cdc2717d90219bec8334311b15218f4739a"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.C4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/03.wav",
+   "note": 60,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "6684aa604d573a6df7cc52d0ac586af2d4335921772133419808a02cce2887f2"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.C3.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/08.wav",
+   "note": 48,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "a18803d37d5ee8dd4370713011d2b6741caca2478a0b2ae1a93f1158704f0017"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.F3.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/02.wav",
+   "note": 53,
+   "velocity": 0.95,
+   "role": "fit",
+   "sha256": "2390a8b68f7a0657fa7c5d194825eefbb20123e6f8119ff4cd957dfa4ed0ad60"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.Db4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/07.wav",
+   "note": 61,
+   "velocity": 0.95,
+   "role": "validation",
+   "sha256": "c892289bac918f39427a7d3b90ea53b1437a73502a6fd506f0e4e6e6c499dd42"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulA.Db5.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/09.wav",
+   "note": 73,
+   "velocity": 0.95,
+   "role": "validation",
+   "sha256": "d6d1b94d1e5c61197877ca9e4a0dc42a58c676e41952c33bc244056bc183ae33"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulD.B4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/01.wav",
+   "note": 71,
+   "velocity": 0.95,
+   "role": "validation",
+   "sha256": "f5e27419429f9a5d15c805a3c0fc72ea8b2948f4680e8f43db37ef018c5b00ba"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulA.Ab5.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "refs/00.wav",
+   "note": 80,
+   "velocity": 0.95,
+   "role": "validation",
+   "sha256": "9455248237915aa96da3f4302765025a44bba625ee547970535d55e177c487da"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.D3.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulC.D3.stereo.wav",
+   "note": 50,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.A3.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulC.A3.stereo.wav",
+   "note": 57,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulG.D4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulG.D4.stereo.wav",
+   "note": 62,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulD.G4.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulD.G4.stereo.wav",
+   "note": 67,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulG.D5.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulG.D5.stereo.wav",
+   "note": 74,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulA.C6.stereo.aif",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014)",
+   "license": "University of Iowa MIS \u2014 freely available for any use without restrictions (attribution requested)",
+   "file": "add/Viola.arco.ff.sulA.C6.stereo.wav",
+   "note": 84,
+   "velocity": 0.95,
+   "role": "validation"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_D3_v1_1.32.wav",
+   "note": 50,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_A3_v1_1.32.wav",
+   "note": 57,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_C4_v1_1.32.wav",
+   "note": 60,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_E4_v1_1.32.wav",
+   "note": 64,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_G4_v1_1.32.wav",
+   "note": 67,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_B4_v1_1.32.wav",
+   "note": 71,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+   "creator": "Versilian Studios Chamber Orchestra 2 Community Edition (VSCO-2-CE), Viola Section susvib",
+   "license": "CC0 1.0",
+   "file": "vsco/ViolaEns_susvib_D5_v1_1.32.wav",
+   "note": 74,
+   "velocity": 0.75,
+   "role": "validation (viola section ensemble, not solo)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/viola/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": [],
+  "tsc": "exit 0"
+ },
+ "extraValidation": {
+  "heldoutSoloIowa": {
+   "rows": 10,
+   "baseline": 13.352,
+   "fitted": 12.798,
+   "improvementPct": 4.15,
+   "bench800ImprovementPct": 3.0
+  },
+  "heldoutVscoViolaSection": {
+   "rows": 7,
+   "baseline": 19.186,
+   "fitted": 18.697,
+   "improvementPct": 2.55,
+   "bench800ImprovementPct": 1.07
+  },
+  "fitBench800ImprovementPct": 6.02
+ },
+ "notes": "Calibrated with fit keys brightness,body,rosin on the 6 pinned fit rows (Iowa MIS 2014 solo viola arco ff, notes 48/53/60/70/75/77). calibrate.py proposed brightness 0.50->0.30, body 0.62->0.59, rosin 0.45->0.0 (baseline 12.493 -> loss 11.778, 5.72%). Follow-up grid/ablation showed brightness and body effects were negligible (<=0.2%) and body unstable across fit subsets (0.59 on the 6-row fit, 0.63 with extra Iowa rows, 0.96 on all 10 pinned rows), so only rosin was applied (rosin-only loss 11.782, 5.69%); brightness and body defaults were left untouched. Improvement is driven by reducing synthetic bow hiss: real Iowa ff arco tones are more harmonic-dominated (spectral flatness 0.04-0.13) than the default render (0.13-0.17), and loss decreases monotonically as rosin goes 0.29->0.20->0.10->0.05->0.0 on fit and both held-out sets. Held-out validation: 4 pinned check rows + 6 extra Iowa MIS solo viola notes (50/57/62/67/74/84) drop 13.352->12.798 (4.15%; benchmark-style 800 ms metric 3.00%). External held-out: 7 CC0 VSCO-2-CE viola-section sustains (ensemble, not solo) drop 19.186->18.697 (2.55%; 800 ms metric 1.07%); effect is smaller there, as expected for an ensemble. Caveat: rosin=0 sits at the parameter minimum; some bow noise remains (bowStroke friction plus the 0.02 base noise term), so this removes only the extra rosin hiss. Internal render fallback ctx.p('rosin', 0.29) at line 328 was intentionally left untouched because the brief allows editing only params-array defaults. fitLoss values are from rosin-only evaluation of the applied change; the 3-key calibrate run itself reported 12.493->11.778 (5.72%)."
+}

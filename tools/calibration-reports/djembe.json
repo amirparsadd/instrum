@@ -1,0 +1,89 @@
+{
+ "instrument": "djembe",
+ "file": "packages/instruments/src/percussion/djembe.ts",
+ "changed": {},
+ "unchanged": {
+  "pitch": 1,
+  "skinBright": 0.5,
+  "slapBright": 0.6,
+  "decay": 1,
+  "handNoise": 0.5,
+  "resonance": 0.55
+ },
+ "fitLoss": {
+  "baseline": 5.09915310040883,
+  "fitted": 4.066868731069352,
+  "improvementPct": 20.24,
+  "params": {"skinBright": 0.81, "decay": 0.61, "resonance": 0.2},
+  "manifest": "manifest_fit.json",
+  "report": "report_fit1.json",
+  "note": "In-sample calibrate.py loss improvement on 12 rows (6 pinned+6 added), but not confirmed on held-out data."
+ },
+ "alternativeFit": {
+  "params": {"skinBright": 0.89, "decay": 0.83, "resonance": 0.16},
+  "fitBaseline": 4.5485,
+  "fitFitted": 4.0195,
+  "fitImprovementPct": 11.63,
+  "validationBaseline": 5.9191,
+  "validationFitted": 5.741,
+  "validationImprovementPct": 3.01,
+  "manifest": "manifest_fitA.json",
+  "report": "report_fitA.json",
+  "note": "More conservative fit excluding truncated carlmartin bass clips; still regresses pinned check rows and loses under the robust 800 ms spectral metric."
+ },
+ "validationLoss": {
+  "baseline": 5.9191,
+  "fitted": 4.0669,
+  "fittedOnCheckV1": 5.8149,
+  "improvementPctV1": 1.76,
+  "splitV1": {
+   "pinnedCheck3": {"baseline": 8.429, "fitted": 9.632, "improvementPct": -14.27},
+   "addedHeldout8": {"baseline": 5.000, "fitted": 4.383, "improvementPct": 12.34}
+  },
+  "splitAltA": {
+   "overall": {"baseline": 5.9191, "fitted": 5.741, "improvementPct": 3.01},
+   "pinnedCheck3": {"baseline": 8.429, "fitted": 9.134, "improvementPct": -8.36},
+   "addedHeldout8": {"baseline": 5.000, "fitted": 4.468, "improvementPct": 10.64}
+  },
+  "manifest": "manifest_check.json",
+  "validated": false
+ },
+ "robustBenchmarkMetric": {
+  "description": "800 ms 30-band spectral + envelope distance (tools/benchmark.py measure/distance)",
+  "toolRun": {
+   "fit": {"baseline": 8.3094, "candidate": 8.1913, "improvementPct": 1.42},
+   "check": {"baseline": 8.027, "candidate": 8.1056, "improvementPct": -0.98},
+   "accepted": false,
+   "candidate": {"skinBright": 0.66, "decay": 1.0, "resonance": 0.39}
+  },
+  "heldoutSplitsDefaultVsCandidates": {
+   "pinned_fit3": {"default": 8.306, "fit1": 9.542, "altA": 8.772},
+   "pinned_check3": {"default": 8.028, "fit1": 9.873, "altA": 9.022},
+   "added_fit9": {"default": 10.340, "fit1": 9.097, "altA": 9.277},
+   "added_check8": {"default": 10.235, "fit1": 10.422, "altA": 10.362}
+  },
+  "note": "Under the robust metric all calibrated candidates regress pinned/added held-out rows. A greedy robust-metric fit improved fit rows 14.2% but regressed the held-out check set by 3.9%, confirming overfitting rather than a genuine parameter gap."
+ },
+ "validated": false,
+ "references": {"pinned": 6, "additional": 17, "listedInSourcesJson": true},
+ "sources": [
+  {"url": "https://cdn.freesound.org/previews/21/21902_100321-hq.mp3", "license": "CC0 1.0", "note": "pinned 20 bass"},
+  {"url": "https://cdn.freesound.org/previews/659/659911_8499836-hq.mp3", "license": "Freesound preview", "note": "pinned 21 bass"},
+  {"url": "https://cdn.freesound.org/previews/54/54022_512432-hq.mp3", "license": "CC0 1.0", "note": "pinned 22 tone"},
+  {"url": "https://cdn.freesound.org/previews/21/21906_100321-hq.mp3", "license": "CC0 1.0", "note": "pinned 23 tone"},
+  {"url": "https://cdn.freesound.org/previews/659/659910_8499836-hq.mp3", "license": "Freesound preview", "note": "pinned 24 slap"},
+  {"url": "https://cdn.freesound.org/previews/203/203350_356312-hq.mp3", "license": "Freesound preview", "note": "pinned 25 slap"},
+  {"url": "https://freesound.org/people/carlmartin/sounds/158960/", "license": "CC0 1.0", "note": "additional carlmartin bass/muted/tone/slap hits (10 files)"},
+  {"url": "https://freesound.org/people/domingus/sounds/54020/", "license": "CC0 1.0", "note": "additional domingus bass/tone (54020,54023,54024)"},
+  {"url": "https://commons.wikimedia.org/wiki/File:Djembe_bass,_tone,_tonpalo,_slap.ogg", "license": "CC BY-SA 3.0", "note": "Michi Henning isolated hits, split into 4"}
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/djembe/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": [],
+  "defaults": {"pitch": 1, "skinBright": 0.5, "slapBright": 0.6, "decay": 1, "handNoise": 0.5, "resonance": 0.55}
+ },
+ "notes": "No change applied. calibrate.py could reduce its feature loss in-sample (20.2% on 12 rows, or 11.6% on a cleaner 9-row set without truncated bass clips), but validation on held-out recordings was weak/negative: pinned check rows regressed 14% (v1) / 8% (alt), the robust 800 ms spectral+envelope metric (tools/benchmark.py) rejected its own pinned candidate (check loss +1.0%) and showed every calibrated candidate worse on held-out rows, and a robust-metric greedy fit overfit (+14.2% fit, -3.9% held-out). Evidence also suggests reference-label noise (pinned 23 labelled tone has a 107 Hz bass-like spectrum; pinned 25 slap is much lower/longer than the other slap clips) and truncated short carlmartin bass clips (0.37 s) bias decay downward. Defaults appear already near a generalizing optimum, so djembe.ts was left untouched and check.mts passes on the original."
+}

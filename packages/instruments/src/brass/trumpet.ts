@@ -440,7 +440,7 @@ function renderTrumpet(ctx: VoiceContext): void {
 
   // Breath: attack "chiff"/sizzle plus a steady airy bed following the brass envelope.
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1900 + effBright * 2200 + (art.mute ? 700 : 0), 500, 9000);
     const bp = new Biquad(sr, 'bandpass', center, 0.65);
     const chiffDecay = Math.exp(-invSr / (0.016 + 0.012 * (1 - effBright)));
@@ -517,7 +517,7 @@ export const trumpet = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.44,
+      default: 0.05,
       step: 0.01,
       description: 'Overall spectral tilt — warm and covered (0) to brilliant and cutting (1)',
     },
@@ -526,7 +526,7 @@ export const trumpet = defineInstrument({
       label: 'Brass Bloom',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.2,
       step: 0.01,
       description: 'How strongly the upper harmonics sizzle open after the attack (the classic brass blat)',
     },
@@ -535,7 +535,7 @@ export const trumpet = defineInstrument({
       label: 'Breath / Sizzle',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.29,
       step: 0.01,
       description: 'Air noise in the attack and steady breath bed',
     },
@@ -544,7 +544,7 @@ export const trumpet = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 60,
-      default: 18,
+      default: 11.5,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the lip vibrato in cents (0 = straight tone)',
@@ -554,7 +554,7 @@ export const trumpet = defineInstrument({
       label: 'Vibrato Rate',
       min: 3.5,
       max: 8,
-      default: 5.5,
+      default: 5.05,
       step: 0.05,
       unit: 'Hz',
       description: 'Speed of the vibrato',
@@ -564,7 +564,7 @@ export const trumpet = defineInstrument({
       label: 'Bell Presence',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.48,
       step: 0.01,
       description: 'Strength of the bell resonance peaks around 2–3.5 kHz — from mellow to piercing',
     },

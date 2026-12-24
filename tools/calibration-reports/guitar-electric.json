@@ -1,0 +1,72 @@
+{
+  "instrument": "guitar-electric",
+  "file": "packages/instruments/src/plucked/guitar-electric.ts",
+  "changed": {
+    "tone": {
+      "from": 0.44,
+      "to": 0.13
+    },
+    "drive": {
+      "from": 0.2,
+      "to": 0.59
+    },
+    "damping": {
+      "from": 0.35,
+      "to": 0
+    },
+    "presence": {
+      "from": 0.34,
+      "to": 0.23
+    }
+  },
+  "fitLoss": {
+    "baseline": 11.8315,
+    "fitted": 10.0313,
+    "improvementPct": 15.22
+  },
+  "validationLoss": {
+    "baseline": 12.6315,
+    "fitted": 8.5709,
+    "improvementPct": 32.15
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 26,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "name": "FreePats Electric Guitar FSBS (clean)",
+      "creator": "FreePats / F. B. (FSBS)",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-clean",
+      "commit": "192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91",
+      "license": "CC0-1.0",
+      "usedFor": "10 pinned references + 10 additional clean notes (fit + held-out validation)"
+    },
+    {
+      "name": "FreePats Electric Guitar FSBS (dist1)",
+      "creator": "FreePats / F. B. (FSBS)",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-dist1",
+      "branch": "main",
+      "license": "CC0-1.0",
+      "usedFor": "8 distorted bridge notes (4 fit with articulation 'drive', 4 held-out validation)"
+    },
+    {
+      "name": "FreePats Electric Guitar FSBS (jazz)",
+      "creator": "FreePats / F. B. (FSBS)",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-jazz",
+      "branch": "main",
+      "license": "CC0-1.0",
+      "usedFor": "8 notes from an unseen processed variant used only as out-of-distribution diagnostic validation (not fitted)"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/guitar-electric/blind_comb",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit: combined 14-row manifest (6 pinned clean bridge notes + 4 additional clean notes from same CC0 FreePats bank + 4 FreePats dist1 notes rendered with articulation 'drive'); fit keys tone, presence, damping, drive; calibrate.py baseline 11.831 -> 10.031 (15.22%). Held-out validation on 14 unseen rows (4 pinned check clean + 6 additional clean + 4 dist1 check, no overlap with fit): 12.631 -> 8.571 (32.15%); clean-only held-out 10.806 -> 7.638 (29.3%), dist1 held-out 17.195 -> 10.904 (36.6%). Out-of-distribution diagnostic on 8 FreePats jazz-bank notes (never fitted): 12.516 -> 8.704 (30.5%). Damping hit the 0 bound; sensitivity check showed damping 0.05 gave 9.122 vs 8.571 on validation, so 0 is kept. Drive 0.59 is constrained by the distorted 'drive'-articulation references and also improves clean held-out envelope/decay match via tanh compression; note this makes the default clean articulation mildly overdriven (driveAdd -0.17 => effective ~0.42) and saturates the 'drive' articulation (clamped to 1.0). Remaining known mismatch: modelled flatness (~3e-5) is far below real recordings (~0.001-0.006), i.e. model is cleaner/more tonal than amp-processed references; not fixable via defaults. check.mts passed and tsc --noEmit passed; only the four default values in guitar-electric.ts were edited."
+}

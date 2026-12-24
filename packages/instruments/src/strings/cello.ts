@@ -317,7 +317,7 @@ function renderCelloPizz(ctx: VoiceContext, vel: number, brightness: number, bod
   ctx.mix(work, { gain: velGain, pan, length: n });
 
   const clickLen = Math.min(ctx.samples, Math.floor(0.035 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(800 + brightness * 1400, 350, 6000), 0.95);
   for (let i = 0; i < clickLen; i++) {
     const t = i / sr;
@@ -394,7 +394,7 @@ function renderCello(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.02 + 0.085 * rosin * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1600 + effBright * 1800 + (art.noiseAdd ?? 0), 600, 6500), 0.85);
 
   // Growl: tanh saturation that grows with bow force (velocity); hard bowing drives it into a resonant rasp.
@@ -470,7 +470,7 @@ export const cello = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.5,
       step: 0.01,
       description: 'Bow pressure and upper-harmonic energy — dark and woody (0) to bright and intense (1)',
     },
@@ -489,7 +489,7 @@ export const cello = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 70,
-      default: 24,
+      default: 7,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the vibrato in cents (0 = straight, still tone)',
@@ -499,7 +499,7 @@ export const cello = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.32,
+      default: 0.05,
       step: 0.01,
       description: 'Amount of bow-hair noise and bite under the bowed tone',
     },
@@ -517,7 +517,7 @@ export const cello = defineInstrument({
       label: 'Growl',
       min: 0,
       max: 1,
-      default: 0.22,
+      default: 0.57,
       step: 0.01,
       description: 'Resonant rasp from hard bowing: warm saturation that intensifies with bow force and velocity',
     },

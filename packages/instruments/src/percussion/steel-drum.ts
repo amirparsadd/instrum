@@ -224,7 +224,7 @@ function renderSteelDrum(ctx: VoiceContext): void {
   const clickLevel = mallet * (0.25 + 0.75 * Math.pow(vel, 1.25)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.045 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1200 + 3200 * effBright + f0 * 0.8, 600, 9000), 0.8);
     const tau = 0.0056 - 0.0028 * effBright;
     const thudF = clamp(170 + f0 * 0.12, 140, 320);
@@ -242,7 +242,7 @@ function renderSteelDrum(ctx: VoiceContext): void {
   if (art.edge > 0.001) {
     const rimLen = Math.min(ctx.samples, Math.floor(0.5 * sr));
     if (rimLen > 8) {
-      const noise = new Noise('white', ctx.rng);
+      const noise = new Noise('white', ctx.rng.fork());
       const bp = new Biquad(sr, 'bandpass', clamp(2600 + 1500 * effBright, 1800, 7000), 1.4);
       const rim = new Float32Array(rimLen);
       for (let i = 0; i < rimLen; i++) {
@@ -320,7 +320,7 @@ export const steelDrum = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 0.92,
       step: 0.01,
       description: 'Mallet hardness and energy in the high metallic pan partials',
     },
@@ -329,7 +329,7 @@ export const steelDrum = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.3,
       step: 0.01,
       description: 'How long the pan rings after the stroke',
     },
@@ -338,7 +338,7 @@ export const steelDrum = defineInstrument({
       label: 'Octave & Twelfth',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.64,
       step: 0.01,
       description: 'Strength of the tuned 2× (octave) and 3× (twelfth) pan partials',
     },
@@ -347,7 +347,7 @@ export const steelDrum = defineInstrument({
       label: 'Chorus Shimmer',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.6,
       step: 0.01,
       description: 'Detuned double-pan beating that mimics neighbouring notes coupling',
     },

@@ -1,0 +1,26 @@
+{
+  "instrument": "didgeridoo",
+  "file": "packages/instruments/src/woodwinds/didgeridoo.ts",
+  "changed": {
+    "formant": { "from": 0.55, "to": 0.15 },
+    "brightness": { "from": 0.29, "to": 0.03 },
+    "dirt": { "from": 0.24, "to": 0.05 },
+    "drive": { "from": 0.34, "to": 0.45 }
+  },
+  "fitLoss": { "baseline": 14.099, "fitted": 12.8813, "improvementPct": 8.64 },
+  "validationLoss": { "baseline": 12.5115, "fitted": 11.428, "improvementPct": 8.66 },
+  "validated": true,
+  "references": { "pinned": 7, "additional": 7, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://freesound.org/people/designerschoice/sounds/824965/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/iut_Paris8/sounds/202267/", "license": "CC BY 4.0" },
+    { "url": "https://commons.wikimedia.org/wiki/File:21922_anton_drone-key-d.wav", "license": "CC BY 3.0" },
+    { "url": "https://commons.wikimedia.org/wiki/File:Didgeridoo_sound.ogg", "license": "CC BY-SA 4.0" },
+    { "url": "https://freesound.org/people/drumuse/sounds/51835/", "license": "CC BY 4.0" },
+    { "url": "https://freesound.org/people/sandyrb/sounds/85780/", "license": "CC BY 4.0" },
+    { "url": "https://commons.wikimedia.org/wiki/File:Hangklang_Didgeridoospiel.ogg", "license": "CC BY-SA 3.0" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/didgeridoo/blind_final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Fit set: 4 pinned Freesound recordings (notes 36-41) + 4 CC additional recordings (Freesound 824965 single blown note, Freesound 202267, Wikimedia Anton drone-key-d WAV, Wikimedia Didgeridoo sound.ogg); validation set: 3 pinned held-out recordings (26,25,20) + 3 CC held-out recordings (Freesound 51835, Freesound 85780, Wikimedia Hangklang). Calibrator fit on the fit set selected formant 0.16, brightness 0 (boundary), dirt 0.04, drive 0.45 (fit 8.80%, held-out 8.82%); defaults were rounded to interior grid values formant 0.15, brightness 0.03, dirt 0.05, drive 0.45 (fit 8.64%, validation 8.66%). Every fit row and every held-out row improved. Direction: lower formant gives a chestier/low-passed vocal-tract balance, less brightness/dirt removes excess buzz and noise, slightly more drive adds saturation matching the real drone spectra. Caveats: calibrate/probe run against the shared already-built dist, so the final source defaults were evaluated by passing the four params explicitly as overrides through probe.mjs (dist still reports old defaults until a rebuild); the loss metric is the calibrator's 800 ms spectral/envelope/partial pitch feature distance, not a perceptual listening test; brightness optimum sits at the lower bound 0 in the raw fit, so a small conservative value 0.03 was used; wobbleRate and fifth were not changed. check.mts: deterministic true, gateInvariant true, finite true, outOfRange []; tsc --noEmit passed."
+}

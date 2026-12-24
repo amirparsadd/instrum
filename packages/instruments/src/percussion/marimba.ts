@@ -229,7 +229,7 @@ function renderMarimba(ctx: VoiceContext): void {
   const clickLevel = mallet * (0.28 + 0.72 * Math.pow(vel, 1.3)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.04 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1100 + effHard * 3200 + f0 * 0.6, 400, 9000), 0.9);
     const tau = 0.0072 - 0.0034 * effHard;
     const click = new Float32Array(clickLen);
@@ -258,7 +258,7 @@ function renderMarimba(ctx: VoiceContext): void {
   // Edge / stick click: bright knock plus a short inharmonic stick "tick".
   if (art.edge > 0.001) {
     const edgeLen = Math.min(ctx.samples, Math.floor(0.05 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(f0 * 5.2 + 900, 1800, 9000), 2.2);
     const edge = new Float32Array(edgeLen);
     for (let i = 0; i < edgeLen; i++) {
@@ -341,7 +341,7 @@ export const marimba = defineInstrument({
       label: 'Ring / Decay',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'How long the rosewood bar rings before fading',
     },
@@ -359,7 +359,7 @@ export const marimba = defineInstrument({
       label: 'Resonator Tubes',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'Resonant bloom at the bar pitch and extra fundamental sustain from the tubes',
     },

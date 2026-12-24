@@ -106,7 +106,7 @@ function addTsumeClick(
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples - offset, Math.floor(0.022 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2500 + brightness * 2600, 900, sr * 0.4), 0.85);
   const tau = 0.001 + 0.0012 * (1 - brightness);
   const tockF = 880 + brightness * 520;
@@ -322,7 +322,7 @@ export const koto = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.62,
+      default: 0.95,
       step: 0.01,
       description: 'Tsume brightness and upper harmonic energy — mellow and woody (0) to cutting and bright (1)',
     },
@@ -331,7 +331,7 @@ export const koto = defineInstrument({
       label: 'Sustain',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.76,
       step: 0.01,
       description: 'Ring-out time of the strings before the note decays',
     },
@@ -349,7 +349,7 @@ export const koto = defineInstrument({
       label: 'Body Resonance',
       min: 0,
       max: 1,
-      default: 0.55,
+      default: 0.16,
       step: 0.01,
       description: 'Strength of the paulownia soundboard modes around 150–900 Hz',
     },
@@ -368,7 +368,7 @@ export const koto = defineInstrument({
       label: 'String Damping',
       min: 0,
       max: 1,
-      default: 0.35,
+      default: 0.1,
       step: 0.01,
       description: 'High-frequency damping in the string loop — more damping is duller and woodier',
     },

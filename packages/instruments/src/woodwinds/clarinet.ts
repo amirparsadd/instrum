@@ -278,7 +278,7 @@ function renderClarinet(ctx: VoiceContext): void {
 
   // ---- breath + tongue noise -----------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp((2200 + brightness * 1100 + (1 - hollowness) * 600) * art.noiseCenterMul, 600, Math.min(8000, nyq * 0.85));
   const bp = new Biquad(sr, 'bandpass', center, 0.92);
   const chiffTau = Math.max(0.005, art.chiffTau);
@@ -359,7 +359,7 @@ export const clarinet = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.48,
       step: 0.01,
       description: 'Upper-harmonic energy — dark chocolate chalumeau (0) to bright, penetrating clarion (1)',
     },
@@ -368,7 +368,7 @@ export const clarinet = defineInstrument({
       label: 'Breath / Air Noise',
       min: 0,
       max: 1,
-      default: 0.09,
+      default: 0,
       step: 0.01,
       description: 'Amount of air noise and tongue chiff around the reed tone',
     },
@@ -377,7 +377,7 @@ export const clarinet = defineInstrument({
       label: 'Hollowness / Register Blend',
       min: 0,
       max: 1,
-      default: 0.94,
+      default: 0.55,
       step: 0.01,
       description: 'Odd-harmonic purity — from a full, reedy even+odd spectrum (0) to a hollow, cylindrical clarinet (1)',
     },
@@ -386,7 +386,7 @@ export const clarinet = defineInstrument({
       label: 'Vibrato Depth',
       min: 0,
       max: 50,
-      default: 11,
+      default: 5,
       step: 0.5,
       unit: 'cents',
       description: 'Width of the subtle delayed vibrato in cents (0 = straight tone)',
@@ -406,7 +406,7 @@ export const clarinet = defineInstrument({
       label: 'Attack',
       min: 0.006,
       max: 0.15,
-      default: 0.035,
+      default: 0.09,
       step: 0.002,
       unit: 's',
       description: 'How quickly the reed speaks — crisp and articulate (low) to soft and rounded (high)',

@@ -1,0 +1,128 @@
+{
+ "instrument": "timpani",
+ "file": "packages/instruments/src/percussion/timpani.ts",
+ "changed": {
+  "hardness": {
+   "from": 0.66,
+   "to": 1
+  },
+  "sustain": {
+   "from": 0.39,
+   "to": 0.78
+  },
+  "resonance": {
+   "from": 0.39,
+   "to": 0.78
+  }
+ },
+ "fitLoss": {
+  "baseline": 6.4081361887047565,
+  "fitted": 5.451209586478893,
+  "improvementPct": 14.93
+ },
+ "validationLoss": {
+  "baseline": 5.695358626498555,
+  "fitted": 4.884251000953458,
+  "improvementPct": 14.24
+ },
+ "validated": true,
+ "references": {
+  "pinned": 9,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v3_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani4_Hit_v3_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani4_Hit_v4_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani4_Hit_v1_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani3_Hit_v1_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani4_Hit_v4_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani5_Hit_v4_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani1_Hit_v1_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani1_Hit_v1_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani1_Hit_v3_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v1_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v1_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v4_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani3_Hit_v3_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani3_Hit_v4_rr2_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani5_Hit_v1_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani5_Hit_v3_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani5_Hit_v4_rr1_Sum.wav",
+   "license": "CC-BY 4.0 (VSCO-2-CE)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/timpani/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit on 11 isolated natural-stroke timpani recordings (5 pinned VSCO-2-CE fit rows + 6 additional VSCO-2-CE velocity layers); validated on 8 held-out recordings (4 pinned check rows + 4 additional VSCO-2-CE layers): loss dropped 5.695->4.884 (14.24%). hardness reached the upper bound 1.0; a 4th key (mallet) added only 0.4% validation gain and was not applied. check.mts passed (deterministic, gateInvariant, finite, outOfRange empty) and tsc --noEmit passed. Only natural articulation recordings were used; soft/hard/roll/muted articulations and width/glide were not independently validated."
+}

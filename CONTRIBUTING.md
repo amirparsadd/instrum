@@ -1,15 +1,16 @@
 # Contributing to Instrum
 
-Thanks for helping! Instrum is a pnpm TypeScript monorepo (`packages/core`,
-`packages/instruments`, `packages/cli`, `apps/web`, `skills/`).
+Thanks for helping! Instrum — the DAW for your agents — is a pnpm TypeScript
+monorepo (`packages/core`, `packages/instruments`, `packages/imports`,
+`packages/cli`, `apps/web`, `skills/`, plus the planned C++ `native/` targets).
 
 ## Setup
 
 ```bash
 npm install --global pnpm@12.10.1  # use Node.js 24 for development
 pnpm install
-pnpm build                 # core → instruments → CLI → website
-pnpm test                  # core + instrument + CLI tests
+pnpm build                 # core → instruments → imports → CLI → website
+pnpm test                  # core + instrument + imports + CLI tests
 pnpm verify:instruments    # checks the complete instrument library
 ```
 
@@ -23,6 +24,8 @@ this in `pnpm-workspace.yaml` (`allowBuilds: esbuild: true`).
 | Engine / DSP | `packages/core/src/` | DSP primitives in `src/dsp/`, renderer in `src/engine/render.ts`, spaces in `src/engine/environments.ts` |
 | Instruments | `packages/instruments/src/<family>/` | One file per instrument; register in `src/families/<family>.ts` |
 | Authoring guide | `packages/instruments/AUTHORING.md` | **Read before adding or editing an instrument** |
+| Imports | `packages/imports/src/` | MIDI parser, Guitar Pro / MusicXML (via alphaTab), General MIDI map in `src/gm.ts` |
+| Native VST3 & host | `native/` | C++ VST3 wrapper (74 plugins) + `instrum-host`; macOS; built separately via `pnpm native:vst3:build` / `pnpm native:host:build`, verified by `pnpm native:verify`. See `native/README.md` |
 | CLI | `packages/cli/src/cli.ts` | Commander program; tests spawn the real CLI |
 | Website | `apps/web/src/` | Vite + React; imports core/instruments from source via aliases |
 | Skills | `skills/<name>/SKILL.md` | Bundled into the CLI at build (`copy-skills.mjs`) and imported raw by the website |
@@ -55,6 +58,13 @@ bounds/options, ≥ 4 articulations with labels + descriptions, default
 articulation valid, ≥ 1 demo with 8–40 events and 40–200 bpm, finite/non-silent
 output for every articulation/demo/variable extreme, deterministic renders,
 silent at velocity 0, no excessive raw peaks, reasonable render time.
+
+### Change the importer
+
+`packages/imports/src/` → `pnpm --filter @instrum/imports test && pnpm --filter @instrum/imports typecheck && pnpm --filter @instrum/imports build`.
+The General MIDI map is validated against the real instrument registry in
+`test/gm.test.ts`, so adding/removing instruments or articulations may require
+a map update. Rebuild the CLI after changing imports (`pnpm --filter instrum build`).
 
 ### Change the CLI
 

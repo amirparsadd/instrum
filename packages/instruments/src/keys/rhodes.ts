@@ -233,7 +233,7 @@ function renderRhodes(ctx: VoiceContext): void {
   const clickLevel = (0.05 + 0.2 * Math.pow(vel, 1.4)) * (0.45 + 0.75 * driveAmt) * bell * art.clickMul;
   if (clickLevel > 0.002) {
     const clickLen = Math.min(usable, Math.floor(0.026 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(
       sr,
       'bandpass',
@@ -331,7 +331,7 @@ export const rhodes = defineInstrument({
       label: 'Tine / Bell',
       min: 0,
       max: 1,
-      default: 0.34,
+      default: 0.15,
       step: 0.01,
       description: 'Level of the glassy inharmonic tine partials — from mellow body (0) to bright bell (1)',
     },
@@ -349,7 +349,7 @@ export const rhodes = defineInstrument({
       label: 'Tone',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0.2,
       step: 0.01,
       description: 'Pickup low-pass — dark and smoky (0) to open and biting (1)',
     },
@@ -358,7 +358,7 @@ export const rhodes = defineInstrument({
       label: 'Decay',
       min: 0,
       max: 1,
-      default: 0.71,
+      default: 1,
       step: 0.01,
       description: 'How long the tines ring before fading — short stabs (0) to long singing chords (1)',
     },

@@ -19,5 +19,6 @@ npm install --ignore-scripts --no-audit --no-fund "$out"/*.tgz
 test "$(npx --offline instrum --version)" = "$version"
 npx --offline instrum wizard --help
 npx --offline instrum styles --json >styles.json
+npx --offline instrum import --help >/dev/null
 npx --offline instrum skills install
 test -s .agents/skills/instrum-music/SKILL.md

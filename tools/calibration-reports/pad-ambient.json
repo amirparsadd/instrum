@@ -1,0 +1,23 @@
+{
+  "instrument": "pad-ambient",
+  "file": "packages/instruments/src/electronic/pad-ambient.ts",
+  "changed": {
+    "shimmer": { "from": 0.51, "to": 0.86 },
+    "air": { "from": 0.35, "to": 0.05 },
+    "attack": { "from": 0.56, "to": 0.17 }
+  },
+  "fitLoss": { "baseline": 16.8049, "fitted": 13.2398, "improvementPct": 21.21 },
+  "validationLoss": { "baseline": 15.8312, "fitted": 12.8701, "improvementPct": 18.7 },
+  "validated": true,
+  "references": { "pinned": 16, "additional": 18, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_7_halo-mp3/G3.mp3", "license": "MIT repo / soundfont licence (FluidR3_GM CC-BY 3.0)" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_7_halo-mp3/F3.mp3", "license": "MIT repo / soundfont licence (FluidR3_GM CC-BY 3.0)" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_8_sweep-mp3/F3.mp3", "license": "MIT repo / soundfont licence (FluidR3_GM CC-BY 3.0)" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_8_sweep-mp3/F3.mp3", "license": "MIT repo / soundfont licence" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/pad_8_sweep-mp3/F3.mp3", "license": "MIT repo / soundfont licence" }
+  ],
+  "blindPairsDir": "blind-final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true },
+  "notes": "Ambient Drone Pad is synthetic, so 'real recordings' are sampled commercial pad patches: 16 pinned pad_7_halo notes (FatBoy/FluidR3_GM; 10 fit, 6 held-out) plus 18 additional notes downloaded from FluidR3_GM/FatBoy/MusyngKite pad_8_sweep, pad_1_new_age, pad_2_warm, pad_3_polysynth (12 fit, 6 held-out). Fit keys: brightness, shimmer, attack, air; brightness stayed at 0.29. Fit set (22 rows) loss 16.805 -> 13.240 (-21.2%); held-out set (12 rows) loss 15.831 -> 12.870 (-18.7%). The unconstrained fit drove air to its 0 boundary (fit -24.4%, val -21.2%) because reference pads have much lower spectral flatness than the synth even at air=0; I chose the conservative nearby 0.05 to keep a subtle air wash. tsc --noEmit clean. Caveat: references are SoundFont renders (~3.1 s, velocity fixed 0.7, articulation 'evolve'), so attack is fit to quicker-blooming patches than the old 2 s default; the underlying synth still measures higher spectral flatness than references even after fitting (possible LFO/filter-drift signature, left untouched)."
+}

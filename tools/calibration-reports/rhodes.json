@@ -1,0 +1,367 @@
+{
+ "instrument": "rhodes",
+ "file": "packages/instruments/src/keys/rhodes.ts",
+ "changed": {
+  "bell": {
+   "from": 0.34,
+   "to": 0.15
+  },
+  "tone": {
+   "from": 0.39,
+   "to": 0.2
+  },
+  "decay": {
+   "from": 0.71,
+   "to": 1
+  }
+ },
+ "fitLoss": {
+  "baseline": 6.528,
+  "fitted": 5.4719,
+  "improvementPct": 16.18
+ },
+ "validationLoss": {
+  "baseline": 8.0245,
+  "fitted": 6.9712,
+  "improvementPct": 13.13
+ },
+ "validationBreakdown": {
+  "pinnedHeldOut_check_4rows": {
+   "baseline": 9.32,
+   "fitted": 8.1013,
+   "improvementPct": 13.08
+  },
+  "additional_timkahn_RhodesMarkII_12rows": {
+   "baseline": 7.379,
+   "fitted": 6.6716,
+   "improvementPct": 9.59
+  },
+  "additional_RealRhodesSounds_D1-D6_6rows": {
+   "baseline": 8.4519,
+   "fitted": 6.8171,
+   "improvementPct": 19.34
+  }
+ },
+ "rawFitBoundary": {
+  "params": {
+   "tone": 0,
+   "bell": 0,
+   "decay": 1
+  },
+  "fitLoss": {
+   "baseline": 6.528,
+   "fitted": 5.3059,
+   "improvementPct": 18.72
+  },
+  "validationLoss": {
+   "baseline": 8.0245,
+   "fitted": 6.7727,
+   "improvementPct": 15.6
+  },
+  "note": "Raw calibrate.py optimum hit the range boundaries tone=0 and bell=0, which would disable the inharmonic tine partials and low-pass openness that define the Rhodes; the fit metric only scores harmonic bands 1-12 plus octave bands, so it is blind to the 5.4x/10.3x/14.7x tine partials. Applied conservative nearby grid values (tone 0.2, bell 0.15, decay 1.0) that retain ~86% of the fit gain and ~84% of the validation gain."
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 18,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_062__D4_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 62,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_059__B3_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 59,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_065__F4_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 65,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_055__G3_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 55,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_076__E5_4.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 76,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_050__D3_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 50,
+   "velocity": 0.7,
+   "split": "fit",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_071__B4_4.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 71,
+   "velocity": 0.7,
+   "split": "check",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_081__A5_4.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 81,
+   "velocity": 0.7,
+   "split": "check",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_045__A2_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 45,
+   "velocity": 0.7,
+   "split": "check",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/005-Electric%20Piano%201/A_040__E2_3.wav",
+   "creator": "Discord SFZ GM Bank (005 Electric Piano 1; derived from jRhodes3d Rhodes Mk I samples)",
+   "license": "see tools/references.json (upstream jRhodes3d samples CC BY-NC 4.0)",
+   "note": 40,
+   "velocity": 0.7,
+   "split": "check",
+   "kind": "pinned"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4189/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4189_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 38,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D1.wav"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4190/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4190_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 50,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D2.wav"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4191/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4191_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 62,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D3.wav"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4192/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4192_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 74,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D4.wav"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4193/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4193_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 86,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D5.wav"
+  },
+  {
+   "url": "https://freesound.org/people/RealRhodesSounds/sounds/4194/",
+   "downloadUrl": "https://cdn.freesound.org/previews/4/4194_7740-hq.mp3",
+   "creator": "RealRhodesSounds",
+   "license": "CC BY 3.0",
+   "note": 98,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "D6.wav"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65728/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65728_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 53,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II F2.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65729/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65729_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 56,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II G#2.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65730/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65730_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 55,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II G2.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65754/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65754_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 46,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II A#1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65755/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65755_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 45,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II A1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65756/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65756_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 47,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II B1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65757/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65757_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 39,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II D#1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65758/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65758_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 40,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II E1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65759/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65759_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 42,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II F#1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65760/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65760_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 41,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II F1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65761/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65761_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 44,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II G#1.aif"
+  },
+  {
+   "url": "https://freesound.org/people/tim.kahn/sounds/65762/",
+   "downloadUrl": "https://cdn.freesound.org/previews/65/65762_7037-hq.mp3",
+   "creator": "tim.kahn",
+   "license": "CC BY 4.0",
+   "note": 43,
+   "velocity": 0.7,
+   "split": "validation-additional",
+   "kind": "additional",
+   "name": "C_S Rhodes Mark II G1.aif"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/rhodes/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Downloaded all 10 pinned references (sha256 verified) and 18 additional real Rhodes single notes from Freesound HQ previews: 12 notes from tim.kahn's Fender Rhodes Mark II pack (CC BY 4.0, low/mid register) and 6 notes D1-D6 from RealRhodesSounds (CC BY 3.0, full register; filenames are one octave below sounding pitch, verified by FFT). Fit on the 6 pinned fit rows with tone/bell/decay: baseline 6.528 -> 5.306 with raw boundary params (18.7%). Validation: applied values improved on pinned held-out check rows (9.32->8.10, -13.1%), independent tim.kahn notes (7.38->6.67, -9.6%) and RealRhodesSounds notes (8.45->6.82, -19.3%). Decay moves to the max 1.0 because real samples sustain clearly longer than the old default; tone and bell were reduced conservatively rather than zeroed. Caveats: pitch labels for additional Freesound samples verified by spectral analysis; additional recordings are HQ MP3 previews, velocity estimated at 0.7; calibrate.py ran against pre-built dist so all evaluations used explicit param overrides; blind1 pairs reflect the raw boundary fit, not the conservative defaults. check.mts: deterministic/gateInvariant/finite true, outOfRange []; tsc --noEmit clean. No synthesis bugs observed; metric cannot see inharmonic tine partials, noted above."
+}

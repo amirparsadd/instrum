@@ -296,7 +296,7 @@ function renderSax(ctx: VoiceContext): void {
 
   // ---- breath noise, onset bite and slap-tongue burst ----------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const lowReg = 1 - smoothstep(140, 320, f);
   const center = clamp(
     (1900 + brightness * 1200 + body * 700) * art.noiseCenterMul * (1 - 0.18 * lowReg) * (0.9 + 0.25 * bite),
@@ -385,7 +385,7 @@ export const saxophone = defineInstrument({
       label: 'Brightness',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0.29,
       step: 0.01,
       description: 'Upper-harmonic edge and 3.2 kHz presence — dark, velvety (0) to bright and cutting (1)',
     },
@@ -394,7 +394,7 @@ export const saxophone = defineInstrument({
       label: 'Breath / Air',
       min: 0,
       max: 1,
-      default: 0.19,
+      default: 0,
       step: 0.01,
       description: 'Amount of air noise riding on the tone — from dry and focused to airy and smoky',
     },
@@ -403,7 +403,7 @@ export const saxophone = defineInstrument({
       label: 'Body / Warmth',
       min: 0,
       max: 1,
-      default: 0.65,
+      default: 0.26,
       step: 0.01,
       description: 'Strength of the warm vocal body formants around 330–1650 Hz',
     },
@@ -412,7 +412,7 @@ export const saxophone = defineInstrument({
       label: 'Attack Bite',
       min: 0,
       max: 1,
-      default: 0.45,
+      default: 0.06,
       step: 0.01,
       description: 'How much reed buzz, attack snap and tongue noise hits the start of each note (0 = soft swell, 1 = hard biting attack)',
     },
@@ -441,7 +441,7 @@ export const saxophone = defineInstrument({
       label: 'Attack',
       min: 0.005,
       max: 0.14,
-      default: 0.03,
+      default: 0.07,
       step: 0.002,
       unit: 's',
       description: 'How quickly the reed speaks — immediate and articulate (low) to soft and breathy (high)',
