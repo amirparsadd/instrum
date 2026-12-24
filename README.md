@@ -53,7 +53,7 @@ The local audition keyboard follows the instrument register. Adjust Touch or use
 ## VST3 plugins, custom VSTis and the agent DAW
 
 - **Every built-in instrument as a VST3 plugin (macOS, C++).** `pnpm native:vst3:build` produces 74 `Instrum-<id>.vst3` bundles — the original JS engine embedded in a native VST3 wrapper, one plugin per instrument, with host-automatable parameters and an articulation selector.
-- **Use any VST3 in a song.** `instrum plugins scan` lists installed plugins, `instrum plugins inspect <name>` shows parameters and ids, and an `instrum render` score can put a `"vst3"` field on any track instead of `"instrument"`. Built-in tracks render with the TypeScript engine, VST3 tracks render offline through the native `instrum-host` helper, and the stems are mixed into one WAV.
+- **Use any VST3 in a song.** `instrum plugins scan` lists installed plugins, `instrum plugins inspect <name>` shows parameters and ids, and an `instrum render` score can put a `"vst3"` field on any track instead of `"instrument"`. Built-in tracks render with the TypeScript engine, VST3 tracks render offline through the native `instrum-host` helper, and the stems are mixed into one WAV (the chosen environment is applied to the whole mix).
 - See [native/README.md](native/README.md) for build steps, architecture, verification and limitations.
 
 ```json

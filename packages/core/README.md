@@ -214,6 +214,8 @@ defineEnvironment({
 });
 ```
 
+`applyEnvironment(audio, envRef, { sampleRate, seed })` applies any environment to an existing stereo mix and appends its tail (used by the CLI to colour built-in + VST3 stems together). `undefined`/`null`/`"dry"` returns a copy unchanged.
+
 ## Environments (14 built in)
 
 All non-dry spaces expose `mix` (wet amount, 0–1; dry stays full), `size`

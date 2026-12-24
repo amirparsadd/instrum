@@ -204,6 +204,9 @@ function renderChoir(ctx: VoiceContext): void {
     const [panL, panR] = panGainsOf(pan);
     const singerGain = ensembleGain * ctx.rng.range(0.8, 1.0);
 
+    // The gentle 5% swell levels off after a fixed absolute time instead of being
+    // stretched across the whole gate, so a held voice is identical for any note length.
+    const swellSpan = 0.6;
     // Precompute the singer's level at release (same for L/R).
     let levelAtGate = 0;
     if (activeGate > 0) {
@@ -211,7 +214,7 @@ function renderChoir(ctx: VoiceContext): void {
         const x = activeGate / att;
         levelAtGate = x * x * (3 - 2 * x);
       } else {
-        levelAtGate = 1 + 0.05 * smoothstep(att, Math.max(att + 0.4, activeGate), activeGate);
+        levelAtGate = 1 + 0.05 * smoothstep(att, att + swellSpan, activeGate);
       }
     }
 
@@ -225,7 +228,7 @@ function renderChoir(ctx: VoiceContext): void {
         const x = t / att;
         e = x * x * (3 - 2 * x);
       } else if (t <= activeGate) {
-        e = 1 + 0.05 * smoothstep(att, Math.max(att + 0.4, activeGate), t);
+        e = 1 + 0.05 * smoothstep(att, att + swellSpan, t);
       } else {
         e = levelAtGate * Math.exp(-(t - activeGate) / relTau);
         if (e < 1e-5) break;

@@ -128,6 +128,31 @@ describe.skipIf(!HAS_NATIVE)('instrum plugins & VST3 tracks (native build presen
     expect(stats.durationSec).toBeGreaterThan(1);
   });
 
+  it('applies the composition environment to the whole mix, VST3 stems included', () => {
+    const base = {
+      title: 'env',
+      tracks: [{ vst3: 'Instrum-piano-grand', events: [{ note: 60, at: 0, duration: 1, velocity: 0.8 }] }],
+    };
+    const dryPath = join(work, 'env-dry.json');
+    const hallPath = join(work, 'env-hall.json');
+    writeFileSync(dryPath, JSON.stringify({ ...base, environment: 'dry' }));
+    writeFileSync(hallPath, JSON.stringify({ ...base, environment: 'hall' }));
+    const dry = run(['render', dryPath, '-o', join(work, 'env-dry.wav'), '--sample-rate', '24000', '--quiet', '--stats'], work);
+    const hall = run(['render', hallPath, '-o', join(work, 'env-hall.wav'), '--sample-rate', '24000', '--quiet', '--stats'], work);
+    expect(dry.status).toBe(0);
+    expect(hall.status).toBe(0);
+    const dryStats = JSON.parse(dry.stdout) as { durationSec: number; silent: boolean };
+    const hallStats = JSON.parse(hall.stdout) as { durationSec: number; silent: boolean };
+    expect(hallStats.silent).toBe(false);
+    // The hall tail extends the VST3-only render and changes its samples.
+    expect(hallStats.durationSec).toBeGreaterThan(dryStats.durationSec + 0.5);
+    const dryWav = readFileSync(join(work, 'env-dry.wav'));
+    const hallWav = readFileSync(join(work, 'env-hall.wav'));
+    expect(hallWav.length).toBeGreaterThan(dryWav.length);
+    const common = Math.min(hallWav.length, dryWav.length);
+    expect(hallWav.subarray(44, common).equals(dryWav.subarray(44, common))).toBe(false);
+  });
+
   it('reports helpful errors for unknown plugins and parameters', () => {
     const badPlugin = join(work, 'bad-plugin.json');
     writeFileSync(badPlugin, JSON.stringify({ tracks: [{ vst3: 'Definitely Not A Plugin', events: [{ note: 60, at: 0, duration: 1 }] }] }));

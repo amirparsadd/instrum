@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  applyEnvironment,
   encodeWav,
   noteToMidi,
   normalizeComposition,
@@ -251,10 +252,11 @@ export interface Vst3MixOutcome {
 
 /**
  * Render a composition that contains one or more VST3 tracks (`track.vst3`).
- * Built-in tracks are rendered by the TypeScript engine (with the composition's
- * environment); each VST3 track is rendered offline through instrum-host and
- * mixed in with its gain/pan. The final mix is trimmed, optionally normalized
- * and encoded like `instrum render` does for ordinary scores.
+ * Built-in tracks are rendered by the TypeScript engine; each VST3 track is
+ * rendered offline through instrum-host and mixed in with its gain/pan. The
+ * composition's environment is then applied to the complete mix (appending its
+ * tail), and the result is trimmed, optionally normalized and encoded like
+ * `instrum render` does for ordinary scores.
  */
 export function renderCompositionWithVst3(input: CompositionInput, outPath: string, opts: Vst3MixOptions = {}): Vst3MixOutcome {
   const started = performance.now();
@@ -281,16 +283,19 @@ export function renderCompositionWithVst3(input: CompositionInput, outPath: stri
     events += track.events.length;
   }
 
-  // 1. Built-in part (keeps the composition's environment, master gain and seed).
+  const seedValue = opts.seed !== undefined && opts.seed !== '' && Number.isFinite(Number(opts.seed)) ? Number(opts.seed) : opts.seed;
+
+  // 1. Built-in part, rendered dry: the composition's environment is applied to the
+  //    complete mix below so it also colours the VST3 stems.
   let baseL: Float32Array = new Float32Array(0);
   let baseR: Float32Array = new Float32Array(0);
   if (builtinTracks.length > 0) {
     const sub: Composition = { ...comp, tracks: builtinTracks };
-    const seedValue = opts.seed !== undefined && opts.seed !== '' && Number.isFinite(Number(opts.seed)) ? Number(opts.seed) : opts.seed;
     const rendered = renderComposition(sub, {
       sampleRate: sr,
       normalize: false,
       masterGain,
+      environment: null,
       ...(opts.tail !== undefined ? { tail: opts.tail } : {}),
       ...(seedValue !== undefined ? { seed: seedValue } : {}),
     });
@@ -368,24 +373,39 @@ export function renderCompositionWithVst3(input: CompositionInput, outPath: stri
     rmSync(tmp, { recursive: true, force: true });
   }
 
-  // 4. Trim trailing near-silence (-80 dB relative to peak) with a short pad, like renderComposition.
+  // 4. Environment on the whole mix (built-in + VST3 stems), appending its tail.
+  let finalL: Float32Array = mixL;
+  let finalR: Float32Array = mixR;
+  const envRef = comp.environment;
+  const envId = typeof envRef === 'string' ? envRef : envRef?.id;
+  if (envRef !== undefined && envRef !== null && envId !== 'dry' && envId !== 'none') {
+    const wet = applyEnvironment({ left: mixL, right: mixR }, envRef, {
+      sampleRate: sr,
+      ...(seedValue !== undefined ? { seed: seedValue } : {}),
+    });
+    finalL = wet.left;
+    finalR = wet.right;
+  }
+  const framesAfterEnv = finalL.length;
+
+  // 5. Trim trailing near-silence (-80 dB relative to peak) with a short pad, like renderComposition.
   let peak = 0;
-  for (let i = 0; i < totalFrames; i++) {
-    const a = Math.abs(mixL[i]!);
-    const b = Math.abs(mixR[i]!);
+  for (let i = 0; i < framesAfterEnv; i++) {
+    const a = Math.abs(finalL[i]!);
+    const b = Math.abs(finalR[i]!);
     if (a > peak) peak = a;
     if (b > peak) peak = b;
   }
   if (!(peak > 0)) throw new Error('The rendered mix is silent');
-  let keep = totalFrames;
+  let keep = framesAfterEnv;
   {
     const threshold = peak * 1e-4;
-    let last = totalFrames - 1;
-    while (last > 0 && Math.abs(mixL[last]!) <= threshold && Math.abs(mixR[last]!) <= threshold) last--;
-    keep = Math.min(totalFrames, Math.max(1, last + 1 + Math.floor(0.06 * sr)));
+    let last = framesAfterEnv - 1;
+    while (last > 0 && Math.abs(finalL[last]!) <= threshold && Math.abs(finalR[last]!) <= threshold) last--;
+    keep = Math.min(framesAfterEnv, Math.max(1, last + 1 + Math.floor(0.06 * sr)));
   }
-  const left = mixL.slice(0, keep);
-  const right = mixR.slice(0, keep);
+  const left = finalL.slice(0, keep);
+  const right = finalR.slice(0, keep);
   // Short safety fade so the file never ends on a click.
   const fade = Math.min(Math.floor(0.008 * sr), Math.floor(keep / 2));
   for (let i = 0; i < fade; i++) {
@@ -394,7 +414,7 @@ export function renderCompositionWithVst3(input: CompositionInput, outPath: stri
     right[keep - 1 - i]! *= g;
   }
 
-  // 5. Optional peak normalization.
+  // 6. Optional peak normalization.
   peak = 0;
   for (let i = 0; i < keep; i++) {
     const a = Math.abs(left[i]!);

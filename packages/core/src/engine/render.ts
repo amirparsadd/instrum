@@ -580,6 +580,68 @@ export function renderComposition(
   };
 }
 
+/**
+ * Apply an environment (reverb / space / coloration) to an existing stereo mix.
+ *
+ * Mirrors the environment stage of `renderComposition`: the space's parameters are
+ * resolved (`"hall"`, `{ id: "hall", params: { mix: 0.4 } }`), its tail is appended,
+ * and it processes the whole buffer in place. `undefined`/`null`/`"dry"`/`"none"`
+ * returns a copy of the input unchanged. Useful for mixing stems that were
+ * rendered elsewhere (e.g. VST3 plugins in the CLI) with one shared space.
+ */
+export function applyEnvironment(
+  audio: StereoBuffer,
+  environment: EnvironmentRef | null | undefined,
+  options: { sampleRate?: number; seed?: number | string } = {},
+): { left: Float32Array; right: Float32Array; sampleRate: number; tailSeconds: number } {
+  const sr = Math.round(options.sampleRate ?? DEFAULT_SAMPLE_RATE);
+  if (!Number.isFinite(sr) || sr < 8000 || sr > 192000) {
+    throw new Error(`sampleRate must be between 8000 and 192000 Hz (got ${options.sampleRate})`);
+  }
+  const frames = Math.max(audio.left.length, audio.right.length);
+  if (environment === null || environment === undefined) {
+    return { left: audio.left.slice(), right: audio.right.slice(), sampleRate: sr, tailSeconds: 0 };
+  }
+  const id = typeof environment === 'string' ? environment : environment?.id;
+  if (typeof id !== 'string' || !id) {
+    throw new Error('Invalid environment reference. Use a string id like "hall" or { id, params }.');
+  }
+  if (id === 'none' || id === 'dry') {
+    return { left: audio.left.slice(), right: audio.right.slice(), sampleRate: sr, tailSeconds: 0 };
+  }
+  const def = getEnvironment(id);
+  let params: ResolvedParams;
+  try {
+    params = resolveParams(def.params, typeof environment === 'string' ? undefined : environment.params);
+  } catch (err) {
+    throw new Error(`Environment "${id}": ${(err as Error).message}`, { cause: err });
+  }
+  const tailFrames = Math.max(0, Math.ceil(def.tail * sr));
+  const total = frames + tailFrames;
+  const left = new Float32Array(total);
+  const right = new Float32Array(total);
+  left.set(audio.left.subarray(0, Math.min(audio.left.length, total)));
+  right.set(audio.right.subarray(0, Math.min(audio.right.length, total)));
+  const readers: Parameters<typeof makeParamReaders>[0] = params;
+  const envCtx: EnvironmentContext = {
+    sampleRate: sr,
+    params,
+    rng: createRng(`${options.seed ?? 1}:env:${def.id}`),
+    ...makeParamReaders(readers),
+  };
+  try {
+    def.process({ left, right }, envCtx);
+  } catch (err) {
+    throw new Error(`Environment "${def.id}" failed: ${(err as Error).message}`, { cause: err });
+  }
+  for (let i = 0; i < total; i++) {
+    if (!Number.isFinite(left[i]!) || !Number.isFinite(right[i]!)) {
+      throw new Error(`Environment "${def.id}" produced non-finite samples`);
+    }
+  }
+  return { left, right, sampleRate: sr, tailSeconds: def.tail };
+}
+
 /** Convenience alias for rendering a single-instrument score. */
 export function renderScore(score: CompositionInput, options: RenderOptions = {}): RenderedAudio {
   return renderComposition(score, options);

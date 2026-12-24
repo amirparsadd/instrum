@@ -29,7 +29,7 @@ export {
   clearEnvironmentRegistry,
 } from './engine/environment-registry';
 export * from './engine/environments';
-export { normalizeComposition, renderComposition, renderScore, renderNote } from './engine/render';
+export { normalizeComposition, renderComposition, renderScore, renderNote, applyEnvironment } from './engine/render';
 export type { NoteRenderRequest } from './engine/render';
 export { encodeWav } from './engine/wav';
 export * from './engine/analyze';

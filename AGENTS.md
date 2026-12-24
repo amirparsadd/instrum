@@ -62,16 +62,17 @@ Key docs:
 - `packages/cli/src/vst3.ts` bridges the CLI to `instrum-host`: `instrum plugins
   scan|inspect|host`, and `instrum render` mixes built-in tracks with tracks
   that carry `vst3` (`Track.vst3` in `@instrum/core`). `renderComposition`
-  rejects VST3 tracks with a pointer to the CLI. `packages/cli/test/vst3.test.ts`
+  rejects VST3 tracks with a pointer to the CLI; the composition's environment is
+  applied to the full mix through `applyEnvironment()` in `@instrum/core`.
+  `packages/cli/test/vst3.test.ts`
   skips the native tests when the host/plugins are not built.
 - Instrument gate invariance: per-sample noise loops and length-proportional
   helpers must draw from `rng.fork()`, never the main stream, and shaping must
-  not use `t / ctx.gate`. `pnpm native:verify` measures this (68–70/74 exact).
+  not use `t / ctx.gate`. `pnpm native:verify` measures this (74/74 exact at gates 0.25/0.9/1.6/3.0; 72/74 at 0.4 because of the guitars' pre-release glide).
 - `native/cmake/InstrumVst3Sdk.cmake` — shared FetchContent-style helper for
   the pinned VST3 SDK (macOS builds need network on first configure).
 - When changing `renderNote`, `withPerformance`, instrument RNG usage or params, rerun
   `node native/vst3/scripts/generate.mjs`, rebuild the plugins and run
-  `pnpm native:verify` (68–70/74 sample-exact expected; the rest are listed as
-  gate-length-dependent approximations and should stay ≤ 5 %).
+  `pnpm native:verify` (74/74 sample-exact expected at gate 0.25/0.9/1.6/3.0; 72/74 at 0.4).
 - When changing a `packages/imports` fixture/CLI test, mind that
   `packages/cli/test/import.test.ts` imports `packages/imports/test/helpers/midi`.

@@ -75,16 +75,16 @@ Instrum-piano-grand.vst3/
     while it is held, crossfading between renders. At note-off it re-renders
     with the exact held time and continues at the same position (later
     realtime renders are crossfaded over ~10 ms).
-  - **Gate invariance:** for 68–70 of the 74 instruments the held part of a
-    voice is now sample-identical whatever the gate is, so the hold/extend/
-    release splice reproduces a single `renderNote(gate = heldTime)` exactly.
-    This came from two fixes in the instruments: shared helpers and noise
-    generators draw from forked RNG streams (`rng.fork()`) instead of shifting
-    the main stream by buffer-length-dependent amounts, and the two string
-    pressure curves that were normalised to the note length
-    (`t / gate`) now use absolute time. Remaining gate-dependent gestures are
-    the release-time articulations (falls, drops, swells, rolls, tremolo,
-    grace birls) and six voices whose held phase still differs by ≤ 5 %.
+  - **Gate invariance:** the held part of a voice is sample-identical whatever the
+    gate is for all 74 instruments, so the hold/extend/release splice reproduces a
+    single `renderNote(gate = heldTime)` exactly. This came from fixes in the
+    instruments: shared helpers and noise generators draw from forked RNG streams
+    (`rng.fork()`) instead of shifting the main stream by length-proportional
+    amounts, and the length-normalised shaping (string bow pressure, the pad and
+    choir swells, the glass-harmonica arc, the electric-string pick noise, the
+    air-column walk) now uses absolute time or a forked stream. Only
+    release-time gestures (falls, drops, swells, birls, rolls, tremolos and the
+    guitars' 90 ms pre-release glide) stay length-aware by design.
 - `src/js_context.cpp` wraps a JavaScriptCore global context (system framework,
   no third-party runtime). `src/render_worker.*` is the worker thread with an
   async queue for realtime and a blocking call for offline rendering.
@@ -97,14 +97,15 @@ Instrum-piano-grand.vst3/
   notes take seconds to appear. `instrum-host` is signed with these
   entitlements; DAW plug-in host processes normally allow JIT too, but if a host
   does not, the plugin still works — just with long note latency.
-- **Realtime exactness:** `pnpm native:verify` (see below) reports 68/74
-  sample-exact plugins at a 0.4 s note, 70/74 at 0.9 s and 1.6 s. The
-  approximate ones (voice-pad, electric-string, choir, glass-harmonica,
-  guitar-acoustic, guitar-nylon; ≤ 5 % relative RMS, same length) use
-  gate-normalised gestures internally. Release-time articulations (e.g. a
-  saxophone `fall`, a didgeridoo `drop`, a brass `swell`) are length-aware by
-  design — like a pitch-bend gesture that happens just before note-off — and
-  are approximate in realtime; the offline `renderNote` is exact for all of them.
+- **Realtime exactness:** `pnpm native:verify` reports **74/74 sample-exact
+  plugins** at `--gate=0.25`, `0.9`, `1.6` and `3.0`, and 72/74 at `--gate=0.4`
+  (the two guitars differ by ~1 % there because a 0.4 s note ends inside the
+  hold render's own 90 ms pre-release glide; gates between the hold-gate steps
+  and inside that glide window behave the same). Release-time articulations
+  (e.g. a saxophone `fall`, a didgeridoo `drop`, a brass `swell`, a bagpipe
+  `birl`) are length-aware by design — like a pitch-bend gesture that happens
+  just before note-off — and are approximate in realtime; the offline
+  `renderNote` is exact for all of them.
 - Not yet done: CLAP/AU/AUv3 targets, Windows/Linux builds (the VST3 SDK part is
   portable; the JavaScriptCore choice is not), a custom editor (hosts show the
   generic slider view), MIDI CC mapping, sample-accurate parameter changes
@@ -195,7 +196,9 @@ instead of `instrument`:
   `instrum-host`, mixes the stems, trims trailing silence, peak-normalizes and
   encodes the WAV. `--sample-rate`, `--bit-depth`, `--no-normalize`,
   `--master-gain`, `--tail`, `--no-dither` and `-o -` work as usual.
-- The environment applies to the built-in part only; VST3 stems are mixed dry.
+- The composition's environment (`--env` / `environment`) is applied to the
+  complete mix — built-in tracks and VST3 stems together — via
+  `applyEnvironment()` from `@instrum/core`, appending the space's tail.
   Mixing VST3 tracks requires the native helper (macOS today); the pure library
   `renderComposition` rejects tracks with `vst3` and points to the CLI.
 - Typed in `@instrum/core` as `Track.vst3?: string | Vst3TrackTarget`.
@@ -208,15 +211,17 @@ every built `.vst3` using `instrum-host render` and compares the WAV against
 `--only id,id` are supported:
 
 ```
-VST3 wrapper verification: 68/74 plugins are sample-exact with renderNote() (within 1e-5); 6 gate-length-dependent voices are approximate; 0 failed
-  approximate (held-phase render differs from final-gate render): voice-pad 5%, electric-string 2%, guitar-acoustic 1%, glass-harmonica 1%, guitar-nylon 1%, choir 1%
+--gate=0.25   74/74 plugins are sample-exact with renderNote() (within 1e-5)
+--gate=0.4    72/74 (guitar-acoustic 1 %, guitar-nylon 1 % — pre-release glide)
+--gate=0.9    74/74
+--gate=1.6    74/74
+--gate=3.0    74/74
 ```
 
-At `--gate=0.9` and `--gate=1.6` the counts are 70/74 sample-exact with four
-voices within 5 %. Before the gate-invariance fixes the same check reported
-44–46/74 exact and errors up to 93 % (brass-section), 35 % (french-horn),
-31 % (saxophone). Piano, synths, drums, mallets, plucked instruments and most
-keys remain bit-identical (max diff ≤ 1 float32 ulp from velocity conversion).
+Before the gate-invariance fixes the same check reported 44–46/74 exact with
+errors up to 93 % (brass-section), 35 % (french-horn) and 31 % (saxophone).
+Piano, synths, drums, mallets, plucked instruments and most keys are
+bit-identical (max diff ≤ 1 float32 ulp from velocity conversion).
 
 The Steinberg `validator` also runs automatically after each plugin links
 (47/47 checks pass for every bundle, including 64-bit processing, state

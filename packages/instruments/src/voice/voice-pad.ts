@@ -162,9 +162,12 @@ function renderVoicePad(ctx: VoiceContext): void {
   // Envelope timing: slow swelling attack, exponential release.
   const att = 0.16 * art.attackMul * (1.15 - 0.25 * vel);
   const relTau = 0.21 * (0.9 + 0.15 * art.attackMul);
+  // The slow volume growth takes a fixed 0.6 s (absolute time) instead of stretching
+  // across the whole gate, so a held note sounds the same however long it is held.
+  const grow = 0.6;
   let levelAtGate = 0;
   if (gate > 0) {
-    levelAtGate = smoothstep(0, att, gate) * (0.86 + 0.14 * smoothstep(0, gate, gate));
+    levelAtGate = smoothstep(0, att, gate) * (0.86 + 0.14 * smoothstep(0, grow, gate));
   }
 
   // Pitch: portamento-style scoop from below + delayed, fragile vibrato.
@@ -194,7 +197,7 @@ function renderVoicePad(ctx: VoiceContext): void {
     const t = i / sr;
     let e: number;
     if (t <= gate) {
-      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(0, gate, t));
+      e = smoothstep(0, att, t) * (0.86 + 0.14 * smoothstep(0, grow, t));
     } else {
       e = levelAtGate * Math.exp(-(t - gate) / relTau);
       if (e < 1e-5) break;

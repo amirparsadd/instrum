@@ -101,10 +101,10 @@ Give a track a `vst3` field instead of `instrument` and render as usual:
   environment); VST3 tracks are rendered offline by `instrum-host` and mixed in
   with their `gain`/`pan`. `--sample-rate`, `--bit-depth`, `--no-normalize`,
   `--master-gain`, `--tail`, `--no-dither`, `--stats` and `-o -` work as usual.
-- `--env` / the composition environment apply to the built-in part; VST3 stems
-  are mixed dry. VST3 tracks need the native helper (macOS today); plain
-  `renderComposition` in `@instrum/core` rejects tracks with `vst3` and points
-  to the CLI.
+- `--env` / the composition environment is applied to the complete mix (built-in
+  tracks and VST3 stems together, appending the space's tail). VST3 tracks need
+  the native helper (macOS today); plain `renderComposition` in `@instrum/core`
+  rejects tracks with `vst3` and points to the CLI.
 
 ## Commands
 
