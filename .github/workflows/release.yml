@@ -63,14 +63,12 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - name: Publish verified archives in dependency order
+      - name: Publish verified CLI archive
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          for pkg in instrum-core instrum-instruments instrum; do
-            npm publish "./$pkg-$version.tgz" --access public --provenance
-          done
+          npm publish "./instrum-$version.tgz" --access public --provenance
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

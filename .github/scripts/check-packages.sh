@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Run after building. Test the same archives that npm will receive.
+# Run after building. Test the same archive that npm will receive.
 set -euo pipefail
-out=${1:?Pass an empty directory for the three tarballs}
+out=${1:?Pass an empty directory for the CLI tarball}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 version=$(node -p "require('./packages/cli/package.json').version")
@@ -9,10 +9,7 @@ if [[ -n ${RELEASE_TAG:-} && "$RELEASE_TAG" != "v$version" ]]; then
   echo "Expected v$version, got $RELEASE_TAG" >&2
   exit 1
 fi
-for pkg in core instruments cli; do
-  test "$(node -p "require('./packages/$pkg/package.json').version")" = "$version"
-  (cd "packages/$pkg" && pnpm pack --pack-destination "$out")
-done
+(cd packages/cli && pnpm pack --pack-destination "$out")
 
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT

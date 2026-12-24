@@ -24,12 +24,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@instrum/core": "workspace:*",
-    "@instrum/instruments": "workspace:*",
     "commander": "^15.1.0"
   },
   "devDependencies": {
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "@instrum/core": "workspace:*",
+    "@instrum/instruments": "workspace:*"
   },
   "keywords": [
     "instrum",

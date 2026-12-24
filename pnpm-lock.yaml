@@ -224,16 +224,16 @@ importers:
 
   packages/cli:
     dependencies:
+      commander:
+        specifier: ^15.1.0
+        version: 15.1.0
+    devDependencies:
       '@instrum/core':
         specifier: workspace:*
         version: link:../core
       '@instrum/instruments':
         specifier: workspace:*
         version: link:../instruments
-      commander:
-        specifier: ^15.1.0
-        version: 15.1.0
-    devDependencies:
       tsx:
         specifier: ^4.23.16
         version: 4.23.16

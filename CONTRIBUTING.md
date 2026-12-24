@@ -111,15 +111,15 @@ Choose **GitHub Actions** as the Pages source in repository settings. The Pages
 workflow builds the site on relevant pushes to main or on a manual run.
 
 For a local packaging check, run `pnpm build` and then
-`bash .github/scripts/check-packages.sh "$(mktemp -d)"`. This installs the three
-archives in a temporary project and checks the CLI and skill files.
+`bash .github/scripts/check-packages.sh "$(mktemp -d)"`. This installs the CLI archive
+with both libraries bundled in a temporary project and checks the CLI and skill files.
 
 1. Confirm that the repository URLs in the package manifests match the GitHub
    repository. Set up the `npm` environment with required reviewers and an
-   `NPM_TOKEN` secret with publish access to all three packages.
+   `NPM_TOKEN` secret with publish access to `instrum`.
 2. Keep the three package versions in sync. Run **Release to npm and GitHub**
-   on a branch with **Publish** unchecked to test and download the archives.
+   on a branch with **Publish** unchecked to test and download the archive.
 3. For publication, select the matching existing tag (for example `v1.2.3`)
-   in the workflow and check **Publish**. The workflow tests the archives,
-   publishes core, instruments and CLI in order, and attaches the same files
+   in the workflow and check **Publish**. The workflow tests the archive,
+   publishes the CLI and attaches the same archive
    to a GitHub release.
