@@ -1,6 +1,6 @@
 {
   "name": "instrum",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Instrum CLI — the DAW for your agents: compose with sample-free instruments, import MIDI / Guitar Pro / MusicXML, render WAVs and install agent skills.",
   "license": "MIT",
   "type": "module",
