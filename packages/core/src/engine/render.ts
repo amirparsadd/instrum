@@ -100,6 +100,8 @@ function resolveEnvRef(
 }
 
 interface PreparedEvent {
+  previousNote?: VoiceContext['previousNote'];
+  dampAt?: number;
   index: number;
   note: number;
   startSec: number;
@@ -207,6 +209,24 @@ function prepareTrack(
     }
   }
 
+  // Group by physical resource, independent of input order. Simultaneous
+  // chord members must never be treated as legato transitions.
+  const history = new Map<number, PreparedEvent>();
+  events.sort((a, b) => a.startSec - b.startSec);
+  for (const event of events) {
+    if (!event.velocity || !event.gain) continue;
+    const string = def.family === 'plucked' && Number(event.params.string) > 0;
+    const keyed = ['keys', 'percussion', 'plucked', 'experimental', 'electronic'].includes(def.family);
+    const lane = string ? Number(event.params.string) : keyed ? event.note : 0;
+    const previous = history.get(lane);
+    if (previous && event.startSec > previous.startSec) {
+      const { note, velocity, articulation, params } = previous;
+      const elapsed = event.startSec - previous.startSec;
+      event.previousNote = { note, velocity, articulation, params, gap: elapsed - previous.gate };
+      if (string) previous.dampAt = elapsed;
+    }
+    history.set(lane, event);
+  }
   return { prepared: { trackIndex, def, events }, musicEnd };
 }
 
@@ -246,6 +266,7 @@ function createVoiceContext(args: {
   const readers = makeParamReaders(event.params);
   const ctx: VoiceContext = {
     sampleRate,
+    previousNote: event.previousNote,
     note: event.note,
     frequency,
     a4,
@@ -352,6 +373,8 @@ export function renderComposition(
       throw new Error(`Track ${pt.trackIndex} (${def.id}): gain must be a finite number`);
     }
 
+    const trackL = def.resonate ? new Float32Array(masterSamples) : bufferL;
+    const trackR = def.resonate ? new Float32Array(masterSamples) : bufferR;
     for (const event of pt.events) {
       const rng = createRng(`${seed}:${pt.trackIndex}:${event.index}:${event.note}:${event.articulation}`);
       const { ctx, out } = createVoiceContext({ sampleRate: sr, event, articulation: event.articulation, def, a4, rng });
@@ -373,6 +396,9 @@ export function renderComposition(
       const end = Math.min(event.voiceSamples, masterSamples - start);
       const left = out.left;
       const right = out.right;
+      // A new contact stops the previous string over a short interval.
+      const stop = event.dampAt === undefined ? end : Math.round(sr * event.dampAt);
+      const fade = Math.max(1, Math.round(sr * .009));
       let nonFinite = false;
       for (let i = 0; i < end; i++) {
         const l = left[i]!;
@@ -381,13 +407,24 @@ export function renderComposition(
           nonFinite = true;
           continue;
         }
-        bufferL[start + i]! += l * gl;
-        bufferR[start + i]! += r * gr;
+        const damping = i < stop ? 1 : Math.max(0, 1 - (i - stop) / fade);
+        trackL[start + i]! += l * gl * damping;
+        trackR[start + i]! += r * gr * damping;
       }
       if (nonFinite) {
         throw new Error(
           `Instrument "${def.id}" produced non-finite samples on event ${event.index} (note ${event.note}, articulation "${event.articulation}")`,
         );
+      }
+    }
+    if (def.resonate) {
+      def.resonate({ left: trackL, right: trackR }, sr, a4, pt.events);
+      for (let i = 0; i < masterSamples; i++) {
+        if (!Number.isFinite(trackL[i]) || !Number.isFinite(trackR[i])) {
+          throw new Error('Non-finite resonance from ' + def.id);
+        }
+        bufferL[i] += trackL[i];
+        bufferR[i] += trackR[i];
       }
     }
   }

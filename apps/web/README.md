@@ -18,14 +18,15 @@ WAV export and script generation all happen client-side.
 
 | Hash | Page | What it does |
 | --- | --- | --- |
-| `#/` | Landing | Hero with a live demo deck (renders real audio in the browser), instrument ticker, family browser, expression showcase, agent loop, studio teaser, skill cards |
+| `#/` | Landing | Playable keyboard, skill download and instrument families |
+| `#/wizard` | Song wizard | Choose a band and share a setup or copy the npx command |
 | `#/studio` | Studio | Instrument browser + sound lab + script generator. Supports `?instrument=<id>` and `?family=<family>` |
 | `#/agents` | Agent kit | Skill install commands per agent, readable/copyable `SKILL.md` files, prompt library, AGENTS.md snippet, agent-loop example |
 | `#/docs` | Docs | Quick start, CLI reference, song format, library API, environments table, skills, monorepo development |
 
 ### Studio features
 
-- **Instrument browser:** search + family filters over all 72 instruments;
+- **Instrument browser:** search + family filters over all 73 instruments;
   selected instrument auto-scrolls into view in the sidebar.
 - **Patterns:** each instrument's built-in demos plus two generic test patterns
   (arpeggio, chords).
@@ -71,11 +72,9 @@ src/
 
 ## Styling
 
-Dark ink-green canvas (`#0b0d0c`), bone text, acid-lime accent (`#d4ff4f`) and
-coral highlights; `Instrument Serif` for display, `Space Grotesk Variable` for
-UI, `JetBrains Mono Variable` for labels/code (all self-hosted via `@fontsource`).
-No CSS framework. Film-grain overlay, grid/gradient hero backgrounds, marquee
-ticker, responsive layout down to 390 px.
+Charcoal background, orange accents and self-hosted fonts. The landing page uses
+a CSS keyboard with the same instrument definitions as the studio. The wizard
+reads style and mood presets from the CLI.
 
 ## Build notes
 
@@ -85,5 +84,5 @@ ticker, responsive layout down to 390 px.
   source (`../../packages/*/src/index.ts`); web `tsconfig.json` mirrors this with
   `paths`. Building the site does not require pre-built packages.
 - Skills markdown is imported from the repo root with `?raw` (`../../../../skills/...`).
-- Output bundle is ~1 MB JS (≈280 kB gzip) including the full 72-instrument
+- Output bundle is ~1 MB JS (≈280 kB gzip) including the full 73-instrument
   library and the skill texts.

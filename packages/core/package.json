@@ -40,5 +40,14 @@
     "sound-design",
     "ai-agents",
     "instrum"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirparsadd/instrum.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://amirparsadd.github.io/instrum/",
+  "bugs": {
+    "url": "https://github.com/amirparsadd/instrum/issues"
+  }
 }

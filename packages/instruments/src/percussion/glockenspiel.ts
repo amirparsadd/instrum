@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -155,6 +156,7 @@ function renderGlockenspiel(ctx: VoiceContext): void {
   const slopes = [0, 1.5, 2.6, 4.2];
 
   let ampSum = 0;
+  const contact = impact(ctx, f0, effHard, 0.21);
   const modeFreqs: number[] = [];
   const modeAmps: number[] = [];
   const modeDecays: number[] = [];
@@ -171,9 +173,10 @@ function renderGlockenspiel(ctx: VoiceContext): void {
       continue;
     }
     modeFreqs.push(freq);
-    modeAmps.push(amp);
+    const struck = amp * contact.weight(freq);
+    modeAmps.push(struck);
     modeDecays.push(Math.max(0.025, t60 / (1 + slopes[m]! * (0.55 + 0.45 * (1 - effHard)))));
-    ampSum += amp;
+    ampSum += struck;
   }
   if (ampSum <= 0) return;
   const norm = 1 / ampSum;

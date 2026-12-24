@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -157,6 +158,7 @@ function renderSteelDrum(ctx: VoiceContext): void {
   const decaySlope = 0.11 + 0.16 * (1 - effBright) + (art.mutedSeconds !== undefined ? 0.45 : 0);
 
   let ampSum = 0;
+  const contact = impact(ctx, f0, effBright, 0.66);
   const modeFreqs: number[] = [];
   const modeAmps: number[] = [];
   const modeDecays: number[] = [];
@@ -174,9 +176,10 @@ function renderSteelDrum(ctx: VoiceContext): void {
       continue;
     }
     modeFreqs.push(freq);
-    modeAmps.push(amp);
+    const struck = amp * contact.weight(freq);
+    modeAmps.push(struck);
     modeDecays.push(Math.max(0.03, t60 / (1 + decaySlope * (r - 1) * 0.48)));
-    ampSum += amp;
+    ampSum += struck;
   }
   if (ampSum <= 0) return;
   const norm = 1 / ampSum;

@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -165,6 +166,7 @@ function renderTubularBells(ctx: VoiceContext): void {
     t60: number;
     phase: number;
   }
+  const contact = impact(ctx, f0, effBright, 0.31);
   const modes: ModeDef[] = [];
   let ampSum = 0;
   for (let j = 0; j < baseRatios.length; j++) {
@@ -172,7 +174,7 @@ function renderTubularBells(ctx: VoiceContext): void {
     const freq = f0 * r;
     if (freq > sr * 0.46) continue;
     const tilt = j === 0 ? 1 : Math.pow(0.9, j - 1);
-    const amp = baseAmps[j]! * (j === 0 ? 1 : (0.24 + 1.08 * effBright) * art.partialMul) * tilt;
+    const amp = contact.weight(freq) * baseAmps[j]! * (j === 0 ? 1 : (0.24 + 1.08 * effBright) * art.partialMul) * tilt;
     if (amp < 1e-4) continue;
     const d = Math.max(0.03, t60 / (1 + decaySlope * (r - 1) * 0.7));
     // Doublet: main mode plus a detuned partner whose level sets beat depth.

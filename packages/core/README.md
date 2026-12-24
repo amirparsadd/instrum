@@ -13,7 +13,7 @@ npm install @instrum/core @instrum/instruments
 
 ```ts
 import { encodeWav, renderComposition, type Composition } from '@instrum/core';
-import '@instrum/instruments'; // registers the 72 instruments
+import '@instrum/instruments'; // registers all instruments
 
 const song: Composition = {
   title: 'First light',

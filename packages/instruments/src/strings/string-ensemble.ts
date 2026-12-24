@@ -1,3 +1,5 @@
+import { connection } from '../air-column';
+import { bowStroke } from './bow';
 import {
   Biquad,
   Noise,
@@ -381,7 +383,7 @@ function renderEnsemble(ctx: VoiceContext): void {
 
   const attackSec = clamp(art.attack + (attackParam - 0.12) * art.attackScale, 0.004, 0.7);
   const { env, n } = buildEnv(sr, ctx.samples, ctx.gate, {
-    attack: attackSec,
+    attack: attackSec * (1 - .73 * connection(ctx)),
     release: art.release,
     percussiveTau: art.percussiveTau,
     accent: art.accent,
@@ -409,6 +411,7 @@ function renderEnsemble(ctx: VoiceContext): void {
   const built = renderVoices(n, sr, table, f, voices, vibAmount, rate, art.vibDelay, 0.35);
   const L = built[0];
   const R = built[1];
+  bowStroke(ctx, L, R);
 
   const velGain = (0.16 + 0.84 * Math.pow(vel, 1.25)) * art.gainMul * 0.66;
   const pg = panGains(clamp((ctx.note - 62) / 170, -0.15, 0.15));

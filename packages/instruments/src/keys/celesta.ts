@@ -1,3 +1,4 @@
+import { impact } from '../percussion/impact';
 import {
   Biquad,
   ModalSynth,
@@ -120,6 +121,7 @@ function buildBarModal(
   const modal = new ModalSynth(sr, attack);
   const nyquist = sr * 0.47;
   const f0 = freq * detuneRatio;
+  const contact = impact(ctx, f0, hard, .43);
   const hardFactor = Math.pow(0.22 + 0.78 * hard, 0.9);
   // One random start phase per note for the fundamental; the tuned resonator
   // keeps a fixed quadrature relationship to it so the bloom is consistent.
@@ -127,7 +129,7 @@ function buildBarModal(
   for (let k = 0; k < BAR_RATIOS.length; k++) {
     const fk = f0 * BAR_RATIOS[k]!;
     if (fk >= nyquist) break;
-    const amp = BAR_AMPS[k]! * (k === 0 ? 1 : Math.pow(hardFactor, k));
+    const amp = contact.weight(fk) * BAR_AMPS[k]! * (k === 0 ? 1 : Math.pow(hardFactor, k));
     if (amp < 0.0015) break;
     const t60 = baseT60 * BAR_T60[k]! * decayStretch;
     modal.add(fk, amp, t60, k === 0 ? basePhase : ctx.rng.range(0, TAU));

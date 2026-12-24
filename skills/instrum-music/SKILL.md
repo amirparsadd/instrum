@@ -5,21 +5,21 @@ description: Generate music with Instrum — a sample-free engine with 70+ synth
 
 # Instrum: generate music with code
 
-Instrum renders original music from a plain JSON composition using synthesized
-instruments (no samples, no DAW, no API keys). You describe instruments, notes,
-articulations, variables and a space; Instrum renders a WAV.
+Use Node.js 22.12 or newer. Run the CLI with npx from the project folder.
 
-**Core rule:** discover before you compose. Instrument ids, articulation ids and
-variable keys are validated strictly. Never guess them — look them up with the
-CLI (commands below). Rendering is deterministic, so you can iterate safely.
+```bash
+npx instrum styles --json
+npx instrum make lofi --mood warm --seconds 30 -o bed.wav --json
+```
 
-> CLI access: use `npx -y instrum …` (or `pnpm dlx instrum …`). If the project
-> already has `instrum` installed, use that instead. In this skill it is written
-> as `instrum` — prefix with `npx -y` when it is not on your PATH.
-> If network/CLI is unavailable, the same API exists as npm packages
-> `@instrum/core` + `@instrum/instruments` (see "Library usage" at the end).
+Choose the closest style and let its defaults handle the band and mix.
+Only add `-i piano,bass,drums` to replace the band. Use `--seed` for variations.
+Use `--plan --json` for a file-free preview. `--seconds` rounds to whole bars
+before audio tails. Read the actual duration and file paths from the result.
+For precise arrangement requests use `--score-only`, edit the JSON, then render.
+The interactive wizard is for people. Agents should use `make` without prompts.
 
-## Workflow
+## Manual composition workflow
 
 1. **Understand the brief.** Decide: mood/genre, tempo, length (seconds or bars),
    instrumentation, whether it should loop, and whether it's a jingle, bed,
@@ -27,9 +27,9 @@ CLI (commands below). Rendering is deterministic, so you can iterate safely.
    choices and deliver a complete piece — don't interrogate the user.
 2. **Discover the palette.**
    ```bash
-   instrum list --json
-   instrum inspect <instrument-id> --json     # variables, articulations, demos
-   instrum envs --json                       # spaces & effects
+   npx instrum list --json
+   npx instrum inspect <instrument-id> --json     # variables, articulations, demos
+   npx instrum envs --json                       # spaces & effects
    ```
    Pick 3–7 instruments that fit. Read their `params` (variable keys, ranges,
    defaults) and `articulations` before writing any events.
@@ -43,7 +43,7 @@ CLI (commands below). Rendering is deterministic, so you can iterate safely.
    notes. Vary velocities, use articulations deliberately, add rests.
 5. **Render and inspect.**
    ```bash
-   instrum render song.json -o song.wav --stats
+   npx instrum render song.json -o song.wav --stats
    ```
    `--stats` prints duration, peak, RMS, render time as JSON. Check it: right
    length? rendered quickly? no errors? Listen if you can (play the file);

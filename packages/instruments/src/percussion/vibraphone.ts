@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -183,6 +184,7 @@ function renderVibraphone(ctx: VoiceContext): void {
   const phases = ratios.map(() => ctx.rng.range(-0.4, 0.4));
 
   let ampSum = 0;
+  const contact = art.bowed ? undefined : impact(ctx, f0, effHard, 0.57);
   const modeFreqs: number[] = [];
   const modeAmps: number[] = [];
   const modeDecays: number[] = [];
@@ -197,9 +199,10 @@ function renderVibraphone(ctx: VoiceContext): void {
       continue;
     }
     modeFreqs.push(freq);
-    modeAmps.push(amp);
+    const struck = amp * (contact?.weight(freq) ?? 1);
+    modeAmps.push(struck);
     modeDecays.push(Math.max(0.03, t60 / (1 + decaySlope * (r - 1) * 0.32)));
-    ampSum += amp;
+    ampSum += struck;
   }
   if (ampSum <= 0) return;
   const norm = 1 / ampSum;

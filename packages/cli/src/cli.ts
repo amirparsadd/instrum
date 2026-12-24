@@ -35,6 +35,8 @@ import {
   type WavEncodeOptions,
 } from '@instrum/core';
 import '@instrum/instruments';
+import { arrange, moods, type Brief } from './compose';
+import { wizard, catalog } from './wizard';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
   version: string;
@@ -709,16 +711,124 @@ function cmdSkillsInstall(opts: { dir?: string; force?: boolean }): void {
 // Program
 // ---------------------------------------------------------------------------
 
+interface MakeOptions extends Brief {
+  out?: string;
+  plan?: boolean;
+  json?: boolean;
+  scoreOnly?: boolean;
+  force?: boolean;
+}
+
+function makeSong(opts: MakeOptions) {
+  const { score, plan } = arrange(opts);
+  const target = opts.out ?? plan.style + '.wav';
+  if (!target.trim() || target === '-' || (/\.[^/]+$/.test(basename(target)) && !/\.wav$/i.test(target)))
+    throw new Error('Choose a WAV path or a filename without an extension.');
+  const stem = resolve(target.replace(/\.wav$/i, ''));
+  const wav = /\.wav$/i.test(target) ? resolve(target) : stem + '.wav',
+    json = stem + '.json';
+  const display = () =>
+    console.log(
+      bold(plan.mood + ' ' + plan.style) +
+        '  ·  ' +
+        plan.key +
+        '  ·  ' +
+        plan.bpm +
+        ' BPM  ·  ' +
+        plan.bars +
+        ' bars  ·  ~' +
+        Math.round(plan.musicSeconds) +
+        's\n' +
+        plan.form.join(' → ') +
+        '\n' +
+        plan.tracks.map((t) => t.role + ' / ' + t.instrument).join('   ')
+    );
+  if (opts.plan) {
+    if (opts.json) console.log(JSON.stringify(plan));
+    else display();
+    return;
+  }
+  const paths = opts.scoreOnly ? [json] : [json, wav];
+  for (const path of paths) {
+    if (existsSync(path) && (!opts.force || !statSync(path).isFile()))
+      throw new Error('Cannot write ' + path + '. Choose another --out or use --force to replace files.');
+  }
+  if (!opts.json) display();
+  mkdirSync(dirname(json), { recursive: true });
+  // Write an editable score even if the subsequent audio render is interrupted.
+  writeFileSync(json, JSON.stringify(score, null, 2) + '\n', { flag: opts.force ? 'w' : 'wx' });
+  const result = opts.scoreOnly ? undefined : renderToTarget(score, wav, {});
+  if (opts.json)
+    console.log(
+      JSON.stringify({ ...plan, score: json, audio: result?.outPath, durationSec: result?.audio.duration })
+    );
+  else console.log(green('Saved') + ' ' + paths.join('\n      '));
+}
+
+function addSongCommands(program: Command) {
+  program
+    .command('wizard')
+    .description('Create a song step by step with suggested settings')
+    .action(async () => {
+      const { brief, out } = await wizard();
+      makeSong({ ...brief, out });
+    });
+  program
+    .command('make [style]')
+    .alias('generate')
+    .description('Generate a complete WAV and editable score without prompts (default lofi)')
+    .option('--style <name>', 'style from instrum styles')
+    .option('--mood <name>', moods.join(', '))
+    .option('-i, --instruments <list>', 'replace the band, e.g. piano,bass,drums')
+    .option('--bars <count>', '4–128 bars (default 16)', intArg('bars'))
+    .option(
+      '--seconds <length>',
+      'approximate music length, rounded to full bars before releases',
+      numberArg('seconds')
+    )
+    .option('--bpm <tempo>', '45–200 BPM (default from style and mood)', intArg('bpm'))
+    .option('--seed <value>', 'change the musical variation (default 1)')
+    .option('-o, --out <path>', 'WAV path or basename (default <style>.wav)')
+    .option('--plan', 'preview the arrangement without writing files')
+    .option('--score-only', 'save just the editable JSON')
+    .option('--json', 'print a machine-readable result')
+    .option('--force', 'replace existing output files')
+    .addHelpText(
+      'after',
+      '\nExamples\n  instrum make jazz --mood dreamy -o night.wav\n  instrum make pop -i piano,bass,drums --bars 8 --plan --json'
+    )
+    .action((style: string | undefined, opts: MakeOptions) => {
+      if (style && opts.style) throw new Error('Specify the style once.');
+      makeSong({ ...opts, style: style ?? opts.style });
+    });
+  program
+    .command('styles')
+    .description('List song styles, moods and suggested bands')
+    .option('--json', 'machine-readable choices')
+    .action(({ json }) => {
+      const choices = catalog();
+      if (json) console.log(JSON.stringify(choices));
+      else {
+        for (const s of choices.styles)
+          console.log(
+            s.style.padEnd(12) + String(s.bpm).padStart(3) + ' BPM  ' + s.mood.padEnd(11) + s.instruments.join(', ')
+          );
+        console.log('\nMoods   ' + moods.join(', '));
+      }
+    });
+}
+
 export function createProgram(): Command {
   const program = new Command();
   program
     .name('instrum')
     .description(
-      'Instrum — sample-free instruments, movements and spaces for humans and AI agents.\nRender music from JSON, explore the instrument library and install agent skills.',
+      'Instrum — sample-free instruments, movements and spaces for humans and AI agents.\nStart with instrum wizard or generate a song in one command with instrum make.',
     )
     .version(pkg.version, '-V, --version', 'print the Instrum CLI version')
     .helpOption('-h, --help', 'display help');
 
+  addSongCommands(program);
   program
     .command('list')
     .description('List every available instrument (grouped by family)')

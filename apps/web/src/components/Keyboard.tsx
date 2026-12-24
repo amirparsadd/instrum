@@ -25,6 +25,9 @@ export function Keyboard({ onNote, disabled = false }: { onNote: (midi: number) 
             className="key key-white"
             aria-label={`Note ${NOTE_LABELS[note] ?? note}`}
             disabled={disabled}
+            onClick={(e) => {
+              if (e.detail === 0) onNote(note);
+            }}
             onPointerDown={(e) => {
               e.preventDefault();
               onNote(note);
@@ -45,6 +48,9 @@ export function Keyboard({ onNote, disabled = false }: { onNote: (midi: number) 
             style={{ left: `${left}%`, width: `${blackWidth}%` }}
             aria-label={`Note ${note}`}
             disabled={disabled}
+            onClick={(e) => {
+              if (e.detail === 0) onNote(note);
+            }}
             onPointerDown={(e) => {
               e.preventDefault();
               onNote(note);

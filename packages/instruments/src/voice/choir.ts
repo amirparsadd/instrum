@@ -138,6 +138,11 @@ function renderChoir(ctx: VoiceContext): void {
   const vibRatioAmt = Math.pow(2, vibDepthCents / 1200) - 1;
   const hasVibrato = vibDepthCents > 0.05;
 
+  // The tract starts near the preceding vowel during a connected change.
+  const prior = ctx.previousNote;
+  const previous = prior && prior.gap >= -.04 && prior.gap < .04 ? VOWELS[prior.articulation] : undefined;
+  const carry = previous && prior ? Math.sqrt(prior.velocity)*Math.exp(-Math.max(0,prior.gap)/.022) : 0;
+
   // ---- Individual singers -------------------------------------------------
   for (let v = 0; v < ensemble; v++) {
     // Pitch scatter: stratified across the section plus a little per-singer jitter.
@@ -172,7 +177,7 @@ function renderChoir(ctx: VoiceContext): void {
     // Timing: slow, staggered choral attack; exponential release after the gate.
     const delay = (v * 0.007 + ctx.rng.range(0, 0.032) * (0.4 + 0.6 * detune));
     const att =
-      (0.11 + 0.09 * art.attackMul) * ctx.rng.range(0.82, 1.22) * (1.12 - 0.22 * vel);
+      (1-.55*carry) * (0.11 + 0.09 * art.attackMul) * ctx.rng.range(0.82, 1.22) * (1.12 - 0.22 * vel);
     const relTau = 0.25 * art.releaseMul * ctx.rng.range(0.82, 1.2);
     const startSample = Math.floor(delay * sr);
     const activeGate = gate - delay;
@@ -210,10 +215,13 @@ function renderChoir(ctx: VoiceContext): void {
       }
     }
 
+    const transition = ctx.rng.range(.065,.13);
+    const rounding = new Biquad(sr, 'lowpass', 1500 + brightness*3200, .66);
     for (let i = startSample; i < samples; i++) {
       const t = (i - startSample) / sr;
       let e: number;
-      if (t < att) {
+      if (t > activeGate && activeGate <= 0) break;
+      if (t < att && t <= activeGate) {
         const x = t / att;
         e = x * x * (3 - 2 * x);
       } else if (t <= activeGate) {
@@ -231,7 +239,17 @@ function renderChoir(ctx: VoiceContext): void {
       ratio += driftAmt * Math.sin(TAU * driftRate * t + driftPhase);
       const inc = baseInc * ratio;
 
-      const saw = oscSaw(phase, inc);
+      // Couple glottal closure to vocal effort. A gentle onset and the
+      // loss of pressure at release both suppress the upper harmonics.
+      const source = oscSaw(phase, inc);
+      const soft = rounding.process(source);
+      const saw = soft + (source-soft) * e * (.2 + .6*vel);
+      if (previous && previous !== art && i % 16 === 0 && t <= transition + 16/sr) {
+        const blend = carry * (1-smoothstep(0,transition,t));
+        bp1.set('bandpass', f1 + (previous.f[0]*tract-f1)*blend,6.5);
+        bp2.set('bandpass', f2 + (previous.f[1]*tract-f2)*blend,8.5);
+        bp3.set('bandpass', f3 + (previous.f[2]*tract-f3)*blend,10.5);
+      }
       phase += inc;
       if (phase >= 1) phase -= 1;
 

@@ -125,14 +125,18 @@ export function karplusStrong(options: KarplusStrongOptions): Float32Array {
   if (!excitation) {
     const excLen = Math.max(2, Math.ceil(period));
     excitation = new Float32Array(excLen);
-    const pickDelay = Math.round(pickPosition * period);
+    const pickDelay = Math.max(1, Math.round(pickPosition * period));
     const lpCoef = 0.08 + brightness * 0.9;
     let lp = 0;
     let peak = 0;
     const raw = new Float32Array(excLen);
     for (let i = 0; i < excLen; i++) raw[i] = rng() * 2 - 1;
     for (let i = 0; i < excLen; i++) {
-      const combed = raw[i]! - (i >= pickDelay ? raw[i - pickDelay]! : 0);
+      // Bridge velocity of a displaced string is a bipolar pulse. Blend
+      // contact roughness into that pulse instead of seeding random partials.
+      const pulse = i < pickDelay ? 1 - pickDelay/excLen : -pickDelay/excLen;
+      const rough = raw[i]! - raw[(i + excLen - pickDelay) % excLen]!;
+      const combed = pulse + (.06 + .24 * brightness) * rough;
       lp += lpCoef * (combed - lp);
       excitation[i] = lp;
       if (Math.abs(lp) > peak) peak = Math.abs(lp);
@@ -145,14 +149,25 @@ export function karplusStrong(options: KarplusStrongOptions): Float32Array {
 
   // Loop filter: one-pole low-pass; loop gain chosen so fundamental decays
   // by roughly 60 dB in `decayT60` seconds.
+  // Compensate the low-pass phase delay at the fundamental. A first-order
+  // allpass supplies fractional delay without linear interpolation losses.
   const lpMix = 0.5 * damping;
+  const omega = TAU / period;
+  const filterDelay = Math.atan2(lpMix*Math.sin(omega), 1-lpMix*Math.cos(omega))/omega;
+  const target = period - filterDelay;
+  const whole = Math.max(1, Math.floor(target - .25));
+  const k = Math.tan(omega*(target-whole)/2)/Math.tan(omega/2);
+  const a = (1-k)/(1+k);
+  let memory = 0;
   const loopGain = Math.min(0.9995, Math.pow(10, -3 / (freq * decayT60)));
   const line = new DelayLine((period + 8) / sr, sr);
   let lpState = 0;
   const excLen = excitation.length;
 
   for (let i = 0; i < samples; i++) {
-    const delayed = line.read(period);
+    const x = line.read(whole);
+    const delayed = memory + a*x;
+    memory = x - a*delayed;
     lpState += (1 - lpMix) * (delayed - lpState);
     const exc = i < excLen ? excitation[i]! : 0;
     const y = exc + loopGain * lpState;

@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -192,6 +193,7 @@ function renderTimpani(ctx: VoiceContext): void {
   const decaySlope = 0.2 + 0.22 * (1 - effHard) + (art.mutedSeconds !== undefined ? 0.5 : 0);
 
   let ampSum = 0;
+  const contact = impact(ctx, f0, effHard, 1.72);
   const modeFreqs: number[] = [];
   const modeAmps: number[] = [];
   const modeDecays: number[] = [];
@@ -206,9 +208,10 @@ function renderTimpani(ctx: VoiceContext): void {
       continue;
     }
     modeFreqs.push(freq);
-    modeAmps.push(amp);
+    const struck = amp * contact.weight(freq);
+    modeAmps.push(struck);
     modeDecays.push(Math.max(0.03, t60 / (1 + decaySlope * (r - 1) * 0.6)));
-    ampSum += amp;
+    ampSum += struck;
   }
   if (ampSum <= 0) return;
   const norm = 1 / ampSum;

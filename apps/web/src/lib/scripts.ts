@@ -47,7 +47,7 @@ export function compositionCli(composition: Composition, def: InstrumentDefiniti
 ${json}
 JSON
 
-npx -y instrum render song.json -o ${wav} --stats`;
+npx instrum render song.json -o ${wav} --stats`;
 }
 
 /** A ready-to-paste prompt for an agent that has the instrum skills installed. */
@@ -63,7 +63,7 @@ Save this as song.json:
 ${json}
 \`\`\`
 
-Render it with: npx -y instrum render song.json -o ${wav} --stats
+Render it with: npx instrum render song.json -o ${wav} --stats
 
 After rendering, check the duration and levels, listen to ${wav} if you can, and propose specific arrangement or sound-design tweaks (keeping the same instrument unless something sounds wrong). If you make changes, re-render and keep the better version.`;
 }

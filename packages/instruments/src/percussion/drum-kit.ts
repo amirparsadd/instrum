@@ -179,7 +179,8 @@ function snareLayer(
   const buf = new Float32Array(n);
   const tone = clamp01(snareTone + (vel - 0.6) * 0.28);
 
-  // Shell modes with a tiny bend on the fundamental.
+  // Shell modes drive the wires through the bottom head. Harder hits
+  // increase head tension briefly before the skin relaxes.
   const modal = new ModalSynth(sr, 0.0006);
   const bodyGain = 0.95 - 0.3 * tone;
   modal.add(181 * tune, 0.56 * bodyGain, 0.5, rng.range(0, TAU));
@@ -187,6 +188,17 @@ function snareLayer(
   modal.add(329 * tune, 0.3 * bodyGain, 0.3, rng.range(0, TAU));
   modal.add(476 * tune, 0.16 * bodyGain, 0.2, rng.range(0, TAU));
   addInto(buf, modal.render(ring, { attack: 0.0006 }), 1);
+
+  const shell = buf.slice();
+  let position = 0;
+  let tension = .047 * vel ** 2;
+  const relax = Math.exp(-1 / (.019 * sr));
+  for (let i=0; i<n; i++) {
+    const j = Math.floor(position);
+    buf[i] = j+1 < n ? shell[j]! + (shell[j+1]! - shell[j]!) * (position-j) : 0;
+    position += 1 + tension;
+    tension *= relax;
+  }
 
   // Snare wires: resonant band + airy high-passed sizzle.
   const noise = new Noise('white', rng);
@@ -201,10 +213,15 @@ function snareLayer(
   const attN = Math.max(1, Math.floor(0.0005 * sr));
   let eW = 1;
   let eB = 1;
+  const delay = Math.round(sr * .0014);
+  const contactRate = 1 - Math.exp(-1 / (.001 * sr));
+  let contact = 0;
   for (let i = 0; i < n; i++) {
+    const displacement = i >= delay ? Math.abs(shell[i-delay]!) : 0;
+    contact += contactRate * (Math.min(1,displacement * 5) - contact);
     const x = noise.next();
     const w = bp.process(x) * eB * 0.95 + hp.process(x) * eW * (0.42 + 0.35 * tone);
-    buf[i]! += w * wireGain * (i < attN ? i / attN : 1);
+    buf[i]! += w * wireGain * (.43 + .94 * contact) * (i < attN ? i / attN : 1);
     eW *= dWire;
     eB *= dBp;
   }

@@ -1,3 +1,4 @@
+import { impact } from '../percussion/impact';
 import {
   Biquad,
   Noise,
@@ -173,6 +174,7 @@ function renderRhodes(ctx: VoiceContext): void {
   const idxDecay = Math.exp(-1 / (idxTau * sr));
 
   // Tine partials (skipped when above Nyquist).
+  const contact = impact(ctx, f, bell, .52);
   const tineCount = TINE_RATIOS.length;
   const tineInc = new Float64Array(tineCount);
   const tineAmp = new Float64Array(tineCount);
@@ -187,7 +189,7 @@ function renderRhodes(ctx: VoiceContext): void {
     const i = inc * TINE_RATIOS[k]!;
     if (i <= 0 || i >= 0.45) continue;
     tineInc[activeTines] = i;
-    tineAmp[activeTines] = TINE_AMPS[k]! * tineGain;
+    tineAmp[activeTines] = TINE_AMPS[k]! * tineGain * contact.weight(i * sr);
     tineDec[activeTines] = Math.exp(-6.9078 / (Math.max(0.04, tineT60 * TINE_T60[k]!) * sr));
     tinePhase[activeTines] = ctx.rng.range(0, 1);
     tineEnv[activeTines] = 1;
@@ -201,7 +203,7 @@ function renderRhodes(ctx: VoiceContext): void {
   let pc = 0;
   let pm = 0;
   let bodyEnv = 1;
-  let idxState = 1;
+  let idxState = 1 - .15 * contact.rebound;
 
   for (let i = 0; i < usable; i++) {
     if (i >= gateSamples) bodyEnv *= relMult;

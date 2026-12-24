@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { CodeBlock, CommandBox } from '../components/CodeBlock';
+import { CodeBlock } from '../components/CodeBlock';
 import { Icon } from '../components/Icon';
 import { listEnvironments } from '../lib/instrum';
-import { GITHUB_URL } from '../lib/links';
+
 
 const TOC = [
   { id: 'quickstart', label: 'Quick start' },
@@ -11,19 +11,9 @@ const TOC = [
   { id: 'library', label: 'Library & API' },
   { id: 'environments', label: 'Environments' },
   { id: 'skills', label: 'Agent skills' },
-  { id: 'development', label: 'Development' },
 ];
 
-const QUICK_CLI = `# 1. Explore the instrument library
-npx -y instrum list
-npx -y instrum inspect piano-grand
-
-# 2. Hear a built-in demo
-npx -y instrum demo piano-grand -o piano.wav
-
-# 3. Scaffold a starter song and render your own
-npx -y instrum init my-song --instrument rhodes
-npx -y instrum render my-song.json -o song.wav --stats`;
+const QUICK_CLI = 'npx instrum wizard';
 
 const SONG_EXAMPLE = `{
   "title": "First light",
@@ -146,11 +136,10 @@ export function DocsPage() {
             <i className="live-dot" /> <span className="eyebrow-text">documentation</span>
           </p>
           <h1 className="page-title fade-up">
-            Everything is a <em>JSON file</em> away from sound.
+            Make your first <em>song.</em>
           </h1>
           <p className="page-lede fade-up">
-            Instrum is a CLI, a TypeScript library and an agent skill kit built on one deterministic engine. Here is
-            everything you need to make music with it — usually in under a minute.
+            Start with the song wizard, then explore the instruments and tools below.
           </p>
         </div>
       </section>
@@ -163,47 +152,34 @@ export function DocsPage() {
               <span className="mono">{String(i + 1).padStart(2, '0')}</span> {item.label}
             </button>
           ))}
-          <a className="docs-toc-link docs-toc-ext" href={GITHUB_URL} target="_blank" rel="noreferrer">
-            <span className="mono">↗</span> Source on GitHub
-          </a>
+
         </aside>
 
         <div className="docs-content">
           {/* ------------------------------------------------------ Quick start */}
           <section className="docs-section">
             <H id="quickstart" kicker="01 · quick start">
-              From zero to a WAV in three commands
+              Choose your band
             </H>
             <p>
-              You need <strong>Node.js 20 or newer</strong>. Nothing else — no native modules, no sample packs, no
-              account. <code>npx -y instrum</code> downloads and runs the CLI on demand.
+              Install Node.js 22.12 or newer. Open a terminal in your music folder, run this command and follow the prompts.
             </p>
             <CodeBlock title="terminal" code={QUICK_CLI} scroll={false} />
             <div className="callout">
               <Icon name="sparkle" size={16} />
               <p>
                 Want your AI agent to do all of this? Install the skills with{' '}
-                <code>npx -y instrum skills install</code> — see{' '}
+                <code>npx instrum skills install</code> — see{' '}
                 <button type="button" className="inline-link" onClick={() => scrollTo('skills')}>
                   Agent skills
                 </button>{' '}
                 below or the{' '}
                 <a className="inline-link" href="#/agents">
-                  Agent kit page
+                  AI setup page
                 </a>
                 .
               </p>
             </div>
-            <h3>Installing the packages</h3>
-            <CodeBlock
-              title="terminal"
-              code={`# CLI only (or just use npx)
-npm install -g instrum
-
-# Use the engine from TypeScript / JavaScript
-npm install @instrum/core @instrum/instruments`}
-              scroll={false}
-            />
           </section>
 
           {/* ---------------------------------------------------- CLI reference */}
@@ -266,14 +242,14 @@ npm install @instrum/core @instrum/instruments`}
             <CodeBlock
               title="examples"
               code={`# Render at 24-bit / 44.1 kHz in a cathedral, with machine-readable stats
-npx -y instrum render song.json -o song.wav --bit-depth 24 --sample-rate 44100 \\
+npx instrum render song.json -o song.wav --bit-depth 24 --sample-rate 44100 \\
   --env cathedral --stats --quiet
 
 # Hear a library demo right now
-npx -y instrum demo rhodes -o rhodes.wav
+npx instrum demo rhodes -o rhodes.wav
 
 # Start from an instrument's demo as a runnable TypeScript script
-npx -y instrum init my-track --instrument violin --ts
+npx instrum init my-track --instrument violin --ts
 npx tsx my-track.ts   # needs: npm i @instrum/core @instrum/instruments tsx`}
               scroll={false}
             />
@@ -431,7 +407,7 @@ npx tsx my-track.ts   # needs: npm i @instrum/core @instrum/instruments tsx`}
               code={`{ "environment": { "id": "hall", "params": { "mix": 0.38, "size": 1.3, "tone": 0.55 } } }
 
 # or from the CLI
-npx -y instrum render song.json -o song.wav --env cave`}
+npx instrum render song.json -o song.wav --env cave`}
               scroll={false}
             />
           </section>
@@ -448,17 +424,17 @@ npx -y instrum render song.json -o song.wav --env cave`}
             <CodeBlock
               title="terminal"
               code={`# Generic / Codex / other agents (default: .agents/skills)
-npx -y instrum skills install
+npx instrum skills install
 
 # Claude Code (project skills)
-npx -y instrum skills install --dir .claude/skills
+npx instrum skills install --dir .claude/skills
 
 # opencode
-npx -y instrum skills install --dir .opencode/skills
+npx instrum skills install --dir .opencode/skills
 
 # See what is bundled, or print one skill
-npx -y instrum skills
-npx -y instrum skills show instrum-music`}
+npx instrum skills
+npx instrum skills show instrum-music`}
               scroll={false}
             />
             <p>
@@ -467,67 +443,22 @@ npx -y instrum skills show instrum-music`}
               (turning mood words into variables and movements) and <code>instrum-instrument-dev</code> (building new
               instruments inside the repository). Read them, copy prompts and get setup help on the{' '}
               <a className="inline-link" href="#/agents">
-                Agent kit page
+                AI setup page
               </a>
               .
             </p>
             <CodeBlock
               title="a minimal agent loop"
-              code={`npx -y instrum list --json                 # what can I play?
-npx -y instrum inspect rhodes --json       # its variables, movements, demos
+              code={`npx instrum list --json                 # what can I play?
+npx instrum inspect rhodes --json       # its variables, movements, demos
 # ... write song.json ...
-npx -y instrum render song.json -o song.wav --stats
+npx instrum render song.json -o song.wav --stats
 # ... read the JSON stats, adjust, render again ...`}
               scroll={false}
             />
           </section>
 
-          {/* --------------------------------------------------------- Development */}
-          <section className="docs-section">
-            <H id="development" kicker="07 · development">
-              Inside the monorepo
-            </H>
-            <p>
-              Instrum is a pnpm workspace: <code>@instrum/core</code> (engine + DSP + environments),{' '}
-              <code>@instrum/instruments</code> (the instrument library), <code>instrum</code> (the CLI) and{' '}
-              <code>@instrum/web</code> (this website and studio). Everything is TypeScript, built with tsup and Vite
-              and tested with vitest.
-            </p>
-            <CodeBlock
-              title="terminal"
-              code={`pnpm install
-pnpm build                                    # core, instruments, CLI and this site
-pnpm test                                     # core + instrument quality + CLI tests
-pnpm dev                                      # website dev server
 
-pnpm --filter @instrum/core test              # engine & DSP tests
-pnpm --filter @instrum/core build             # rebuild core after changing it
-pnpm --filter @instrum/instruments verify     # render every instrument, movement, demo, variable
-pnpm --filter @instrum/instruments verify src/families/keys.ts --quick`}
-              scroll={false}
-            />
-            <div className="callout">
-              <Icon name="sparkle" size={16} />
-              <p>
-                Adding an instrument? Read <code>packages/instruments/AUTHORING.md</code> and the{' '}
-                <code>instrum-instrument-dev</code> skill. New instruments need a definition (variables, movements,
-                demos, <code>render(ctx)</code>), a line in a family barrel and a passing{' '}
-                <code>verify</code> run.
-              </p>
-            </div>
-            <div className="docs-cta-row">
-              <a href="#/studio" className="btn btn-primary">
-                Open the studio <Icon name="arrow" size={16} />
-              </a>
-              <a href="#/agents" className="btn btn-ghost">
-                Explore the agent kit
-              </a>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                <Icon name="github" size={16} /> GitHub
-              </a>
-            </div>
-            <CommandBox command="npx -y instrum demo piano-grand" className="docs-bottom-command" />
-          </section>
         </div>
       </div>
     </main>

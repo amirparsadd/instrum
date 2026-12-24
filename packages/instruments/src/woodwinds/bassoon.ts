@@ -1,3 +1,4 @@
+import { connection, radiate, settleAirColumn } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -176,7 +177,7 @@ function renderBassoon(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 45, sr * 0.28);
   const nyq = sr * 0.5;
   const gate = Math.max(0.005, ctx.gate);
-  const att = clamp(attackParam * art.attackMul, 0.003, 0.35);
+  const att = clamp(attackParam * art.attackMul * (1 - .78 * connection(ctx)) * ctx.rng.range(.85, 1.15), 0.003, 0.35);
   const relTau = Math.max(0.01, art.release / 4.5);
   const percTau =
     art.percussiveTau !== undefined ? art.percussiveTau * clamp(Math.pow(130 / f, 0.2), 0.62, 1.55) : 0;
@@ -251,10 +252,11 @@ function renderBassoon(ctx: VoiceContext): void {
 
   // ---- additive tone --------------------------------------------------------
   const buf = new Float32Array(active);
+  const pressure = settleAirColumn(ctx, inc, .85);
   for (const h of harmonics) {
     const g = h.amp * norm;
     const mult = h.n;
-    let phase = 0;
+    let phase = ctx.rng.range(0, .08);
     for (let i = 0; i < active; i++) {
       buf[i]! += Math.sin(TAU * phase) * env[i]! * g;
       phase += inc[i]! * mult;
@@ -285,6 +287,7 @@ function renderBassoon(ctx: VoiceContext): void {
   const velGain = (0.17 + 0.83 * Math.pow(vel, 1.2)) * art.gainMul;
   const noiseGain = (0.03 + 0.25 * breath) * art.breathMul * (0.42 + 0.58 * vel);
   const pan = clamp((ctx.note - 48) / 200, -0.16, 0.16);
+  radiate(ctx, buf, pressure);
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }

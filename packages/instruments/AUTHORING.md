@@ -134,6 +134,7 @@ demos: [
 | `ctx.frequency` | Hz, already includes bend/detune/A4 tuning |
 | `ctx.velocity` | 0..1 (shape both loudness and timbre yourself) |
 | `ctx.gate` | seconds the key is held |
+| `ctx.previousNote` | optional previous contact with note, velocity, articulation, resolved params and gap in seconds |
 | `ctx.duration` / `ctx.samples` | length of the voice buffer = `gate + tail` (seconds / samples) |
 | `ctx.articulation` | selected articulation id |
 | `ctx.rng` | deterministic seeded RNG (callable + `.range`, `.int`, `.pick`, `.sign`, `.gaussian()`) |
@@ -333,3 +334,23 @@ metadata; warnings are reported for slow (> 4 s), thin metadata, missing demos.
   (if a demo is slow, optimize the synth or make the demo shorter).
 - Every assigned id exists with the exact requested name/id; no other files touched.
 - Report back: ids added, articulations count, variables, render times, any caveats.
+
+## Playing connected notes
+
+Use `ctx.previousNote?.gap` to distinguish a rest from an overlap. A negative
+gap means the previous gate is still open. Keys and percussion track each
+pitch separately. Plucked instruments use a positive `params.string` when
+available and otherwise group by pitch. A new attack on the same numbered
+string damps the old voice over 9 ms. Use separate tracks for independent
+melodic lines in a wind or bowed part.
+
+For shared vibrations, implement `resonate(audio, sampleRate, a4, events)`.
+The renderer calls it once on the isolated stereo track after gain and pan,
+before the room. Keep resonator state local to the call so independent renders
+are reproducible. See `src/resonance.ts` for pedal and string contact examples.
+
+After building, run `node scripts/audition.mjs /tmp/instrum` in this package
+to write a dry WAV and CSV. Each four-second excerpt plays soft, hard,
+repeated and sustained notes. The CSV measures the raw signal before the
+listening copy is peak matched. Use the same score and seed to compare
+versions, and match loudness before judging attack or sustain by ear.

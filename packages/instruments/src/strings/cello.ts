@@ -1,3 +1,5 @@
+import { connection } from '../air-column';
+import { bowStroke } from './bow';
 import {
   Biquad,
   Noise,
@@ -355,7 +357,7 @@ function renderCello(ctx: VoiceContext): void {
   const table = buildTable(amps, maxN);
 
   const { env, n } = buildEnv(sr, ctx.samples, ctx.gate, {
-    attack: art.attack,
+    attack: art.attack * (1 - .73 * connection(ctx)),
     release: art.release,
     percussiveTau: art.percussiveTau,
     accent: art.accent,
@@ -372,6 +374,7 @@ function renderCello(ctx: VoiceContext): void {
   const built = renderVoices(n, sr, table, f, voices, vibAmount, rate, art.vibDelay, 0.3);
   const L = built[0];
   const R = built[1];
+  bowStroke(ctx, L, R);
 
   const velGain = (0.18 + 0.82 * Math.pow(vel, 1.25)) * art.gainMul * 0.44;
   const pg = panGains(clamp((ctx.note - 50) / 150, -0.18, 0.18));

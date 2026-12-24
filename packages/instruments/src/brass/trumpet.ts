@@ -1,3 +1,4 @@
+import { connection, radiate, settleAirColumn } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -296,7 +297,7 @@ function renderTrumpet(ctx: VoiceContext): void {
 
   const gate = Math.max(0.01, ctx.gate);
   const releaseTau = art.release / 4.5;
-  const attack = clamp(art.attack * clamp(Math.pow(260 / f, 0.22), 0.85, 1.4), 0.004, 0.3);
+  const attack = clamp(art.attack * (1 - .78 * connection(ctx)) * ctx.rng.range(.83, 1.16) * clamp(Math.pow(260 / f, 0.22), 0.85, 1.4), 0.004, 0.3);
 
   // Render only as far as the note is audible (release tail included).
   let effectiveHold = gate;
@@ -321,7 +322,7 @@ function renderTrumpet(ctx: VoiceContext): void {
   const percDecay = art.percTau !== undefined ? Math.exp(-invSr / art.percTau) : 1;
   const relDecay = Math.exp(-invSr / releaseTau);
 
-  const scoopCents = art.scoopCents * (0.6 + 0.5 * vel);
+  const scoopCents = art.scoopCents * (0.6 + 0.5 * vel) * ctx.rng.range(.72, 1.27);
   const scoopAmt = scoopCents !== 0 ? Math.pow(2, scoopCents / 1200) - 1 : 0;
   const scoopDecay = scoopAmt !== 0 ? Math.exp(-invSr / Math.max(0.004, art.scoopTau)) : 1;
 
@@ -406,6 +407,7 @@ function renderTrumpet(ctx: VoiceContext): void {
 
   // Additive harmonic render with sine-wavetable oscillators.
   const tone = new Float32Array(needed);
+  const pressure = settleAirColumn(ctx, inc, .65);
   for (const h of harmonics) {
     const dAmp = h.dark * norm;
     const bAmp = h.bright * norm;
@@ -413,7 +415,7 @@ function renderTrumpet(ctx: VoiceContext): void {
     const slow = mult * f > 900;
     const tA = slow ? tabAS : tabAF;
     const tB = slow ? tabBS : tabBF;
-    let phase = 0;
+    let phase = ctx.rng.range(0, .08);
     for (let i = 0; i < needed; i++) {
       phase += inc[i]! * mult;
       if (phase >= 1) phase -= 1;
@@ -428,6 +430,7 @@ function renderTrumpet(ctx: VoiceContext): void {
   if (art.sat > 0) {
     for (let i = 0; i < needed; i++) tone[i] = shape(tone[i]!, art.sat);
   }
+  radiate(ctx, tone, pressure);
   const fadeN = Math.min(needed, Math.floor(0.006 * sr));
   for (let i = 0; i < fadeN; i++) tone[needed - 1 - i]! *= i / fadeN;
 

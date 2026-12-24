@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CodeBlock, CommandBox } from '../components/CodeBlock';
 import { CopyButton, Icon } from '../components/Icon';
-import { GITHUB_URL } from '../lib/links';
+import { downloadText } from '../lib/scripts';
 import { SKILLS } from '../lib/skillData';
 
 const TARGETS = [
@@ -52,14 +52,14 @@ const PROMPTS: Array<{ title: string; tag: string; prompt: string }> = [
 const AGENTS_MD_SNIPPET = `## Music & audio
 
 - Use the \`instrum-music\` skill for any music or audio generation task.
-- Discover before composing: \`npx -y instrum list --json\` and
-  \`npx -y instrum inspect <instrument-id> --json\`.
+- Discover before composing: \`npx instrum list --json\` and
+  \`npx instrum inspect <instrument-id> --json\`.
 - Never invent instrument ids, articulation ids or variable keys.
 - Save songs as JSON next to the rendered WAV and keep them in sync.
-- Render with \`npx -y instrum render song.json -o song.wav --stats\`
+- Render with \`npx instrum render song.json -o song.wav --stats\`
   and check duration, peak and RMS in the stats before delivering.`;
 
-const AGENT_LOOP_CODE = `// Drive Instrum from your own agent tool loop (Node 20+)
+const AGENT_LOOP_CODE = `// Drive Instrum from your own agent tool loop (Node 22.12+)
 import { execFileSync } from 'node:child_process';
 
 // 1. Machine-readable catalogue + instrument docs (no parsing of prose needed)
@@ -96,7 +96,7 @@ const SKILL_ICONS: Record<string, 'wave' | 'keys' | 'electronic' | 'sparkle'> = 
 export function AgentsPage() {
   const [target, setTarget] = useState(TARGETS[0]!);
   const [openSkill, setOpenSkill] = useState<string | null>(null);
-  const installCommand = `npx -y instrum skills install --dir ${target.dir}`;
+  const installCommand = `npx instrum skills install --dir ${target.dir}`;
 
   return (
     <main className="agents-page">
@@ -104,7 +104,7 @@ export function AgentsPage() {
         <div className="hero-glow hero-glow-a" aria-hidden="true" />
         <div className="container">
           <p className="eyebrow fade-up">
-            <i className="live-dot" /> <span className="eyebrow-text">agent kit · skills · cli · library</span>
+            <i className="live-dot" /> <span className="eyebrow-text">AI setup</span>
           </p>
           <h1 className="page-title fade-up">
             Your agent can&apos;t play guitar.
@@ -112,9 +112,7 @@ export function AgentsPage() {
             <em>Now it can.</em>
           </h1>
           <p className="page-lede fade-up">
-            Instrum ships as a set of agent skills — plain Markdown guides that teach any coding agent to discover
-            instruments, write a score, render a WAV and read the stats back. No API keys, no MCP config, no samples.
-            One command, restart, ask.
+            Choose your assistant, install the skills and describe the music you want.
           </p>
         </div>
       </section>
@@ -139,11 +137,11 @@ export function AgentsPage() {
                   </button>
                 ))}
               </div>
+              <p>Run this in your project folder with Node.js 22.12 or newer.</p>
               <CommandBox command={installCommand} className="install-command" />
               <p className="install-note">{target.note}</p>
               <p className="install-alt mono">
-                installs <code>instrum-music</code>, <code>instrum-compose</code>, <code>instrum-sound-design</code> and{' '}
-                <code>instrum-instrument-dev</code> · requires Node 20+
+                Already downloaded the skill? Save it as <code>{target.dir}/instrum-music/SKILL.md</code>.
               </p>
             </div>
 
@@ -155,21 +153,21 @@ export function AgentsPage() {
                   <span className="mini-step-num mono">1</span>
                   <div>
                     <strong>Restart your agent session</strong>
-                    <p>Skills are discovered at startup. In Claude Code, opencode or Codex the four Instrum skills will appear automatically.</p>
+                    <p>Start a new chat in the same project so your assistant can find the skills.</p>
                   </div>
                 </li>
                 <li>
                   <span className="mini-step-num mono">2</span>
                   <div>
                     <strong>Ask in plain language</strong>
-                    <p>The agent loads <code>instrum-music</code>, runs <code>npx -y instrum</code> to discover instruments and variables, then writes <code>song.json</code>.</p>
+                    <p>Tell it what the music is for, how it should feel and how long it should last.</p>
                   </div>
                 </li>
                 <li>
                   <span className="mini-step-num mono">3</span>
                   <div>
                     <strong>Get a WAV and the score</strong>
-                    <p>It renders <code>song.wav</code>, reads the structured stats and iterates on the arrangement until it&apos;s happy.</p>
+                    <p>Listen to your song. Ask for changes like a softer piano or a shorter ending.</p>
                   </div>
                 </li>
               </ol>
@@ -220,6 +218,7 @@ export function AgentsPage() {
                       <p className="skill-detail-tagline">{skill.tagline}</p>
                     </div>
                     <div className="skill-detail-actions">
+                      <button className="copy-btn" onClick={()=>downloadText('SKILL.md',skill.raw,'text/markdown')}>Download SKILL.md</button>
                       <CopyButton text={skill.raw} label="Copy SKILL.md" className="copy-btn copy-btn-ghost" />
                       <button
                         type="button"
@@ -394,9 +393,7 @@ export function AgentsPage() {
             <a href="#/studio" className="btn btn-primary btn-lg">
               Open the studio <Icon name="arrow" size={17} />
             </a>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="btn btn-ghost btn-lg">
-              <Icon name="github" size={17} /> GitHub
-            </a>
+
           </div>
         </div>
       </section>

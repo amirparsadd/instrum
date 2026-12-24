@@ -3,18 +3,14 @@
 Thanks for helping! Instrum is a pnpm TypeScript monorepo (`packages/core`,
 `packages/instruments`, `packages/cli`, `apps/web`, `skills/`).
 
-> **Release freeze:** the project is in an early audio-quality preview. Please
-> don't publish packages or create releases until maintainers explicitly approve
-> it. CI (`.github/workflows/ci.yml`) runs on every PR.
-
 ## Setup
 
 ```bash
-corepack enable            # pnpm 12 (see packageManager in package.json)
+npm install --global pnpm@12.10.1  # use Node.js 24 for development
 pnpm install
 pnpm build                 # core → instruments → CLI → website
 pnpm test                  # core + instrument + CLI tests
-pnpm verify:instruments    # renders 1,525 checks across the 72 instruments (~55 s)
+pnpm verify:instruments    # checks the complete instrument library
 ```
 
 `pnpm install` must be allowed to run esbuild's postinstall; pnpm 12 records
@@ -108,3 +104,22 @@ skills should tell agents to discover them with `inspect`.
 
 By contributing you agree that your contributions are licensed under the MIT
 License (see `LICENSE`).
+
+## Website and package releases
+
+Choose **GitHub Actions** as the Pages source in repository settings. The Pages
+workflow builds the site on relevant pushes to main or on a manual run.
+
+For a local packaging check, run `pnpm build` and then
+`bash .github/scripts/check-packages.sh "$(mktemp -d)"`. This installs the three
+archives in a temporary project and checks the CLI and skill files.
+
+1. Confirm that the repository URLs in the package manifests match the GitHub
+   repository. Set up the `npm` environment with required reviewers and an
+   `NPM_TOKEN` secret with publish access to all three packages.
+2. Keep the three package versions in sync. Run **Release to npm and GitHub**
+   on a branch with **Publish** unchecked to test and download the archives.
+3. For publication, select the matching existing tag (for example `v1.2.3`)
+   in the workflow and check **Publish**. The workflow tests the archives,
+   publishes core, instruments and CLI in order, and attaches the same files
+   to a GitHub release.

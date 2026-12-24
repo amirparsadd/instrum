@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -183,6 +184,7 @@ function renderHandpan(ctx: VoiceContext): void {
     t60: number;
     phase: number;
   }
+  const contact = impact(ctx, f0, effBright, 1.25);
   const modes: ModeDef[] = [];
   let ampSum = 0;
   for (let j = 0; j < ratios.length; j++) {
@@ -190,7 +192,7 @@ function renderHandpan(ctx: VoiceContext): void {
     const freq = f0 * r;
     if (freq > sr * 0.46) continue;
     const hardShape = j === 1 ? 0.55 + 0.5 * effBright : 0.2 + 1.15 * effBright;
-    const amp = baseAmps[j]! * (j === 0 ? 1 : upperShape * hardShape);
+    const amp = contact.weight(freq) * baseAmps[j]! * (j === 0 ? 1 : upperShape * hardShape);
     if (amp < 1e-4) continue;
     const d = Math.max(0.03, t60 / (1 + decaySlope * (r - 1) * 0.55));
     const phase = ctx.rng.range(-0.4, 0.4);

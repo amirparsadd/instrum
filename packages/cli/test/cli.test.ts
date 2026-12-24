@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { realpathSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -317,5 +317,35 @@ describe('instrum CLI', () => {
     // Stats go to stderr when the WAV owns stdout.
     const stats = JSON.parse((res.stderr as Buffer).toString('utf8')) as { sampleRate: number };
     expect(stats.sampleRate).toBe(8000);
+  });
+});
+
+describe('guided and unattended generation', () => {
+  it('previews from machine-readable choices without creating files', () => {
+    const choices = JSON.parse(run(['styles', '--json']).stdout);
+    expect(choices.styles.map((s: { style: string }) => s.style)).toContain('jazz');
+    const result = run(['make', '--style', 'jazz', '--plan', '--json'], { cwd: work });
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout).style).toBe('jazz');
+    expect(existsSync(join(work, 'jazz.wav'))).toBe(false);
+  });
+
+  it('accepts defaults and retries invalid wizard entries', { timeout: 30000 }, () => {
+    const result = run(['wizard'], { cwd: work, input: 'invalid\n2\n\n1\n4\npiano\nmy-song\n' });
+    expect(result.status, result.stderr).toBe(0);
+    expect(readFileSync(join(work, 'my-song.wav')).toString('ascii', 0, 4)).toBe('RIFF');
+    const score = JSON.parse(readFileSync(join(work, 'my-song.json'), 'utf8'));
+    expect(score.title).toBe('warm acoustic');
+    expect(score.tracks[0].instrument).toBe('piano-grand');
+    expect(run(['wizard'], { cwd: work, input: '' }).status).toBe(1);
+  });
+
+  it('saves an editable score and respects collisions', () => {
+    const args = ['generate', 'rock', '--score-only', '--json', '--bars', '4', '-o', 'riff'];
+    const first = run(args, { cwd: work });
+    expect(JSON.parse(first.stdout).score).toBe(realpathSync(join(work, 'riff.json')));
+    expect(existsSync(join(work, 'riff.wav'))).toBe(false);
+    expect(run(args, { cwd: work }).status).toBe(1);
+    expect(run([...args, '--force'], { cwd: work }).status).toBe(0);
   });
 });

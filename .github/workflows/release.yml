@@ -1,89 +1,77 @@
-name: Release (npm + GitHub Release)
+name: Release to npm and GitHub
 
-# DORMANT / PREPARED ONLY.
-# The project is in an early audio-quality preview: do NOT push a v* tag or run
-# this workflow until the maintainers explicitly approve a release.
-#
-# When ready:
-#   git tag v0.1.0 && git push origin v0.1.0
-# Required repository secret: NPM_TOKEN (npm granular/automation token with
-# publish rights for `instrum`, `@instrum/core` and `@instrum/instruments`).
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: 'Build and verify only (skip npm publish and GitHub release)'
+      publish:
+        description: Publish the selected version tag to npm and GitHub
         type: boolean
-        default: true
+        default: false
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
-      - name: Enable pnpm
+      - name: Require a version tag for publication
+        if: inputs.publish
         run: |
-          corepack enable
-          corepack prepare pnpm@12.10.1 --activate
-
+          if [[ ! "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Select a version tag such as v1.2.3 to publish."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
-          registry-url: 'https://registry.npmjs.org'
+          node-version: 24
+      - run: npm install --global pnpm@12.10.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm verify:instruments
+      - name: Pack and test the CLI in a clean project
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: bash .github/scripts/check-packages.sh "$RUNNER_TEMP/packages"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: ${{ runner.temp }}/packages/*.tgz
+          if-no-files-found: error
 
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm build
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Verify instrument library
-        run: pnpm verify:instruments
-
-      - name: Check versions match the tag
+  publish:
+    if: inputs.publish && github.ref_type == 'tag'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish verified archives in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          for pkg in packages/core/package.json packages/instruments/package.json packages/cli/package.json; do
-            V=$(node -p "require('./$pkg').version")
-            if [ "$V" != "$TAG" ]; then echo "Version mismatch in $pkg: $V != $TAG"; exit 1; fi
+          version="${GITHUB_REF_NAME#v}"
+          for pkg in instrum-core instrum-instruments instrum; do
+            npm publish "./$pkg-$version.tgz" --access public --provenance
           done
-
-      - name: Publish @instrum/core
-        if: github.event_name == 'push' || inputs.dry_run == false
-        run: pnpm --filter @instrum/core publish --access public --no-git-checks --provenance
+      - name: Create GitHub release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish @instrum/instruments
-        if: github.event_name == 'push' || inputs.dry_run == false
-        run: pnpm --filter @instrum/instruments publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish instrum CLI
-        if: github.event_name == 'push' || inputs.dry_run == false
-        run: pnpm --filter instrum publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Create GitHub Release
-        if: github.event_name == 'push' || inputs.dry_run == false
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --title "Instrum $GITHUB_REF_NAME"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ./*.tgz --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

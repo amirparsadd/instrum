@@ -67,7 +67,7 @@ function bassLayer(
   const n = Math.min(maxN, Math.ceil(ring * sr));
   const buf = new Float32Array(n);
   const f0 = 69 * pitch;
-  const depth = 0.72 + 0.28 * vel;
+  const depth = (.48 + .32 * vel) * rng.range(.87, 1.12);
   const swD = Math.exp(-1 / (0.034 * sr));
   const eD = Math.exp(-1 / (tau * sr));
   const e2D = Math.exp(-1 / ((tau * 0.35 + 0.015) * sr));
@@ -91,8 +91,8 @@ function bassLayer(
     ph += (TAU * f0 * (1 + depth * sw)) / sr;
     const body =
       Math.sin(ph) * e +
-      0.26 * Math.sin(2 * ph) * e2 +
-      0.08 * Math.sin(3 * ph) * e3 +
+      0.26 * Math.sin(1.59 * ph) * e2 +
+      0.08 * Math.sin(2.14 * ph) * e3 +
       0.2 * resonance * Math.sin(ph * 1.593) * e3;
     const x = noise.next();
     const hand = lp.process(x) * th * thumpAmt + bp.process(x) * tk * tickAmt;
@@ -288,7 +288,7 @@ function renderDjembe(ctx: VoiceContext): void {
   const voice = VOICES[art] ? art : 'bass';
   const meta = VOICES[voice] ?? DEFAULT_VOICE;
 
-  const pitch = clamp(ctx.p('pitch', 1), 0.6, 1.8);
+  const pitch = clamp(ctx.p('pitch', 1), 0.6, 1.8) * ctx.rng.range(.988, 1.012);
   const skinBright = clamp01(ctx.p('skinBright', 0.5) + (vel - 0.6) * 0.28);
   const slapBright = clamp01(ctx.p('slapBright', 0.6) + (vel - 0.6) * 0.3);
   const decay = Math.pow(2, (clamp(ctx.p('decay', 1), 0.4, 2) - 1) * 1.5);

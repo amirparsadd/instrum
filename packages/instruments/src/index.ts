@@ -1,3 +1,5 @@
+import { pianoBoard, sharedStrings } from './resonance';
+import { withPerformance } from './performance';
 import '@instrum/core';
 import type { InstrumentDefinition } from '@instrum/core';
 import { referenceInstruments } from './families/reference';
@@ -44,3 +46,11 @@ export const instruments: InstrumentDefinition[] = [
   ...electronicBInstruments,
   ...voiceExperimentalInstruments,
 ];
+
+// The registry holds these same definitions, so the studio and CLI share
+// one performance model. External instruments keep their own render path.
+for (const instrument of instruments) {
+  instrument.render = withPerformance(instrument);
+  if (instrument.id === 'piano-grand') instrument.resonate = pianoBoard;
+  if (instrument.id === 'guitar-acoustic' || instrument.id === 'guitar-nylon') instrument.resonate = sharedStrings;
+}

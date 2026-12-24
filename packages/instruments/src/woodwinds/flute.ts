@@ -1,3 +1,4 @@
+import { connection, radiate, settleAirColumn } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -176,7 +177,7 @@ function renderFlute(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 80, sr * 0.35);
   const nyq = sr * 0.5;
   const gate = Math.max(0.005, ctx.gate);
-  const att = clamp(attackParam * art.attackMul, 0.004, 0.4);
+  const att = clamp(attackParam * art.attackMul * (1 - .78 * connection(ctx)) * ctx.rng.range(.85, 1.15), 0.004, 0.4);
   const relTau = Math.max(0.01, art.release / 4.5);
   const percTau =
     art.percussiveTau !== undefined ? art.percussiveTau * clamp(Math.pow(440 / f, 0.28), 0.5, 1.7) : 0;
@@ -254,10 +255,11 @@ function renderFlute(ctx: VoiceContext): void {
 
   // ---- additive tone --------------------------------------------------------
   const buf = new Float32Array(active);
+  const pressure = settleAirColumn(ctx, inc, 1.2);
   for (const h of harmonics) {
     const g = h.amp * norm;
     const mult = h.n;
-    let phase = 0;
+    let phase = ctx.rng.range(0, .08);
     for (let i = 0; i < active; i++) {
       buf[i]! += Math.sin(TAU * phase) * env[i]! * g;
       phase += inc[i]! * mult;
@@ -275,11 +277,13 @@ function renderFlute(ctx: VoiceContext): void {
     Math.min(7800, nyq * 0.85),
   );
   const bp = new Biquad(sr, 'bandpass', center, 0.85);
+  const bore = new Biquad(sr, 'bandpass', f * 2, 8);
   const chiffTau = Math.max(0.006, art.chiffTau);
   for (let i = 0; i < active; i++) {
     const t = i / sr;
-    const chiff = 1 + art.chiff * Math.exp(-t / chiffTau);
-    work[i] = bp.process(noise.next()) * env[i]! * chiff;
+    const chiff = .42 + (.58 + art.chiff) * Math.exp(-t / chiffTau);
+    const air = noise.next();
+    work[i] = (bp.process(air) + 1.35 * bore.process(air)) * env[i]! * chiff;
   }
 
   fadeTail(buf, sr, 0.016);
@@ -289,6 +293,7 @@ function renderFlute(ctx: VoiceContext): void {
   const velGain = (0.16 + 0.84 * Math.pow(vel, 1.25)) * art.gainMul;
   const noiseGain = (0.05 + 0.36 * breath) * art.breathMul * (0.45 + 0.55 * vel);
   const pan = clamp((ctx.note - 68) / 180, -0.18, 0.18);
+  radiate(ctx, buf, pressure);
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.6 });
 }

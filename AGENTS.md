@@ -1,11 +1,5 @@
 # Instrum — agent notes
 
-> **Current status: early audio-quality preview — DO NOT RELEASE.** The library
-> (72 instruments) is complete and technically verified, but sound quality is a
-> first draft. Nothing is published to npm or GitHub Releases and no repo has
-> been pushed. Do not run `release.yml`, `changeset publish`, `npm publish`, or
-> `git push --tags` without explicit maintainer sign-off.
-
 Instrum is a programmable, sample-free music engine: **every instrument, every
 movement, every environment**, written in TypeScript and usable by humans and AI
 agents. Tagline: *Give your AI agent the power to generate music.*

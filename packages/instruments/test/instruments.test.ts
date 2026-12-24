@@ -151,3 +151,38 @@ describe('instrument library', () => {
     }
   });
 });
+
+describe('instrument response', () => {
+  it('releases stopped strings while a held string still rings', () => {
+    for (const instrument of ['guitar-nylon', 'guitar-acoustic', 'bass-electric', 'ukulele']) {
+      const energy = (durationSec: number) => {
+        const { left } = renderComposition(
+          { instrument, environment: 'dry', events: [{ note: 55, durationSec }] },
+          { sampleRate: SR, normalize: false },
+        );
+        return left.slice(SR * .42, SR * .52).reduce((sum, x) => sum + x*x, 0);
+      };
+      const held = energy(.8);
+      expect(held, instrument).toBeGreaterThan(1e-6);
+      expect(energy(.08), instrument).toBeLessThan(held * .01);
+    }
+  });
+
+  it('preserves dynamics across all built-in families', { timeout: 60000 }, () => {
+    for (const def of instruments) {
+      const first = def.demos![0]!.events[0]!;
+      const energy = (velocity: number) => {
+        const { left, right } = renderComposition(
+          { instrument: def.id, environment: 'dry', events: [
+            { note: first.note, articulation: first.articulation, durationSec: .45, velocity },
+          ] },
+          { sampleRate: SR, normalize: false },
+        );
+        let sum = 0;
+        for (let i=0; i<left.length; i++) sum += left[i]! ** 2 + right[i]! ** 2;
+        return sum;
+      };
+      expect(energy(.9), def.id).toBeGreaterThan(energy(.35));
+    }
+  });
+});

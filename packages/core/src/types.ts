@@ -184,6 +184,14 @@ export interface MixOptions {
 
 /** Everything an instrument renderer receives for one note. */
 export interface VoiceContext {
+  /** Previous attack on this string, key, or melodic line. Negative gap means overlap, in seconds. */
+  readonly previousNote?: {
+    note: number;
+    gap: number;
+    velocity: number;
+    articulation: string;
+    params: ResolvedParams;
+  };
   readonly sampleRate: number;
   /** MIDI note number (may be fractional). */
   readonly note: number;
@@ -242,6 +250,8 @@ export interface InstrumentDefinition {
   demos?: Demo[];
   /** Render one note into `ctx.out` (or via `ctx.mix`). Must be deterministic for a given ctx. */
   render(ctx: VoiceContext): void;
+  /** Shared physical resonators, applied once to this track before room processing. */
+  resonate?(audio: StereoBuffer, sampleRate: number, a4: number, events: readonly ResonanceEvent[]): void;
 }
 
 export interface EnvironmentContext {
@@ -262,6 +272,16 @@ export interface EnvironmentDefinition {
   tail: number;
   /** Process the stereo mix in place. */
   process(buffer: StereoBuffer, ctx: EnvironmentContext): void;
+}
+
+export interface ResonanceEvent {
+  readonly note: number;
+  readonly startSec: number;
+  readonly gate: number;
+  readonly articulation: string;
+  readonly params: ResolvedParams;
+  readonly velocity: number;
+  readonly gain: number;
 }
 
 export interface StereoBuffer {

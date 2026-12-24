@@ -1,3 +1,4 @@
+import { impact } from '../percussion/impact';
 import {
   Biquad,
   ModalSynth,
@@ -13,10 +14,9 @@ import {
 /**
  * Concert grand piano.
  *
- * A modal/additive piano: up to ~28 inharmonic partials per note, two slightly
- * detuned unison strings for beating and width, velocity-dependent hammer
- * brightness, hammer noise, a soft body "thump" and damper behaviour after key
- * release. No samples — every note is computed from physics-inspired rules.
+ * A compressible felt hammer excites a bank of stiff-string modes.
+ * Each unison has up to three strings with two polarizations per string.
+ * The key mechanism and string bridge both drive the wooden case.
  */
 
 interface ArticulationPreset {
@@ -68,16 +68,16 @@ function renderPiano(ctx: VoiceContext): void {
   if (vel <= 0.0005) return;
 
   const nyquist = sr * 0.5;
-  const inharmonicity = 0.00035 * Math.pow(2, (note - 60) / 22);
+  const inharmonicity = 0.00018 * Math.pow(2, (note - 60) / 17);
   // Velocity and the brightness variable jointly control hammer hardness.
   const effBright = clamp01(brightness * 0.85 + 0.38 * (vel - 0.55) + art.bright);
-  const harmonicLimit = 2.5 + effBright * 24;
-  const tilt = 0.78 + (1 - tone) * 0.5;
-  const strikePosition = 0.105 + ctx.rng.range(-0.02, 0.015);
+  const contact = impact(ctx, f0, effBright, .74 * clamp((220 / f0) ** .34, .41, 1.65));
+  const tilt = .72 + (1 - tone) * .54;
+  const strikePosition = .121 - .044 * clamp01((note - 63) / 32);
 
   // Decay of the fundamental: low notes ring much longer than high notes.
   const baseDecay = clamp(8.8 * Math.pow(2, -(note - 36) / 25), 0.7, 14) * (0.72 + 0.58 * sustain) * art.decayMul;
-  const partialDecaySlope = 0.16 + 0.28 * effBright;
+  const partialDecaySlope = .035 + .04 * effBright;
 
   interface Partial {
     freq: number;
@@ -86,57 +86,82 @@ function renderPiano(ctx: VoiceContext): void {
   }
   const partials: Partial[] = [];
   let ampSum = 0;
-  const maxPartials = 28;
+  const maxPartials = 44;
   for (let n = 1; n <= maxPartials; n++) {
     const freq = n * f0 * Math.sqrt(1 + inharmonicity * n * n);
     if (freq > nyquist * 0.9) break;
-    const strikeComb = Math.abs(Math.sin(Math.PI * n * strikePosition));
-    const fundamentalLift = n === 1 ? 0.3 : 0;
-    const rolloff = Math.exp(-(n - 1) / harmonicLimit);
-    const amp = ((strikeComb + fundamentalLift) * rolloff) / Math.pow(n, tilt);
-    if (amp < 1e-4) continue;
-    const decay = clamp(baseDecay / (1 + (n - 1) * partialDecaySlope), 0.05, 15);
+    const strikeComb = Math.sin(Math.PI * n * strikePosition);
+    // Bridge force changes sign at the hammer nodes. Low bass strings
+    // radiate inefficiently until the upper modes reach the soundboard.
+    const radiation = .43 + .57 * freq / Math.hypot(freq, 95);
+    const fundamental = n === 1 ? 1.1 + 3.2 * clamp01((note - 27) / 25) : 1;
+    // The bridge radiates the highest modes efficiently at the start
+    // of a hard strike. Retain the first group above the hammer notch.
+    const brilliance = 1 + (1.3 + effBright) * Math.exp(-(((n - 7) / 1.27) ** 2));
+    const amp = strikeComb * fundamental * radiation * contact.weight(freq) * brilliance
+      / (n ** tilt * (1 + (freq / (2250 + effBright * 5000)) ** 2));
+    if (Math.abs(amp) < 1e-4) continue;
+    const decay = clamp(baseDecay / (1 + (n - 1) * partialDecaySlope + (freq / 2450) ** 2), 0.05, 15);
     partials.push({ freq, amp, decay });
-    ampSum += amp;
+    ampSum += amp * amp;
   }
   if (partials.length === 0 || ampSum <= 0) return;
 
-  // Two unison strings (slightly detuned) unless the detune variable is zero.
-  const useTwoStrings = detune > 0.02;
+  ampSum = 1.66 * Math.sqrt(ampSum);
+
+  // One wound bass string, then bichords and trichords in higher registers.
+  const unison = note >= 31 && detune > 0.02;
   const stringDefs: Array<{ cents: number; gain: number; pan: number; phase: number }> = [];
   const centerPan = clamp((note - 62) / 75, -0.32, 0.32) * (0.3 + width * 0.9);
-  if (useTwoStrings) {
-    const spread = (0.1 + detune * 0.34) * (0.35 + width);
-    const dA = -detune * 5.2 - 0.6 + ctx.rng.range(-0.35, 0.35);
-    const dB = detune * 4.6 + 0.8 + ctx.rng.range(-0.35, 0.35);
+  if (unison) {
+    const spread = (.035 + detune * .12) * width;
+    const dA = -detune * (3.4 + .67 * Math.sin(note * 2.1));
+    const dB = detune * (2.9 + .55 * Math.cos(note * 1.7));
     stringDefs.push({ cents: dA, gain: 0.56, pan: clamp(centerPan - spread, -1, 1), phase: ctx.rng.range(-0.2, 0.2) });
     stringDefs.push({ cents: dB, gain: 0.44, pan: clamp(centerPan + spread, -1, 1), phase: ctx.rng.range(-0.2, 0.2) });
+    if (note >= 44) {
+      for (const str of stringDefs) str.gain *= .64;
+      stringDefs.push({ cents: 0, gain: .36, pan: centerPan, phase: 0 });
+    }
   } else {
     stringDefs.push({ cents: 0, gain: 1, pan: centerPan, phase: ctx.rng.range(-0.2, 0.2) });
   }
 
   const duration = ctx.duration;
-  const attack = clamp(0.0016 + (1 - vel) * 0.0045 + art.attackExtra, 0.0012, 0.02);
+  const attack = contact.duration + .0013 + (1 - vel) * .003 + art.attackExtra;
 
   // Release: dampers fall when the key is released unless the pedal is down.
   const releaseRate =
-    art.releaseRate ?? (art.pedal ? 0.1 : 0.35 + 12.5 * Math.pow(1 - sustain, 2.2));
+    art.releaseRate ?? (art.pedal ? 0.1 : (12 + 19 * (1 - sustain)) * clamp(f0 / 220, .48, 1.4));
 
-  const velGain = 0.18 + 0.82 * Math.pow(vel, 1.25);
+  const velGain = (.1 + .9 * vel ** 1.14) * (1 - .09 * contact.rebound);
   const lowpass = 1400 + Math.pow(tone, 1.5) * 14500;
 
   for (const str of stringDefs) {
     const ratio = Math.pow(2, str.cents / 1200);
     const modal = new ModalSynth(sr, attack);
     for (const partial of partials) {
-      modal.add(partial.freq * ratio, (partial.amp / ampSum) * str.gain, partial.decay, str.phase + ctx.rng.range(-0.15, 0.15));
+      // Vertical bridge motion loses energy quickly. A quieter transverse
+      // component feeds the aftersound through the same soundboard.
+      const level = partial.amp / ampSum * str.gain;
+      // Group delay through the felt plus a fixed, frequency-dependent
+      // soundboard phase. Repeating a key preserves its spectral signature.
+      const phase = str.phase - Math.PI * contact.duration * partial.freq
+        + .86 * Math.sin(partial.freq * .018) + ctx.rng.range(-.08,.08);
+      const fundamental = partial === partials[0];
+      const direct = fundamental ? .78 : .51;
+      modal.add(partial.freq * ratio, level * direct, partial.decay * .29, phase);
+      // Shared bridge motion gradually locks the longer-lived component.
+      modal.add(partial.freq * (1.00027 + (ratio-1)*.36), level * (1.08-direct), partial.decay * 1.57, phase + .6);
     }
     const buf = modal.render(duration, { attack });
     // Tone filter.
     const lp = new Biquad(sr, 'lowpass', lowpass, 0.55);
-    for (let i = 0; i < buf.length; i++) buf[i] = lp.process(buf[i]!);
+    const board = new Biquad(sr, 'peak', 523, 1.7, 2.4);
+    const bridge = new Biquad(sr, 'peak', 2450, 1.2, 2.2 * effBright);
+    for (let i = 0; i < buf.length; i++) buf[i] = lp.process(board.process(bridge.process(buf[i]!)));
     // Damper release after the gate.
-    if (!art.pedal) {
+    if (!art.pedal && note < 89) {
       const gateSample = Math.floor(ctx.gate * sr);
       for (let i = gateSample; i < buf.length; i++) {
         buf[i]! *= Math.exp(-((i - gateSample) / sr) * releaseRate);
@@ -146,33 +171,36 @@ function renderPiano(ctx: VoiceContext): void {
     ctx.mix(buf, { gain: velGain, pan: str.pan });
   }
 
-  // Hammer / felt noise burst.
-  const hammerLevel = hammerAmt * art.hammerMul * (0.12 + 0.32 * Math.pow(vel, 1.4));
-  if (hammerLevel > 0.001) {
-    const burstLen = Math.min(ctx.samples, Math.floor(0.035 * sr));
+  // Key bed, hammer assembly and returning damper excite different
+  // combinations of the same wooden case modes. Short filtered impacts
+  // drive the case rather than adding a fixed bass oscillator to every note.
+  if (hammerAmt > .001) {
     const noise = new Noise('white', ctx.rng);
-    const bp = new Biquad(sr, 'bandpass', clamp(900 + effBright * 2600 + f0 * 0.8, 500, 7000), 0.85);
-    const tau = 0.0025 + 0.004 * (1 - effBright);
-    for (let i = 0; i < burstLen; i++) {
-      const t = i / sr;
-      const env = Math.exp(-t / tau) * (1 - Math.exp(-t / 0.00035));
-      ctx.work[i] = bp.process(noise.next()) * env;
-    }
-    // ctx.work has length ctx.samples; only the first burstLen samples are used.
-    ctx.mix(ctx.work, { gain: hammerLevel, pan: centerPan * 0.6, length: burstLen });
-  }
-
-  // Warm body thump on louder strikes.
-  const thumpLevel = hammerAmt * 0.32 * Math.pow(vel, 1.8);
-  if (thumpLevel > 0.002 && f0 > 55) {
-    const burstLen = Math.min(ctx.samples, Math.floor(0.06 * sr));
-    const thump = ctx.work;
-    for (let i = 0; i < burstLen; i++) {
-      const t = i / sr;
-      thump[i] = Math.sin(TAU * 82 * t) * Math.exp(-t / 0.018) * (1 - Math.exp(-t / 0.001));
-    }
-    for (let i = burstLen; i < ctx.samples; i++) thump[i] = 0;
-    ctx.mix(thump, { gain: thumpLevel, pan: centerPan, length: burstLen });
+    const pressure = new Biquad(sr, 'lowpass', .84 / contact.duration, .71);
+    const caseModes = [93, 147, 226, 319, 468, 671, 988, 1710].map((freq, i) =>
+      new Biquad(sr, 'bandpass', freq, 5 + i * 1.4));
+    const transient = (at: number, strength: number, release: boolean) => {
+      const offset = Math.floor(at * sr);
+      const length = Math.min(ctx.samples - offset, Math.ceil(.139 * sr));
+      if (length <= 0) return;
+      pressure.reset();
+      for (const mode of caseModes) mode.reset();
+      const width = Math.max(.0007,contact.duration) * (release ? 2.8 : 1.35);
+      for (let i=0; i<length; i++) {
+        const t = i/sr;
+        const force = t < width ? Math.sin(Math.PI * t / width) ** 2 : 0;
+        const friction = pressure.process(noise.next() * Math.exp(-t / (release ? .008 : .011)));
+        const source = force + friction * .83;
+        let caseSound = 0;
+        for (const mode of caseModes) caseSound += mode.process(source);
+        ctx.work[i] = (caseSound + (release ? .08 : .25) * friction) * Math.min(1,(length-i)/(.012*sr));
+      }
+      ctx.mix(ctx.work,{offset,length,gain:strength*hammerAmt,pan:centerPan*.6});
+    };
+    transient(0, .81 * velGain * art.hammerMul, false);
+    // The bottoming key follows hammer escapement sooner for a fast stroke.
+    transient(.006 + .011 * (1-vel), .34 * velGain * art.hammerMul, true);
+    if (!art.pedal && note < 89) transient(ctx.gate+.009, .105 * velGain, true);
   }
 }
 

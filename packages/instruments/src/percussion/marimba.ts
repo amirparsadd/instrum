@@ -1,3 +1,4 @@
+import { impact } from './impact';
 import {
   Biquad,
   ModalSynth,
@@ -161,6 +162,7 @@ function renderMarimba(ctx: VoiceContext): void {
 
   // Only include modes below Nyquist when normalising.
   let ampSum = 0;
+  const contact = impact(ctx, f0, effHard, 0.83);
   const modeFreqs: number[] = [];
   const modeAmps: number[] = [];
   const modeDecays: number[] = [];
@@ -176,9 +178,10 @@ function renderMarimba(ctx: VoiceContext): void {
     }
     const d = Math.max(0.02, t60 / (1 + decaySlope * (r - 1)));
     modeFreqs.push(freq);
-    modeAmps.push(amp);
+    const struck = amp * contact.weight(freq);
+    modeAmps.push(struck);
     modeDecays.push(d);
-    ampSum += amp;
+    ampSum += struck;
   }
   if (ampSum <= 0) return;
   const norm = 1 / ampSum;

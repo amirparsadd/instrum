@@ -719,3 +719,26 @@ describe('composition engine', () => {
     expect(f).toBeLessThan(448);
   });
 });
+
+describe('plucked-string phase compensation', () => {
+  it('keeps pitch stable as damping changes, even with a bridge pluck', () => {
+    const frequency = 440;
+    for (const damping of [0.1, 0.9]) {
+      const buf = karplusStrong({ sampleRate: SR, frequency, duration: 0.35, damping, pickPosition: 0 });
+      // Project two 100 ms windows onto the fundamental. A detuned feedback
+      // loop slips phase between them even if the excitation is identical.
+      const phase = (start: number) => {
+        let x = 0, y = 0;
+        for (let i = start; i < start + SR / 10; i++) {
+          const a = 2 * Math.PI * frequency * i / SR;
+          x += buf[i]! * Math.cos(a);
+          y += buf[i]! * Math.sin(a);
+        }
+        expect(Math.hypot(x, y)).toBeGreaterThan(1);
+        return Math.atan2(y, x);
+      };
+      const delta = phase(9600) - phase(2400);
+      expect(Math.cos(delta)).toBeGreaterThan(0.995);
+    }
+  });
+});

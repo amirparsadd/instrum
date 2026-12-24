@@ -1,8 +1,8 @@
 # @instrum/instruments
 
-**72 synthesized instruments** for [Instrum](../core) — every one computed from
+**73 synthesized instruments** for [Instrum](../core) — every one computed from
 math (modal synthesis, Karplus–Strong, additive/formant voices, FM, subtractive
-oscillators, noise and body models), with **413 movements**, **451 variables**
+oscillators, noise and body models), with **427 movements**, **465 variables**
 and built-in demo grooves. No samples, no external assets, no native modules.
 
 Importing the package registers every instrument in the core registry:
@@ -31,11 +31,6 @@ Or explore from the CLI: `npx -y instrum list`, `instrum inspect rhodes --json`,
 Counts: **keys 7 · strings 6 · plucked 11 · brass 5 · woodwinds 11 · percussion 14 · electronic 12 · voice 3 · experimental 3** (total 72).
 Each entry lists the id, display name, movements, variables and description; run
 `instrum inspect <id> --json` for ranges, defaults and demo note data.
-
-> **Audio quality status:** these are pure synthesis models in an early preview.
-> The library is complete and passes the verification harness (every
-> articulation, demo and variable extreme renders finite, audible output), but
-> voicing/timbre still needs listening passes and tuning before release.
 
 <!-- INSTRUMENT_LIST -->
 
@@ -135,7 +130,7 @@ Every instrument is checked by a harness that renders every articulation, a
 four-note chord, every demo and every variable extreme / enum option / boolean:
 
 ```bash
-pnpm --filter @instrum/instruments verify                              # all 72 (1525 renders, ~55 s)
+pnpm --filter @instrum/instruments verify                              # all instruments
 pnpm --filter @instrum/instruments verify src/families/keys.ts         # one family
 pnpm --filter @instrum/instruments verify src/families/keys.ts --quick # skip variable sweep
 pnpm --filter @instrum/instruments test                                # vitest: metadata + render smoke tests

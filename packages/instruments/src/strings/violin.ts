@@ -1,3 +1,4 @@
+import { connection } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -16,8 +17,8 @@ import {
  *
  * Bowed-string additive synthesis: a band-limited harmonic series shaped by
  * the violin's body resonances (A0 air mode, B1 wood modes, the 2.6 kHz bridge
- * hill), with a delayed, expressive vibrato, two slightly detuned section
- * voices for width and rosin-noise that follows the bow. Pizzicato and
+ * hill), with a delayed, expressive vibrato, pressure-dependent bow
+ * response and rosin noise that follows the bow. Pizzicato and
  * spiccato are modelled separately for a plucked / bounced response.
  */
 
@@ -159,25 +160,6 @@ const ARTICULATIONS: Record<string, ViolinArt> = {
 
 const DEFAULT_ART: ViolinArt = ARTICULATIONS.arco!;
 
-function gauss(freq: number, center: number, width: number, amount: number): number {
-  const x = (freq - center) / width;
-  return amount * Math.exp(-x * x);
-}
-
-/** Approximate magnitude response of a violin body. */
-function violinBody(freq: number): number {
-  return (
-    0.32 +
-    gauss(freq, 275, 70, 0.88) +
-    gauss(freq, 460, 92, 0.62) +
-    gauss(freq, 560, 80, 0.36) +
-    gauss(freq, 1000, 230, 0.38) +
-    gauss(freq, 1450, 210, 0.3) +
-    gauss(freq, 2600, 480, 0.95) +
-    gauss(freq, 4200, 680, 0.55)
-  );
-}
-
 function fadeOutTail(buf: Float32Array, sr: number, seconds: number): void {
   const n = Math.min(buf.length, Math.floor(seconds * sr));
   for (let i = 0; i < n; i++) buf[buf.length - n + i]! *= 1 - i / n;
@@ -232,48 +214,13 @@ function renderPizzicato(ctx: VoiceContext, art: ViolinArt, vel: number, brightn
 function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness: number, body: number, rosin: number): void {
   const sr = ctx.sampleRate;
   const f = clamp(ctx.frequency, 55, sr * 0.42);
-  const nyquist = sr * 0.5;
-
-  const slope = 1.95 - brightness * 1.1 + art.slopeAdd;
-  const bodyAmount = body;
-  const baseRolloff = art.rolloff ?? 0;
-
-  // Harmonic amplitudes shaped by bowing position and body resonances.
-  const harmonicFreqs: number[] = [];
-  const harmonics: Array<{ n: number; amp: number }> = [];
-  let ampSum = 0;
-  let maxAmp = 0;
-  const maxN = 32;
-  for (let n = 1; n <= maxN; n++) {
-    const fn = n * f;
-    if (fn > nyquist * 0.9) break;
-    const comb = 0.45 + 0.55 * Math.abs(Math.sin(Math.PI * n * art.bowPos));
-    const raw = comb / Math.pow(n, slope);
-    let shape = 0.5 + 0.5 * (1 - bodyAmount) + bodyAmount * violinBody(fn) * 0.82;
-    // Normalise shape so its average is near 1 at body=1 (peaks add colour, not level).
-    shape /= 0.82 * 1.05;
-    shape = 0.45 + shape * 0.55;
-    let amp = raw * shape;
-    if (baseRolloff > 0) amp *= Math.exp(-(n - 1) * baseRolloff);
-    if (art.nasal) {
-      amp *= 1 + 0.75 * Math.exp(-Math.pow((fn - 1350) / 420, 2));
-      if (fn > 2800) amp *= 0.45;
-    }
-    harmonicFreqs.push(fn);
-    harmonics.push({ n, amp });
-    ampSum += amp;
-    if (amp > maxAmp) maxAmp = amp;
-  }
-  // Drop negligible partials to keep rendering fast.
-  const kept = harmonics.filter((h) => h.amp > maxAmp * 0.0012);
-  if (kept.length === 0 || ampSum <= 0) return;
-  const norm = 0.82 / ampSum;
-
-  const samples = ctx.samples;
+  const carry = connection(ctx);
+  const attack = art.attack * (1 - .76 * carry);
+  const samples = Math.min(ctx.samples, Math.ceil((ctx.gate + .2 + 2 * art.release)*sr));
   const gateSec = ctx.gate;
   const tremolo = art.tremoloRate;
   const accent = art.accent ?? 0;
-  const levelAtGate = art.attack > 0 && gateSec < art.attack ? gateSec / art.attack : 1;
+  const levelAtGate = attack > 0 && gateSec < attack ? gateSec / attack : 1;
   const releaseTau = art.release / 4.5;
 
   // Envelope table.
@@ -282,13 +229,13 @@ function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness:
     const t = i / sr;
     let e: number;
     if (art.percussiveTau !== undefined) {
-      e = t < art.attack ? t / art.attack : Math.exp(-(t - art.attack) / art.percussiveTau);
+      e = t < attack ? t / attack : Math.exp(-(t - attack) / art.percussiveTau);
     } else {
       let mod = 1;
       if (tremolo) mod = 0.36 + 0.64 * Math.pow(Math.abs(Math.sin(Math.PI * tremolo * t + 0.15)), 0.62);
       if (accent > 0) mod *= 1 + accent * Math.exp(-t * 15);
       if (t <= gateSec) {
-        e = (art.attack > 0 && t < art.attack ? t / art.attack : 1) * mod;
+        e = (attack > 0 && t < attack ? t / attack : 1) * mod;
       } else {
         e = levelAtGate * mod * Math.exp(-(t - gateSec) / releaseTau);
       }
@@ -296,80 +243,69 @@ function renderBowed(ctx: VoiceContext, art: ViolinArt, vel: number, brightness:
     env[i] = e;
   }
 
-  // Vibrato frequency-ratio table (shared across harmonics and voices).
-  const vibDepthCents = clamp(ctx.p('vibratoDepth', 20), 0, 120) * art.vibDepthMul;
-  const vibAmount = Math.pow(2, vibDepthCents / 1200) - 1;
-  const vibRate = clamp(ctx.p('vibratoRate', 5.6) + art.vibRateAdd, 3, 9);
-  const vibDelay = art.vibDelay;
-  const inc = new Float32Array(samples);
-  const hasVibrato = vibAmount > 0.0002 && art.percussiveTau === undefined;
-  for (let i = 0; i < samples; i++) {
-    const t = i / sr;
-    let ratio = 1;
-    if (hasVibrato) {
-      const vEnv = t <= vibDelay ? 0 : smoothstep(vibDelay, vibDelay + 0.3, t);
-      ratio += vibAmount * vEnv * Math.sin(TAU * vibRate * t);
+  // The Helmholtz corner passes the bridge once per cycle. A rounded
+  // slip pulse has a finite width that depends on contact and bow force.
+  const vibAmount = 2 ** (clamp(ctx.p('vibratoDepth',20),0,120)*art.vibDepthMul/1200)-1;
+  const vibRate = clamp(ctx.p('vibratoRate',5.6)+art.vibRateAdd,3,9);
+  const vibDelay = art.vibDelay*(1-.65*carry);
+  const grip = (.032-.022*vel)*(1-.55*carry);
+  const direction = clamp((ctx.previousNote?.note ?? ctx.note)-ctx.note,-3,3);
+  let slip = .013*direction*carry + ctx.rng.range(-.012,.003)*(1-carry);
+  const settle=Math.exp(-1/(grip*sr));
+  const force = new Float32Array(samples);
+  const cycles = new Float32Array(samples);
+  let phase=0;
+  let vibrato=ctx.rng.range(0,TAU);
+  const friction = new Biquad(sr,'lowpass',38,.65);
+  const noise = new Noise('white',ctx.rng);
+  for(let i=0;i<samples;i++){
+    const t=i/sr;
+    const grain=friction.process(noise.next());
+    const contact=1-(1-carry)*Math.exp(-t/(grip*4));
+    const pressure=contact*(1+.13*smoothstep(.04,.31,t)-.15*smoothstep(.5,1,t/gateSec))+grain;
+    force[i]=pressure*Math.exp(-Math.max(0,t-gateSec)/.043);
+    const depth=art.percussiveTau ? 0 : smoothstep(vibDelay,vibDelay+.23,t);
+    vibrato+=TAU*vibRate*(.938+.082*depth+.18*grain)/sr;
+    cycles[i]=phase;
+    phase+=f/sr*(1+slip+vibAmount*depth*Math.sin(vibrato)+.016*grain);
+    phase-=Math.floor(phase);
+    slip*=settle;
+  }
+  const tone=new Float32Array(samples);
+  const slope=1.14-.51*brightness+art.slopeAdd;
+  const width=art.bowPos*(1.12-.45*vel);
+  const limit=Math.min(56,Math.floor(sr*.45/f));
+  for(let n=1;n<=limit;n++){
+    const cutoff = Math.exp(-n*((art.rolloff??0)+.015));
+    const base = cutoff/n**slope * (art.nasal && n*f>2800 ? .4 : 1);
+    const k=Math.PI*n*width;
+    for(let i=0;i<samples;i++){
+      const w=k*(1.36-.67*force[i]);
+      const rounding=Math.abs(w)<.001?1:Math.sin(w)/w;
+      const pulse=rounding*(1-(1-force[i])*(1-1/n));
+      tone[i]+=Math.sin(TAU*n*cycles[i])*pulse*base;
     }
-    inc[i] = (f / sr) * ratio;
   }
 
-  // Two slightly detuned voices (left / right) for a natural solo-string width.
-  const voiceCents = [-2.6, 2.6];
-  const voiceGains = [0.55, 0.45];
-  const spread = 0.24;
-  let bufA: Float32Array | null = null;
-  let bufB: Float32Array | null = null;
-
-  for (let v = 0; v < 2; v++) {
-    const vRatio = Math.pow(2, voiceCents[v]! / 1200);
-    const buf = new Float32Array(samples);
-    const lfoPhase = v === 0 ? 0 : 1.35;
-    for (const h of kept) {
-      const mult = h.n * vRatio;
-      const gain = h.amp * norm;
-      let phase = ctx.rng.range(0, 1);
-      // Slight vibrato LFO phase offset per voice.
-      const sinOffset = hasVibrato && v === 1 ? lfoPhase : 0;
-      if (sinOffset === 0) {
-        for (let i = 0; i < samples; i++) {
-          buf[i]! += Math.sin(TAU * phase) * env[i]! * gain;
-          phase += inc[i]! * mult;
-          if (phase >= 1) phase -= 1;
-        }
-      } else {
-        // Recompute vibrato with a phase offset for the second voice.
-        const vibDelayLocal = vibDelay;
-        for (let i = 0; i < samples; i++) {
-          const t = i / sr;
-          let ratio = 1;
-          if (t > vibDelayLocal) {
-            ratio += vibAmount * smoothstep(vibDelayLocal, vibDelayLocal + 0.3, t) * Math.sin(TAU * vibRate * t + lfoPhase);
-          }
-          buf[i]! += Math.sin(TAU * phase) * env[i]! * gain;
-          phase += (f / sr) * ratio * mult;
-          if (phase >= 1) phase -= 1;
-        }
-      }
-    }
-    if (v === 0) bufA = buf;
-    else bufB = buf;
+  // The moving fundamental sweeps across fixed resonances of the top,
+  // back and air cavity. Bow friction travels through the same bridge.
+  const modes = [[276,10,.56],[454,13,.83],[542,11,1.04],[710,12,-.36],
+    [886,11,1.14],[1000,15,.45],[1260,14,.49],[1745,10,1.27],[2410,5,1.24],[3070,6,.86],[4270,6,.36]]
+    .filter(([hz])=>hz<sr*.45)
+    .map(([hz,q,gain])=>({res:new Biquad(sr,'bandpass',hz,q),gain}));
+  const hair = new Biquad(sr,'bandpass',2350+brightness*1150,.84);
+  const rumble = new Biquad(sr,'highpass',210,.68);
+  const hiss = (.013+.13*rosin*art.bowNoiseMul)*(1-.25*vel);
+  for(let i=0;i<samples;i++){
+    const t=i/sr;
+    const scrape=hair.process(noise.next())*hiss*(.48+Math.abs(force[i])*.5+
+      3*(1-carry)*Math.exp(-t/.033));
+    const x=rumble.process((tone[i]+scrape)*env[i]);
+    let response=0;
+    for(const mode of modes) response+=mode.res.process(x)*mode.gain;
+    tone[i]=x*(1-.7*body)+body*response;
   }
-
-  const velGain = (0.16 + 0.84 * Math.pow(vel, 1.25)) * art.gainMul;
-  const pan = clamp((ctx.note - 62) / 150, -0.2, 0.2);
-  if (bufA && bufB) {
-    ctx.mix(bufA, { gain: velGain * voiceGains[0]!, pan: clamp(pan - spread, -1, 1) });
-    ctx.mix(bufB, { gain: velGain * voiceGains[1]!, pan: clamp(pan + spread, -1, 1) });
-  }
-
-  // Rosin / bow noise, following the same envelope.
-  const noiseLevel = (0.02 + 0.075 * rosin * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
-  const bp = new Biquad(sr, 'bandpass', clamp(2100 + brightness * 2000, 800, 7000), 0.7);
-  for (let i = 0; i < samples; i++) {
-    ctx.work[i] = bp.process(noise.next()) * env[i]!;
-  }
-  ctx.mix(ctx.work, { gain: noiseLevel, pan: pan });
+  ctx.mix(tone,{gain:.245*(.16+.84*vel**1.25)*art.gainMul,pan:clamp((ctx.note-62)/150,-.2,.2)});
 }
 
 function renderViolin(ctx: VoiceContext): void {

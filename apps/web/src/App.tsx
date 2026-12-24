@@ -9,7 +9,7 @@ import { StudioPage } from './pages/StudioPage';
 const TITLES: Record<string, string> = {
   '/': 'Instrum — give your AI agent the power to generate music',
   '/studio': 'Studio — Instrum',
-  '/agents': 'Agent kit — Instrum',
+  '/agents': 'AI setup — Instrum',
   '/docs': 'Docs — Instrum',
 };
 
@@ -18,9 +18,10 @@ export default function App() {
   const path = route.path;
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (path === '/wizard') document.getElementById('wizard')?.scrollIntoView();
+    else window.scrollTo(0, 0);
     document.title = TITLES[path] ?? TITLES['/']!;
-  }, [path]);
+  }, [route]);
 
   let page;
   switch (path) {
@@ -34,7 +35,7 @@ export default function App() {
       page = <DocsPage />;
       break;
     default:
-      page = <LandingPage />;
+      page = <LandingPage query={route.query} />;
   }
 
   return (

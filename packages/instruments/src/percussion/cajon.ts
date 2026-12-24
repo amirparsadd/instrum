@@ -87,7 +87,7 @@ function bassLayer(
   let ph = 0;
   for (let i = 0; i < n; i++) {
     ph += (TAU * f0 * (1 + depth * sw)) / sr;
-    const wood = Math.sin(ph) * e1 + 0.26 * Math.sin(2 * ph) * e2 + 0.08 * Math.sin(3 * ph) * e3 + 0.13 * Math.sin(1.72 * ph) * e3;
+    const wood = Math.sin(ph) * e1 + 0.26 * Math.sin(1.59 * ph) * e2 + 0.08 * Math.sin(2.14 * ph) * e3 + 0.13 * Math.sin(1.72 * ph) * e3;
     const x = noise.next();
     const hand = lp.process(x) * et * thumpAmt + bp.process(x) * ek * knockAmt;
     buf[i] = (Math.tanh(wood * (0.9 + 0.5 * vel) * 1.25) * 0.92 + hand) * (i < attN ? i / attN : 1);
@@ -313,7 +313,7 @@ function renderCajon(ctx: VoiceContext): void {
   const voice = VOICES[art] ? art : 'bass';
   const meta = VOICES[voice] ?? DEFAULT_VOICE;
 
-  const pitch = Math.pow(2, (clamp(ctx.p('pitch', 1), 0.6, 1.7) - 1) * 1.2);
+  const pitch = Math.pow(2, (clamp(ctx.p('pitch', 1), 0.6, 1.7) - 1) * 1.2) * ctx.rng.range(.988, 1.012);
   const snare = clamp01(ctx.p('snare', 0.6));
   const body = clamp01(ctx.p('body', 0.55) + (vel - 0.6) * 0.2);
   const decay = Math.pow(2, (clamp(ctx.p('decay', 1), 0.4, 1.8) - 1) * 1.4);

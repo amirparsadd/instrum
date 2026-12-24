@@ -1,3 +1,4 @@
+import { connection, radiate, settleAirColumn } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -194,7 +195,7 @@ function renderSax(ctx: VoiceContext): void {
   const f = clamp(ctx.frequency, 55, sr * 0.3);
   const nyq = sr * 0.5;
   const gate = Math.max(0.005, ctx.gate);
-  const att = clamp(attackParam * art.attackMul * (1 - 0.32 * bite), 0.003, 0.35);
+  const att = clamp(attackParam * art.attackMul * (1 - .78 * connection(ctx)) * ctx.rng.range(.85, 1.15) * (1 - 0.32 * bite), 0.003, 0.35);
   const relTau = Math.max(0.01, art.release / 4.5);
   const percTau =
     art.percussiveTau !== undefined ? art.percussiveTau * clamp(Math.pow(220 / f, 0.3), 0.55, 1.65) : 0;
@@ -281,10 +282,11 @@ function renderSax(ctx: VoiceContext): void {
 
   // ---- additive tone --------------------------------------------------------
   const buf = new Float32Array(active);
+  const pressure = settleAirColumn(ctx, inc, .85);
   for (const h of harmonics) {
     const g = h.amp * norm;
     const mult = h.n;
-    let phase = 0;
+    let phase = ctx.rng.range(0, .08);
     for (let i = 0; i < active; i++) {
       buf[i]! += Math.sin(TAU * phase) * env[i]! * g;
       phase += inc[i]! * mult;
@@ -322,6 +324,7 @@ function renderSax(ctx: VoiceContext): void {
   const noiseGain =
     (0.04 + 0.3 * breath) * art.breathMul * art.chiffMul * (0.42 + 0.58 * vel) * (1 + 0.35 * lowReg);
   const pan = clamp((ctx.note - 65) / 190, -0.14, 0.14);
+  radiate(ctx, buf, pressure);
   ctx.mix(buf, { gain: velGain, pan });
   ctx.mix(work, { gain: noiseGain, pan: pan * 0.5 });
 }

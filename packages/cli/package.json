@@ -14,7 +14,7 @@
     "README.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "build": "node scripts/copy-skills.mjs && tsup",
@@ -41,5 +41,14 @@
     "synthesis",
     "wav",
     "npx"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirparsadd/instrum.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://amirparsadd.github.io/instrum/",
+  "bugs": {
+    "url": "https://github.com/amirparsadd/instrum/issues"
+  }
 }

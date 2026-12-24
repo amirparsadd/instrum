@@ -39,5 +39,14 @@
     "sound-design",
     "music",
     "audio"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirparsadd/instrum.git",
+    "directory": "packages/instruments"
+  },
+  "homepage": "https://amirparsadd.github.io/instrum/",
+  "bugs": {
+    "url": "https://github.com/amirparsadd/instrum/issues"
+  }
 }

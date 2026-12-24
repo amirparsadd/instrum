@@ -13,16 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Enable pnpm (via corepack)
-        run: |
-          corepack enable
-          corepack prepare pnpm@12.10.1 --activate
-
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
-
+          node-version: 24
+      - run: npm install --global pnpm@12.10.1
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -37,6 +31,9 @@ jobs:
 
       - name: Instrument verification (all articulations, demos and variables)
         run: pnpm verify:instruments
+
+      - name: Check packaged CLI and skills
+        run: bash .github/scripts/check-packages.sh "$RUNNER_TEMP/packages"
 
       - name: Upload website build
         uses: actions/upload-artifact@v4

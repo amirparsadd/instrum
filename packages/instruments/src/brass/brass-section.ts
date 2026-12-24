@@ -1,3 +1,4 @@
+import { connection, radiate, settleAirColumn } from '../air-column';
 import {
   Biquad,
   Noise,
@@ -314,7 +315,7 @@ function renderBrassSection(ctx: VoiceContext): void {
 
   const gate = Math.max(0.01, ctx.gate);
   const releaseTau = art.release / 4.5;
-  const attackBase = clamp(art.attack * clamp(Math.pow(200 / f, 0.16), 0.88, 1.35), 0.003, 0.4);
+  const attackBase = clamp(art.attack * (1 - .78 * connection(ctx)) * ctx.rng.range(.83, 1.16) * clamp(Math.pow(200 / f, 0.16), 0.88, 1.35), 0.003, 0.4);
   const relDecay = Math.exp(-invSr / releaseTau);
   const gateSample = gate * sr;
 
@@ -332,7 +333,7 @@ function renderBrassSection(ctx: VoiceContext): void {
   const accentBase = art.accent * (0.55 + 0.6 * vel);
   const accentDecayBase = Math.exp(-invSr / Math.max(0.005, art.accentTau));
   const percDecay = art.percTau !== undefined ? Math.exp(-invSr / art.percTau) : 1;
-  const scoopCents = art.scoopCents * (0.6 + 0.5 * vel);
+  const scoopCents = art.scoopCents * (0.6 + 0.5 * vel) * ctx.rng.range(.72, 1.27);
   const scoopAmt = scoopCents !== 0 ? Math.pow(2, scoopCents / 1200) - 1 : 0;
   const scoopDecay = scoopAmt !== 0 ? Math.exp(-invSr / Math.max(0.004, art.scoopTau)) : 1;
   const vibBaseAmt = Math.pow(2, (vibratoDepth * art.vibDepthMul) / 1200) - 1;
@@ -484,6 +485,7 @@ function renderBrassSection(ctx: VoiceContext): void {
 
     // Additive render.
     const tone = new Float32Array(voiceLen);
+    const pressure = settleAirColumn(ctx, inc, .65);
     for (const h of kept) {
       const dAmp = h.dark * norm;
       const bAmp = h.bright * norm;
@@ -491,7 +493,7 @@ function renderBrassSection(ctx: VoiceContext): void {
       const slow = mult * fVoice > 900;
       const tA = slow ? tabAS : tabAF;
       const tB = slow ? tabBS : tabBF;
-      let phase = 0;
+      let phase = ctx.rng.range(0, .08);
       for (let i = 0; i < voiceLen; i++) {
         phase += inc[i]! * mult;
         if (phase >= 1) phase -= 1;
@@ -506,6 +508,7 @@ function renderBrassSection(ctx: VoiceContext): void {
     if (art.sat > 0) {
       for (let i = 0; i < voiceLen; i++) tone[i] = shape(tone[i]!, art.sat);
     }
+    radiate(ctx, tone, pressure);
     const fadeN = Math.min(voiceLen, Math.floor(0.006 * sr));
     for (let i = 0; i < fadeN; i++) tone[voiceLen - 1 - i]! *= i / fadeN;
 

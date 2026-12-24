@@ -1,183 +1,5 @@
-import {
-  Biquad,
-  ModalSynth,
-  Noise,
-  TAU,
-  clamp,
-  clamp01,
-  defineInstrument,
-  karplusStrong,
-  type NoteEvent,
-  type VoiceContext,
-} from '@instrum/core';
-
-/**
- * Steel-string acoustic guitar.
- *
- * Six-string fingerpicking and strumming are not separate instruments here:
- * every note is a Karplus–Strong string with a spruce/mahogany body EQ, pick
- * click, and six articulations covering fingerstyle, plectrum, palm mute,
- * natural harmonics, percussive slap and a muted "chuck".
- */
-
-interface GuitarArt {
-  decayMul: number;
-  damping: number;
-  brightnessAdd: number;
-  pickNoise: number;
-  thump: number;
-  /** Fixed T60 in seconds (overrides decayMul) for muted sounds. */
-  fixedDecay?: (sustain: number) => number;
-  harmonic?: boolean;
-  gainMul: number;
-  fadeOut: number;
-}
-
-const ARTICULATIONS: Record<string, GuitarArt> = {
-  finger: { decayMul: 1, damping: 0.42, brightnessAdd: -0.04, pickNoise: 0.3, thump: 0.2, gainMul: 1, fadeOut: 0.2 },
-  pick: { decayMul: 0.94, damping: 0.3, brightnessAdd: 0.14, pickNoise: 1, thump: 0.32, gainMul: 1, fadeOut: 0.2 },
-  muted: {
-    decayMul: 1,
-    damping: 0.9,
-    brightnessAdd: -0.24,
-    pickNoise: 0.45,
-    thump: 0.55,
-    fixedDecay: (s) => 0.16 + 0.16 * s,
-    gainMul: 0.95,
-    fadeOut: 0.05,
-  },
-  harmonic: { decayMul: 1, damping: 0.2, brightnessAdd: 0.1, pickNoise: 0.15, thump: 0, harmonic: true, gainMul: 0.72, fadeOut: 0.25 },
-  slap: {
-    decayMul: 1,
-    damping: 0.88,
-    brightnessAdd: -0.08,
-    pickNoise: 1.25,
-    thump: 1,
-    fixedDecay: (s) => 0.085 + 0.06 * s,
-    gainMul: 0.95,
-    fadeOut: 0.04,
-  },
-  chuck: {
-    decayMul: 1,
-    damping: 0.95,
-    brightnessAdd: -0.3,
-    pickNoise: 0.8,
-    thump: 0.5,
-    fixedDecay: (s) => 0.07 + 0.05 * s,
-    gainMul: 0.8,
-    fadeOut: 0.03,
-  },
-};
-
-const DEFAULT_ART: GuitarArt = ARTICULATIONS.finger!;
-
-function fadeOutTail(buf: Float32Array, sr: number, seconds: number): void {
-  const n = Math.min(buf.length, Math.floor(seconds * sr));
-  for (let i = 0; i < n; i++) buf[buf.length - n + i]! *= 1 - i / n;
-}
-
-function applyBody(buf: Float32Array, sr: number, body: number, brightness: number): void {
-  const filters = [
-    new Biquad(sr, 'highpass', 68, 0.7),
-    new Biquad(sr, 'peak', 98, 1.1, 3.6 * body),
-    new Biquad(sr, 'peak', 205, 1.6, 2.3 * body),
-    new Biquad(sr, 'peak', 430, 2.0, 1.4 * body),
-    new Biquad(sr, 'peak', 2550, 1.2, 2.2 * (0.35 + 0.65 * brightness) * body),
-    new Biquad(sr, 'highshelf', 4800, 0.7, -3 + 5 * brightness),
-    new Biquad(sr, 'lowpass', 7200 + brightness * 7000, 0.62),
-  ];
-  for (let i = 0; i < buf.length; i++) {
-    let x = buf[i]!;
-    for (const f of filters) x = f.process(x);
-    buf[i] = x;
-  }
-}
-
-function renderGuitar(ctx: VoiceContext): void {
-  const sr = ctx.sampleRate;
-  const vel = clamp01(ctx.velocity);
-  if (vel <= 0.0005) return;
-  const art = ARTICULATIONS[ctx.articulation] ?? DEFAULT_ART;
-
-  const body = clamp01(ctx.p('body', 0.55));
-  const brightness = clamp01(ctx.p('brightness', 0.62) + (vel - 0.6) * 0.25 + art.brightnessAdd);
-  const sustain = clamp01(ctx.p('sustain', 0.55));
-  const pickPosition = 0.08 + clamp01(ctx.p('pickPosition', 0.5)) * 0.36;
-  const pickNoiseAmt = clamp01(ctx.p('pickNoise', 0.45));
-  const baseDamping = clamp01(ctx.p('damping', 0.42) - (vel - 0.6) * 0.12);
-
-  const f = clamp(ctx.frequency, 30, sr * 0.42);
-  const velGain = (0.2 + 0.8 * Math.pow(vel, 1.15)) * art.gainMul;
-  const centerPan = clamp((ctx.note - 55) / 120, -0.22, 0.22);
-  const pitchDecay = clamp(Math.pow(220 / f, 0.28), 0.35, 1.8);
-
-  if (art.harmonic) {
-    // 12th-fret natural harmonic: pure octave chiming partials.
-    const hf = f * 2;
-    const base = (2.3 + 3.4 * sustain) * clamp(Math.pow(261 / hf, 0.25), 0.5, 1.5);
-    const modal = new ModalSynth(sr, 0.004);
-    const ratios = [1, 2.004, 3.01, 4.02, 5.03];
-    const amps = [1, 0.22, 0.085, 0.04, 0.018];
-    const decays = [1, 0.62, 0.4, 0.28, 0.2];
-    for (let i = 0; i < ratios.length; i++) {
-      modal.add(hf * ratios[i]!, amps[i]!, base * decays[i]!, ctx.rng.range(0, TAU));
-    }
-    const buf = modal.render(ctx.duration);
-    applyBody(buf, sr, body * 0.5, 0.75);
-    fadeOutTail(buf, sr, 0.3);
-    ctx.mix(buf, { gain: velGain, pan: centerPan });
-    return;
-  }
-
-  const decay = art.fixedDecay
-    ? art.fixedDecay(sustain) * clamp(Math.pow(196 / f, 0.15), 0.6, 1.5)
-    : (2.4 + 6.4 * sustain) * art.decayMul * pitchDecay;
-  const damping = clamp01(art.fixedDecay ? art.damping : baseDamping + art.damping * 0.35);
-
-  const buf = karplusStrong({
-    sampleRate: sr,
-    frequency: f,
-    duration: ctx.duration,
-    decay,
-    damping,
-    brightness: clamp01(brightness),
-    pickPosition,
-    excitationGain: 1,
-    rng: ctx.rng,
-  });
-
-  applyBody(buf, sr, body, brightness);
-  fadeOutTail(buf, sr, art.fadeOut);
-  ctx.mix(buf, { gain: velGain, pan: centerPan });
-
-  // Plectrum / nail click.
-  const clickLevel = pickNoiseAmt * art.pickNoise * (0.04 + 0.16 * Math.pow(vel, 1.2));
-  if (clickLevel > 0.002) {
-    const burstLen = Math.min(ctx.samples, Math.floor(0.016 * sr));
-    const noise = new Noise('white', ctx.rng);
-    const bp = new Biquad(sr, 'bandpass', clamp(1500 + brightness * 2800, 700, 6000), 0.9);
-    const tau = 0.0009 + 0.0022 * (1 - brightness);
-    for (let i = 0; i < burstLen; i++) {
-      const t = i / sr;
-      ctx.work[i] = bp.process(noise.next()) * Math.exp(-t / tau) * (1 - Math.exp(-t / 0.0002));
-    }
-    ctx.mix(ctx.work, { gain: clickLevel, pan: centerPan, length: burstLen });
-  }
-
-  // Thumb / body thump for percussive articulations.
-  const thumpLevel = art.thump * 0.4 * Math.pow(vel, 1.6);
-  if (thumpLevel > 0.002) {
-    const burstLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
-    const noise = new Noise('white', ctx.rng);
-    const lp = new Biquad(sr, 'lowpass', 420 + body * 380, 1.1);
-    for (let i = 0; i < burstLen; i++) {
-      const t = i / sr;
-      const env = Math.exp(-t / 0.02) * (1 - Math.exp(-t / 0.0008));
-      ctx.work[i] = lp.process(noise.next() * 0.5 + Math.sin(TAU * 96 * t) * 0.8) * env;
-    }
-    ctx.mix(ctx.work, { gain: thumpLevel, pan: centerPan, length: burstLen });
-  }
-}
+import { defineInstrument, type NoteEvent } from '@instrum/core';
+import { renderString } from './guitar-string';
 
 // Chord strums: each string enters 0.03 beats after the previous one.
 function strum(
@@ -263,6 +85,10 @@ export const guitarAcoustic = defineInstrument({
     'A warm, lively steel-string acoustic with a spruce top body EQ, pick click, palm mutes, natural harmonics and percussive slaps. Fingerpick, strum or chuck — it responds to every touch.',
   tags: ['acoustic', 'folk', 'singer-songwriter', 'country', 'pop', 'strum', 'fingerstyle'],
   params: [
+    { key: 'string', description: 'Physical string number, counting from the treble side', label: 'String (1 = high E, 0 = auto)', min: 0, max: 12, default: 0, step: 1 },
+    { key: 'fret', description: 'Shortens the active string and increases stiffness', label: 'Fret', min: 0, max: 36, default: 0, step: 1 },
+    { key: 'bendTo', description: 'Slide or bend interval before release', label: 'End pitch (semitones)', min: -24, max: 24, default: 0, step: .01 },
+    { key: 'vibrato', description: 'Delayed finger vibrato depth', label: 'Vibrato', min: 0, max: 1, default: 0, step: .01 },
     {
       key: 'brightness',
       label: 'Brightness',
@@ -319,6 +145,10 @@ export const guitarAcoustic = defineInstrument({
     },
   ],
   articulations: [
+    { id: 'chime', description: 'Touch harmonic at its actual pitch', label: 'Harmonic at sounding pitch' },
+    { id: 'hammer', description: 'Fretting-hand attack without picking', label: 'Hammer-on' },
+    { id: 'pull', description: 'Release onto a lower fret', label: 'Pull-off' },
+    { id: 'slide', description: 'Reach the target fret without repicking', label: 'Slide arrival' },
     { id: 'finger', label: 'Fingerstyle', description: 'Warm, round thumb-and-fingers attack' },
     { id: 'pick', label: 'Plectrum', description: 'Bright, snappy pick attack' },
     { id: 'muted', label: 'Palm Mute', description: 'Palm resting on the bridge: short, thumpy and damped' },
@@ -327,11 +157,11 @@ export const guitarAcoustic = defineInstrument({
     { id: 'chuck', label: 'Chuck', description: 'Muted rhythmic strum/chuck used between chords' },
   ],
   defaultArticulation: 'finger',
-  tail: 4.5,
+  tail: .55,
   gain: 0.92,
   demos: [
     { name: 'Travis pick in G', bpm: 92, environment: 'room', events: demoTravis },
     { name: 'Campfire strum', bpm: 104, environment: 'studio', events: demoStrum },
   ],
-  render: renderGuitar,
+  render: ctx => renderString(ctx, false),
 });

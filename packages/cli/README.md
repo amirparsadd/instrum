@@ -1,29 +1,59 @@
 # instrum (CLI)
 
-The command-line studio for [Instrum](../../README.md): explore 72 synthesized
+The command-line studio for [Instrum](https://github.com/amirparsadd/instrum): explore 73 synthesized
 instruments, render deterministic WAVs from JSON, audition through your speakers
-and install agent skills — one command, Node 20+, zero config.
+and install agent skills — one command, Node 22.12+, zero config.
 
 ```bash
-npx -y instrum --help
+npx instrum --help
 ```
 
-> **Status: early preview.** Not published to npm yet. From the repo, build
-> first (`pnpm --filter instrum build`) and run `node packages/cli/dist/index.js`
-> or `pnpm instrum -- …` at the root.
+## Make music
+
+Run `npx instrum wizard`. Choose a style, mood,
+bar count, band and filename. Press Enter to accept a suggestion. The wizard
+proposes a fresh filename when a previous song already exists.
+
+For scripts and agents, use `make` (alias `generate`). It never prompts.
+
+```bash
+npx instrum styles --json
+npx instrum make
+npx instrum make cinematic --mood dark --seconds 30 --plan --json
+npx instrum make jazz -i piano,bass,drums,sax --seed blue -o blue.wav --json
+npx instrum make acoustic --bars 8 --score-only -o draft
+npx instrum render draft.json -o revised.wav
+```
+
+The default is 16 bars of warm lo-fi. Each style supplies a band, tempo,
+progressions, rhythm and space. Mood shapes the pacing, tonality and phrasing.
+Use `--seed` for another variation. Identical settings reproduce the score.
+The generator uses local musical rules and the existing sample-free synth.
+
+- `--bars` accepts 4–128 bars in 4/4. Alternatively, `--seconds` rounds to the
+  nearest bar at the selected tempo. Releases and reverb can extend the audio.
+- `--bpm` sets 45–200 BPM. `--instruments` replaces the suggested band.
+  Use IDs from `list` or names like piano, guitar, nylon, bass, strings,
+  synth, pad, drums, 808 and sax. The last pitched instrument other than a
+  pad or bass takes the melody when available.
+- `--plan --json` returns the key, tempo, form, track roles, event counts,
+  and estimated music length without writing files.
+- `--json` prints one result object with absolute output paths. The default
+  files are `<style>.wav` and `<style>.json`. Use `--out` for a new basename or
+  WAV path. Existing files are protected unless you pass `--force`.
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| `instrum list [--family f] [--search q] [--json]` | List instruments grouped by family (or structured JSON for agents) |
-| `instrum inspect <id> [--json]` | Variables (ranges, defaults, descriptions), movements and demos for one instrument |
-| `instrum envs [--json]` | Spaces and their variables |
-| `instrum render <song.json \| -> [flags]` | Render a composition or score to WAV; `-` reads stdin; `-o -` writes WAV to stdout |
-| `instrum demo <id> [--index n \| --name text]` | Render a built-in demo of an instrument |
-| `instrum play <song.json>` | Render and play via the system player (afplay / paplay / aplay / ffplay / PowerShell) |
-| `instrum init [name] [--instrument id] [--ts] [--force]` | Scaffold a starter song from an instrument's demo (JSON, or runnable TypeScript with `--ts`) |
-| `instrum skills [list \| show <name> \| install --dir <dir> [--force]]` | Browse, print, or install the bundled agent skills |
+| `npx instrum list [--family f] [--search q] [--json]` | List instruments grouped by family (or structured JSON for agents) |
+| `npx instrum inspect <id> [--json]` | Variables (ranges, defaults, descriptions), movements and demos for one instrument |
+| `npx instrum envs [--json]` | Spaces and their variables |
+| `npx instrum render <song.json \| -> [flags]` | Render a composition or score to WAV; `-` reads stdin; `-o -` writes WAV to stdout |
+| `npx instrum demo <id> [--index n \| --name text]` | Render a built-in demo of an instrument |
+| `npx instrum play <song.json>` | Render and play via the system player (afplay / paplay / aplay / ffplay / PowerShell) |
+| `npx instrum init [name] [--instrument id] [--ts] [--force]` | Scaffold a starter song from an instrument's demo (JSON, or runnable TypeScript with `--ts`) |
+| `npx instrum skills [list \| show <name> \| install --dir <dir> [--force]]` | Browse, print, or install the bundled agent skills |
 
 ### Render flags (`render`, `demo`, `play`)
 
@@ -88,16 +118,16 @@ Error: Track 0 (piano-grand): Unknown variable "brightnesss". Available variable
 ## Agent skills
 
 Skills live in the repo's `skills/` directory and are copied to `packages/cli/skills`
-during `pnpm --filter instrum build` (or `scripts/copy-skills.mjs`) so they ship
+during `pnpm build:libs` (or `scripts/copy-skills.mjs`) so they ship
 inside the npm package.
 
 ```bash
-instrum skills                                   # list bundled skills
-instrum skills show instrum-music                # print full SKILL.md
-instrum skills install                           # → .agents/skills/<name>/...
-instrum skills install --dir .claude/skills      # Claude Code
-instrum skills install --dir .opencode/skills    # opencode
-instrum skills install --dir .agents/skills --force   # overwrite
+npx instrum skills                                   # list bundled skills
+npx instrum skills show instrum-music                # print full SKILL.md
+npx instrum skills install                           # → .agents/skills/<name>/...
+npx instrum skills install --dir .claude/skills      # Claude Code
+npx instrum skills install --dir .opencode/skills    # opencode
+npx instrum skills install --dir .agents/skills --force   # overwrite
 ```
 
 Bundled skills: `instrum-music`, `instrum-compose`, `instrum-sound-design`,
@@ -106,9 +136,9 @@ Bundled skills: `instrum-music`, `instrum-compose`, `instrum-sound-design`,
 ## Development
 
 ```bash
-pnpm --filter instrum build      # copies skills + bundles src/index.ts → dist/index.js (with shebang)
+pnpm build:libs      # copies skills + bundles src/index.ts → dist/index.js (with shebang)
 pnpm --filter instrum typecheck
-pnpm --filter instrum test       # 12 integration tests spawning the real CLI
+pnpm --filter instrum test       # integration tests spawning the real CLI
 node packages/cli/dist/index.js list
 ```
 

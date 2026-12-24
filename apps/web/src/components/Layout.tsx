@@ -1,9 +1,11 @@
+
 import { GITHUB_URL } from '../lib/links';
 import { Icon, Logo } from './Icon';
 
 const NAV = [
+  { label: 'Wizard', href: '#/wizard', match: '/wizard' },
   { label: 'Studio', href: '#/studio', match: '/studio' },
-  { label: 'Agent kit', href: '#/agents', match: '/agents' },
+  { label: 'AI setup', href: '#/agents', match: '/agents' },
   { label: 'Docs', href: '#/docs', match: '/docs' },
 ];
 
@@ -27,16 +29,6 @@ export function Header({ path }: { path: string }) {
           ))}
         </nav>
         <div className="header-actions">
-          <a
-            className="icon-link"
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instrum on GitHub"
-            title="GitHub"
-          >
-            <Icon name="github" size={19} />
-          </a>
           <a href="#/studio" className="btn btn-primary btn-sm header-cta">
             Open the studio
             <Icon name="arrow" size={15} />
@@ -54,32 +46,27 @@ export function Footer() {
         <div className="footer-brand">
           <Logo />
           <p>
-            Every instrument. Every movement. Every variable that moves the air. A sample-free music engine for
-            humans and the agents who work with them.
+            Play an instrument or make music with your AI assistant.
           </p>
-          <p className="footer-fine">0 samples · 100% TypeScript · MIT licensed</p>
+          <p className="footer-fine">Free and open source · MIT license</p>
         </div>
         <div className="footer-col">
           <h4>Product</h4>
           <a href="#/studio">Studio</a>
-          <a href="#/">Instruments &amp; families</a>
-          <a href="#/agents">Agent kit</a>
+          <a href="#/wizard">Song wizard</a>
+          <a href="#/agents">AI setup</a>
           <a href="#/docs">Documentation</a>
         </div>
         <div className="footer-col">
-          <h4>Packages</h4>
-          <a href="#/docs">@instrum/core</a>
-          <a href="#/docs">@instrum/instruments</a>
-          <a href="#/docs">instrum (CLI)</a>
-          <code className="footer-code">npx -y instrum</code>
+          <h4>Project</h4>
+          <a href={GITHUB_URL}>GitHub ↗</a>
+          <a href={GITHUB_URL + '/issues'}>Report an issue ↗</a>
         </div>
         <div className="footer-col">
           <h4>Install</h4>
-          <code className="footer-code">npx -y instrum skills install</code>
+          <code className="footer-code">npx instrum skills install</code>
           <a href="#/agents">Set up your agent</a>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-            GitHub &amp; releases <Icon name="external" size={12} />
-          </a>
+
         </div>
       </div>
       <div className="container footer-bottom">

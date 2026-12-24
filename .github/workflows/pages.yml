@@ -7,6 +7,10 @@ on:
     branches: [main]
     paths:
       - 'apps/web/**'
+      - 'packages/cli/src/compose.ts'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
       - 'packages/core/**'
       - 'packages/instruments/**'
       - 'skills/**'
@@ -28,14 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Enable pnpm
-        run: |
-          corepack enable
-          corepack prepare pnpm@12.10.1 --activate
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
+          node-version: 24
+      - run: npm install --global pnpm@12.10.1
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Configure Pages
