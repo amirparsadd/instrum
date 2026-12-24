@@ -577,3 +577,163 @@ export function renderComposition(
 export function renderScore(score: CompositionInput, options: RenderOptions = {}): RenderedAudio {
   return renderComposition(score, options);
 }
+
+/** Request for {@link renderNote}: one standalone note, rendered to its own stereo buffer. */
+export interface NoteRenderRequest {
+  instrument: string;
+  /** MIDI note number or note name, e.g. `60` or `"C4"`. */
+  note: number | string;
+  /** Held duration (gate) in seconds. Clamped to at least 0.01 s, like score events. */
+  gate: number;
+  /** 0..1 (values above 1 are treated as MIDI 0..127). Default 0.8. */
+  velocity?: number;
+  articulation?: string;
+  params?: ParamOverrides;
+  /** Stereo position -1..1. */
+  pan?: number;
+  /** Linear gain multiplier (default 1). */
+  gain?: number;
+  /** Pitch offset in semitones (default 0). */
+  bend?: number;
+  /** Fine pitch offset in cents (default 0). */
+  detune?: number;
+  /** Reference pitch A4 in Hz (default 440). */
+  a4?: number;
+  /** Sample rate in Hz (default 48000). */
+  sampleRate?: number;
+  /** Deterministic seed (default 1). */
+  seed?: number | string;
+  /**
+   * Override the instrument's ring-out tail in seconds. With `tail: 0` the
+   * buffer is exactly `gate` seconds of held sound (no release, no trimming),
+   * which is sample-identical to the beginning of a longer render and lets a
+   * streaming host grow a held note without paying for the ring-out.
+   */
+  tail?: number;
+}
+
+/**
+ * Render one standalone note of a registered instrument without composing a
+ * score: no normalization, environment, shared resonators or effects.
+ *
+ * The voice is rendered with the given held duration (`gate`), then trimmed of
+ * trailing near-silence. Identical requests produce identical samples, so a
+ * note can be re-rendered with a different gate and the samples before the
+ * shorter gate stay valid (the release only starts at the gate). This is what
+ * the VST3 wrapper and live previews use to stream notes.
+ */
+export function renderNote(request: NoteRenderRequest): RenderedAudio {
+  if (!request || typeof request !== 'object') throw new Error('renderNote expects a request object');
+  const sr = Math.round(request.sampleRate ?? DEFAULT_SAMPLE_RATE);
+  if (!Number.isFinite(sr) || sr < 8000 || sr > 192000) {
+    throw new Error(`sampleRate must be between 8000 and 192000 Hz (got ${request.sampleRate})`);
+  }
+  if (typeof request.gate !== 'number' || !Number.isFinite(request.gate)) {
+    throw new Error('gate must be a finite number of seconds');
+  }
+  const a4 = request.a4 ?? 440;
+  if (!Number.isFinite(a4) || a4 <= 0) throw new Error(`a4 must be a positive frequency (got ${request.a4})`);
+
+  const track: Track = {
+    instrument: request.instrument,
+    ...(request.articulation !== undefined ? { articulation: request.articulation } : {}),
+    ...(request.params !== undefined ? { params: request.params } : {}),
+    events: [
+      {
+        note: request.note,
+        time: 0,
+        durationSec: request.gate,
+        ...(request.velocity !== undefined ? { velocity: request.velocity } : {}),
+        ...(request.pan !== undefined ? { pan: request.pan } : {}),
+        ...(request.gain !== undefined ? { gain: request.gain } : {}),
+        ...(request.bend !== undefined ? { bend: request.bend } : {}),
+        ...(request.detune !== undefined ? { detune: request.detune } : {}),
+      },
+    ],
+  };
+
+  // A neutral tempo only scales beats; the event uses absolute seconds.
+  const { prepared } = prepareTrack(track, 0, 0.5, sr);
+  const def = prepared.def;
+  const event = prepared.events[0]!;
+  const explicitTail = request.tail;
+  if (explicitTail !== undefined) {
+    if (typeof explicitTail !== 'number' || !Number.isFinite(explicitTail) || explicitTail < 0 || explicitTail > 60) {
+      throw new Error(`tail must be a finite number of seconds between 0 and 60 (got ${request.tail})`);
+    }
+    event.tail = explicitTail;
+    event.voiceSamples = Math.max(1, Math.ceil((event.gate + explicitTail) * sr));
+  }
+  const rng = createRng(`${request.seed ?? 1}:0:0:${event.note}:${event.articulation}`);
+  const { ctx, out } = createVoiceContext({
+    sampleRate: sr,
+    event,
+    articulation: event.articulation,
+    def,
+    a4,
+    rng,
+  });
+  try {
+    def.render(ctx);
+  } catch (err) {
+    throw new Error(
+      `Instrument "${def.id}" failed on note ${event.note}, articulation "${event.articulation}": ${(err as Error).message}`,
+      { cause: err },
+    );
+  }
+
+  const samples = out.left.length;
+  const gain = event.gain * (def.gain ?? 1);
+  const pan = event.pan;
+  const gl = gain * (pan > 0 ? 1 - pan : 1);
+  const gr = gain * (pan < 0 ? 1 + pan : 1);
+  let peak = 0;
+  for (let i = 0; i < samples; i++) {
+    const l = out.left[i]!;
+    const r = out.right[i]!;
+    if (!Number.isFinite(l) || !Number.isFinite(r)) {
+      throw new Error(
+        `Instrument "${def.id}" produced non-finite samples on note ${event.note}, articulation "${event.articulation}"`,
+      );
+    }
+    const a = Math.abs(l * gl);
+    const b = Math.abs(r * gr);
+    if (a > peak) peak = a;
+    if (b > peak) peak = b;
+  }
+
+  // Trim trailing near-silence (-80 dB relative to peak) with a short padding.
+  // An explicit tail means the caller asked for an exact-length buffer.
+  let keep = samples;
+  if (peak > 1e-7 && explicitTail === undefined) {
+    const threshold = peak * 1e-4;
+    let last = samples - 1;
+    while (last > 0 && Math.abs(out.left[last]! * gl) <= threshold && Math.abs(out.right[last]! * gr) <= threshold) {
+      last--;
+    }
+    keep = Math.min(samples, last + 1 + Math.round(0.01 * sr));
+  }
+  const left = new Float32Array(keep);
+  const right = new Float32Array(keep);
+  for (let i = 0; i < keep; i++) {
+    left[i] = out.left[i]! * gl;
+    right[i] = out.right[i]! * gr;
+  }
+  // Safety fade-out so a voice that is cut before its tail decays never clicks.
+  applyStereoFade(left, right, sr, 0, 0.008);
+  peak = 0;
+  for (let i = 0; i < keep; i++) {
+    const a = Math.abs(left[i]!);
+    const b = Math.abs(right[i]!);
+    if (a > peak) peak = a;
+    if (b > peak) peak = b;
+  }
+  return {
+    left,
+    right,
+    sampleRate: sr,
+    channels: 2,
+    duration: keep / sr,
+    peak,
+  };
+}

@@ -46,9 +46,24 @@ Key docs:
 - Verify instruments with `pnpm --filter @instrum/instruments verify [barrel] [--quick]`.
 - Build everything with `pnpm build`; test with `pnpm test`.
 
-## Native (VST3) work — planned
+## Native (VST3) tooling — `native/`
 
-`native/` is reserved for two C++ targets described in `native/README.md`:
-`vst3/` (one `.vst3` per built-in instrument, embedding the bundled JS engine in
-QuickJS) and `host/` (headless scanner/renderer for third-party VST3s, driven by
-the CLI). Nothing in `native/` is built by `pnpm build` yet.
+`native/` is not built by `pnpm build` / `pnpm test`; see `native/README.md`.
+
+- `native/vst3/` — C++ VST3 wrapper, one `.vst3` per built-in instrument. The
+  original TS engine is bundled per instrument by `native/vst3/scripts/generate.mjs`
+  (esbuild; mirrors `packages/instruments/src/index.ts` incl. `withPerformance`)
+  and runs on macOS JavaScriptCore on a worker thread. `src/plugin.cpp` is the
+  generic plugin (params → engine params JSON, articulation list param id 4096,
+  voice buffers, offline synchronous path, realtime async path).
+  Build: `pnpm native:vst3:build`; verify: `pnpm native:verify`.
+- `native/host/` — `instrum-host` (C++): `scan`, `inspect`, `render` (VST3 →
+  float WAV, offline). Build: `pnpm native:host:build`.
+- `native/cmake/InstrumVst3Sdk.cmake` — shared FetchContent-style helper for
+  the pinned VST3 SDK (macOS builds need network on first configure).
+- When changing `renderNote`, `withPerformance` or instrument params, rerun
+  `node native/vst3/scripts/generate.mjs`, rebuild the plugins and run
+  `pnpm native:verify` (44/74 sample-exact expected; the rest are listed as
+  gate-length-dependent approximations).
+- When changing a `packages/imports` fixture/CLI test, mind that
+  `packages/cli/test/import.test.ts` imports `packages/imports/test/helpers/midi`.

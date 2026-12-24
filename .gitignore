@@ -15,3 +15,8 @@ apps/web/.vite/
 packages/cli/skills/
 
 __pycache__/
+
+# Native (VST3 / host) build artifacts
+native/vst3/build/
+native/vst3/generated/
+native/host/build/

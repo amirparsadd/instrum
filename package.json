@@ -18,11 +18,18 @@
     "verify": "pnpm verify:instruments",
     "verify:instruments": "pnpm --filter @instrum/instruments verify",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "native:vst3:generate": "node native/vst3/scripts/generate.mjs",
+    "native:vst3:build": "node native/vst3/scripts/generate.mjs && cmake -S native/vst3 -B native/vst3/build -DCMAKE_BUILD_TYPE=Release && cmake --build native/vst3/build --parallel",
+    "native:host:build": "cmake -S native/host -B native/host/build -DCMAKE_BUILD_TYPE=Release && cmake --build native/host/build --target instrum-host --parallel",
+    "native:verify": "node native/vst3/scripts/verify.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",
+    "@instrum/core": "workspace:*",
+    "@instrum/instruments": "workspace:*",
     "@types/node": "^24.10.1",
+    "esbuild": "^0.28.2",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",
     "typescript": "5.9.3",

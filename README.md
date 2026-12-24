@@ -50,10 +50,11 @@ Instrum makes sounds on your device. You can use the studio and command line wit
 
 The local audition keyboard follows the instrument register. Adjust Touch or use pen pressure, hold several keys for up to four seconds, and toggle Room independently of the exported mix. Drum kits in Auto mode map successive keys to different pieces. Key release fades the preview. Render a score to hear the full modeled release and transitions.
 
-## Roadmap: the DAW for agents
+## Native VST3 plugins & host
 
-- **Now** — engine, 74 instruments, `instrum make` / `wizard` / `render`, agent skills, **MIDI / Guitar Pro / MusicXML import** (`@instrum/imports`).
-- **Next** — a C++ VST3 wrapper that turns every built-in instrument into its own `.vst3` plugin, and a headless C++ VST3 host that lets scores load and render third-party VST3s. Design notes live in [native/README.md](native/README.md).
+- **Every built-in instrument as a VST3 plugin (macOS, C++).** `pnpm native:vst3:build` produces 74 `Instrum-<id>.vst3` bundles — the original JS engine embedded in a native VST3 wrapper, one plugin per instrument, with host-automatable parameters and an articulation selector.
+- **Headless VST3 host helper.** `instrum-host` (`pnpm native:host:build`) scans installed VST3s, inspects their parameters and renders any third-party VST3 offline to a float WAV.
+- See [native/README.md](native/README.md) for build steps, architecture, verification and limitations. Wiring `instrum-host` into `instrum render` for third-party VST3 tracks is the next step.
 
 ## Go further
 

@@ -93,6 +93,44 @@ The engine throws descriptive `Error`s (no silent failures):
 - `Environment "hall": Unknown variable "bogus". Available variables: …`
 - `Rendered duration 950.0s exceeds maxDuration 900s …`
 
+## Render a single note
+
+`renderNote(request)` renders one standalone note of a registered instrument to
+its own stereo buffer — no composition, normalization, environment, shared
+resonators or track effects. The VST3 wrapper, live previews and audio tools use
+it to stream notes.
+
+```ts
+import { renderNote } from '@instrum/core';
+import '@instrum/instruments'; // registers the instruments
+
+const note = renderNote({
+  instrument: 'piano-grand',
+  note: 60,                 // MIDI number or name ("C4")
+  gate: 0.5,                // held seconds (clamped to >= 0.01 like events)
+  velocity: 0.8,            // 0..1 (values > 1 are MIDI 0..127)
+  articulation: 'natural',  // optional; defaults to the instrument default
+  params: { brightness: 0.6 },
+  pan: 0, gain: 1, bend: 0, detune: 0, a4: 440,
+  sampleRate: 48000,
+  seed: 1,                  // deterministic
+  tail: undefined,          // optional ring-out override in seconds
+});
+// note: { left, right, sampleRate, channels: 2, duration, peak }  (RenderedAudio)
+```
+
+- The buffer is trimmed of trailing near-silence (-80 dB relative to peak) and
+  ends with an 8 ms safety fade.
+- The held part is **sample-identical across gates**: rendering with `gate: 2`
+  and slicing the first second equals a `gate: 1` render up to its fade-out, and
+  the same request always returns the same samples. A host that does not know a
+  note's release in advance can therefore render a held note, grow the gate, or
+  re-render at note-off and keep playing from the same position.
+- `tail: 0` returns exactly `gate` seconds of held sound with no release and no
+  trimming. (Some instruments scale parts of their voice from the total buffer
+  length, so the held part depends on `gate` for those — the VST3 notes in
+  `native/README.md` describe the consequence.)
+
 ## WAV encoding
 
 `encodeWav(audio, { bitDepth, dither })`:

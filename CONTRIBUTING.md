@@ -25,7 +25,7 @@ this in `pnpm-workspace.yaml` (`allowBuilds: esbuild: true`).
 | Instruments | `packages/instruments/src/<family>/` | One file per instrument; register in `src/families/<family>.ts` |
 | Authoring guide | `packages/instruments/AUTHORING.md` | **Read before adding or editing an instrument** |
 | Imports | `packages/imports/src/` | MIDI parser, Guitar Pro / MusicXML (via alphaTab), General MIDI map in `src/gm.ts` |
-| Native VST3 (planned) | `native/` | Design notes in `native/README.md`; not built by `pnpm build` yet |
+| Native VST3 & host | `native/` | C++ VST3 wrapper (74 plugins) + `instrum-host`; macOS; built separately via `pnpm native:vst3:build` / `pnpm native:host:build`, verified by `pnpm native:verify`. See `native/README.md` |
 | CLI | `packages/cli/src/cli.ts` | Commander program; tests spawn the real CLI |
 | Website | `apps/web/src/` | Vite + React; imports core/instruments from source via aliases |
 | Skills | `skills/<name>/SKILL.md` | Bundled into the CLI at build (`copy-skills.mjs`) and imported raw by the website |
