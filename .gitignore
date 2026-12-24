@@ -20,3 +20,4 @@ __pycache__/
 native/vst3/build/
 native/vst3/generated/
 native/host/build/
+native/host/build-*/

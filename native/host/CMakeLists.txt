@@ -28,6 +28,7 @@ set(INSTRUM_HOST_SDK_SOURCES
   "${VST3SDK_SOURCE_DIR}/public.sdk/source/vst/hosting/module_mac.mm"
   "${VST3SDK_SOURCE_DIR}/public.sdk/source/vst/hosting/plugprovider.cpp"
   "${VST3SDK_SOURCE_DIR}/public.sdk/source/vst/hosting/connectionproxy.cpp"
+  "${VST3SDK_SOURCE_DIR}/public.sdk/source/common/memorystream.cpp"
 )
 set_source_files_properties("${VST3SDK_SOURCE_DIR}/public.sdk/source/vst/hosting/module_mac.mm" PROPERTIES COMPILE_FLAGS "-fobjc-arc")
 

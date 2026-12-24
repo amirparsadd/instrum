@@ -339,6 +339,11 @@ export function renderCompositionWithVst3(input: CompositionInput, outPath: stri
 
       const args = [target.plugin, '--events', eventsFile, '--out', wavFile, '--sample-rate', String(sr), '--seconds', String(totalFrames / sr)];
       if (target.class) args.push('--class', target.class);
+      if (target.state) {
+        const statePath = resolve(target.state);
+        if (!existsSync(statePath)) throw new Error(`Track "${label}": state file not found: ${statePath}`);
+        args.push('--state', statePath);
+      }
       for (const path of opts.paths ?? []) args.push('--path', path);
       for (const [key, value] of Object.entries(target.params ?? {})) {
         if (typeof value !== 'number' || !Number.isFinite(value)) {

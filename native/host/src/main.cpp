@@ -4,7 +4,8 @@
 //   instrum-host inspect <bundle.vst3 | name> [--class substr] [--json]
 //   instrum-host render  <bundle.vst3 | name> --events <events.json> --out <out.wav>
 //                        [--sample-rate 48000] [--block 256] [--seconds n]
-//                        [--param id=normalized]... [--class substr] [--json]
+//                        [--param id=normalized]... [--state state.bin]
+//                        [--class substr] [--json]
 //
 // <bundle.vst3 | name>: a path to a .vst3 bundle, or a case-insensitive
 // substring of a plugin / class / bundle name looked up in the standard VST3
@@ -18,6 +19,7 @@
 #include "public.sdk/source/vst/hosting/module.h"
 #include "public.sdk/source/vst/hosting/parameterchanges.h"
 #include "public.sdk/source/vst/hosting/plugprovider.h"
+#include "public.sdk/source/common/memorystream.h"
 #include "public.sdk/source/vst/hosting/eventlist.h"
 
 #include "pluginterfaces/base/funknownimpl.h"
@@ -41,6 +43,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <unistd.h>
 
 #ifndef INSTRUM_HOST_VERSION
 #define INSTRUM_HOST_VERSION "0.0.0"
@@ -52,6 +55,32 @@ namespace fs = std::filesystem;
 namespace hosting = VST3::Hosting;
 
 namespace {
+
+// Third-party plugins sometimes print banners/debug output to stdout while they load
+// or process (JUCE plugins are notorious). The host protocol uses stdout for JSON, so
+// plugin activity is wrapped in this guard: fd 1 is redirected to stderr until the
+// guard is destroyed (or reset()).
+struct ScopedStdoutToStderr {
+  int saved = -1;
+  ScopedStdoutToStderr() {
+    std::fflush(stdout);
+    std::cout.flush();
+    saved = dup(STDOUT_FILENO);
+    if (saved >= 0) dup2(STDERR_FILENO, STDOUT_FILENO);
+  }
+  void reset() {
+    if (saved >= 0) {
+      std::fflush(stdout);
+      std::cout.flush();
+      dup2(saved, STDOUT_FILENO);
+      close(saved);
+      saved = -1;
+    }
+  }
+  ~ScopedStdoutToStderr() { reset(); }
+  ScopedStdoutToStderr(const ScopedStdoutToStderr&) = delete;
+  ScopedStdoutToStderr& operator=(const ScopedStdoutToStderr&) = delete;
+};
 
 // ---------------------------------------------------------------------------
 // Small text helpers
@@ -188,6 +217,7 @@ struct LoadedPlugin {
 };
 
 bool loadPlugin(const std::string& bundlePath, const std::string& classFilter, LoadedPlugin& out, std::string& error) {
+  ScopedStdoutToStderr silence;
   std::string moduleError;
   auto module = hosting::Module::create(bundlePath, moduleError);
   if (!module) {
@@ -242,6 +272,7 @@ bool loadPlugin(const std::string& bundlePath, const std::string& classFilter, L
 /** Resolve a bundle path, or a name substring looked up in the search directories. */
 bool resolvePluginArgument(const std::string& query, const std::vector<std::string>& extraPaths, LoadedPlugin& plugin,
                            std::string& error) {
+  ScopedStdoutToStderr silence;
   std::error_code ec;
   if (fs::exists(query, ec)) {
     return loadPlugin(query, {}, plugin, error);
@@ -306,6 +337,8 @@ int cmdScan(const std::vector<std::string>& args) {
   std::vector<Entry> entries;
   std::vector<std::pair<std::string, std::string>> errors;
 
+  {
+  ScopedStdoutToStderr silence;
   for (const auto& bundle : bundles) {
     std::string moduleError;
     auto module = hosting::Module::create(bundle, moduleError);
@@ -333,6 +366,7 @@ int cmdScan(const std::vector<std::string>& args) {
       entry.classes.push_back(std::move(cls));
     }
     entries.push_back(std::move(entry));
+  }
   }
 
   if (json) {
@@ -399,6 +433,7 @@ int cmdInspect(const std::vector<std::string>& args) {
       return 2;
     }
   }
+  ScopedStdoutToStderr silence;
   LoadedPlugin plugin;
   std::string error;
   if (!resolvePluginArgument(query, paths, plugin, error)) {
@@ -413,9 +448,7 @@ int cmdInspect(const std::vector<std::string>& args) {
       return 1;
     }
   }
-  const std::string& bundle = plugin.bundlePath;
-
-  const auto& cls = *plugin.classInfo;
+  const std::string bundle = plugin.bundlePath;
   std::vector<ParameterInfo> params;
   std::vector<ParamValue> values;
   if (plugin.controller) {
@@ -434,12 +467,23 @@ int cmdInspect(const std::vector<std::string>& args) {
     BusInfo bus {};
     if (plugin.component->getBusInfo(kAudio, kOutput, 0, bus) == kResultOk) outputChannels = bus.channelCount;
   }
+  // Destroy the plugin instance (its destructor may print) while stdout is still silenced,
+  // then hand stdout back for our JSON / text output.
+  const std::string bundleOut = plugin.bundlePath;
+  const std::string cidOut = cidToHex(plugin.classInfo->ID().data());
+  const std::string classNameOut = plugin.classInfo->name();
+  const std::string classVersionOut = plugin.classInfo->version();
+  const std::string classSubCategoriesOut = plugin.classInfo->subCategoriesString();
+  const std::string vendorOut = plugin.module && plugin.module->getFactory().info().get().vendor ? plugin.module->getFactory().info().get().vendor : "";
+  plugin = LoadedPlugin{};
+  silence.reset();
+  const auto& clsName = classNameOut;
 
   if (json) {
-    std::string out = "{\"path\":" + jsonString(bundle) + ",\"name\":" + jsonString(cls.name()) +
-                      ",\"vendor\":" + jsonString(plugin.module && plugin.module->getFactory().info().get().vendor ? plugin.module->getFactory().info().get().vendor : "") +
-                      ",\"version\":" + jsonString(cls.version()) + ",\"subCategories\":" + jsonString(cls.subCategoriesString()) +
-                      ",\"cid\":" + jsonString(cidToHex(cls.ID().data())) + ",\"audioOutputChannels\":" + std::to_string(outputChannels) +
+    std::string out = "{\"path\":" + jsonString(bundle) + ",\"name\":" + jsonString(clsName) +
+                      ",\"vendor\":" + jsonString(vendorOut) +
+                      ",\"version\":" + jsonString(classVersionOut) + ",\"subCategories\":" + jsonString(classSubCategoriesOut) +
+                      ",\"cid\":" + jsonString(cidOut) + ",\"audioOutputChannels\":" + std::to_string(outputChannels) +
                       ",\"eventInputs\":" + std::to_string(eventInputs) + ",\"parameters\":[";
     for (size_t i = 0; i < params.size(); ++i) {
       const auto& p = params[i];
@@ -452,9 +496,9 @@ int cmdInspect(const std::vector<std::string>& args) {
     out += "]}\n";
     std::cout << out;
   } else {
-    std::cout << cls.name() << "  (" << bundle << ")\n";
-    std::cout << "  sub-categories: " << cls.subCategoriesString() << "\n";
-    std::cout << "  version: " << cls.version() << "   cid: " << cidToHex(cls.ID().data()) << "\n";
+    std::cout << clsName << "  (" << bundle << ")\n";
+    std::cout << "  sub-categories: " << classSubCategoriesOut << "\n";
+    std::cout << "  version: " << classVersionOut << "   cid: " << cidOut << "\n";
     std::cout << "  audio outputs: " << audioOutputs << " (" << outputChannels << " ch)   event inputs: " << eventInputs << "\n";
     std::cout << "  " << params.size() << " parameter(s):\n";
     for (size_t i = 0; i < params.size(); ++i) {
@@ -555,6 +599,7 @@ int cmdRender(const std::vector<std::string>& args) {
   std::string eventsPath;
   std::string outPath;
   std::string classFilter;
+  std::string statePath;
   std::vector<std::string> paths;
   std::vector<std::pair<int32, double>> cliParams;
   double sampleRateValue = 48000.0;
@@ -567,6 +612,7 @@ int cmdRender(const std::vector<std::string>& args) {
     if (arg == "--events" && i + 1 < args.size()) eventsPath = args[++i];
     else if (arg == "--out" && i + 1 < args.size()) outPath = args[++i];
     else if (arg == "--class" && i + 1 < args.size()) classFilter = args[++i];
+    else if (arg == "--state" && i + 1 < args.size()) statePath = args[++i];
     else if (arg == "--path" && i + 1 < args.size()) paths.push_back(args[++i]);
     else if (arg == "--sample-rate" && i + 1 < args.size()) sampleRateValue = std::atof(args[++i].c_str());
     else if (arg == "--block" && i + 1 < args.size()) blockSize = std::max(16, std::atoi(args[++i].c_str()));
@@ -607,6 +653,7 @@ int cmdRender(const std::vector<std::string>& args) {
     return 1;
   }
 
+  ScopedStdoutToStderr silence;
   LoadedPlugin plugin;
   if (!resolvePluginArgument(query, paths, plugin, error)) {
     printError("render: " + error);
@@ -621,6 +668,32 @@ int cmdRender(const std::vector<std::string>& args) {
     }
   }
 
+  // Optional raw component state (saved plugin state, e.g. a sampler's loaded
+  // instrument). Loaded before activation, as hosts do when restoring a project.
+  if (!statePath.empty()) {
+    std::ifstream stateFile(statePath, std::ios::binary);
+    if (!stateFile) {
+      plugin = LoadedPlugin{};
+      printError("render: could not read state file " + statePath);
+      return 1;
+    }
+    std::vector<char> stateBytes((std::istreambuf_iterator<char>(stateFile)), std::istreambuf_iterator<char>());
+    if (stateBytes.empty()) {
+      plugin = LoadedPlugin{};
+      printError("render: state file is empty: " + statePath);
+      return 1;
+    }
+    Steinberg::MemoryStream stream(stateBytes.data(), static_cast<TSize>(stateBytes.size()));
+    const tresult compStateResult = plugin.component ? plugin.component->setState(&stream) : kNotImplemented;
+    stream.seek(0, IBStream::kIBSeekSet, nullptr);
+    const tresult ctrlStateResult = plugin.controller ? plugin.controller->setComponentState(&stream) : kNotImplemented;
+    if (compStateResult != kResultOk && ctrlStateResult != kResultOk) {
+      plugin = LoadedPlugin{};
+      printError("render: plugin rejected the state in " + statePath);
+      return 1;
+    }
+  }
+
   ProcessSetup setup {};
   setup.processMode = kOffline;
   setup.symbolicSampleSize = kSample32;
@@ -630,9 +703,7 @@ int cmdRender(const std::vector<std::string>& args) {
     printError("render: plugin rejected the processing setup");
     return 1;
   }
-  for (const auto& [id, value] : cliParams) {
-    if (plugin.controller) plugin.controller->setParamNormalized(static_cast<ParamID>(id), value);
-  }
+  for (const auto& [id, value] : cliParams) initialParams.emplace_back(id, value);
   for (const auto& [id, value] : initialParams) {
     if (plugin.controller) plugin.controller->setParamNormalized(static_cast<ParamID>(id), value);
   }
@@ -641,6 +712,26 @@ int cmdRender(const std::vector<std::string>& args) {
   if (outputBuses <= 0) {
     printError("render: plugin has no audio output bus");
     return 1;
+  }
+  // Tell the plugin which buses the host will actually feed. JUCE-based plugins
+  // (Dexed, TAL, most commercial VST3s) ignore audio written to output buses that
+  // were never activated via IComponent::activateBus — they default to inactive
+  // and copy silence back to the host. We feed events and collect audio outputs,
+  // but supply no input audio buffers, so audio inputs stay deactivated.
+  for (int32 i = 0; i < outputBuses; ++i) {
+    plugin.component->activateBus(kAudio, kOutput, i, true);
+  }
+  const int32 inputBuses = plugin.component->getBusCount(kAudio, kInput);
+  for (int32 i = 0; i < inputBuses; ++i) {
+    plugin.component->activateBus(kAudio, kInput, i, false);
+  }
+  const int32 eventInputBuses = plugin.component->getBusCount(kEvent, kInput);
+  for (int32 i = 0; i < eventInputBuses; ++i) {
+    plugin.component->activateBus(kEvent, kInput, i, true);
+  }
+  const int32 eventOutputBuses = plugin.component->getBusCount(kEvent, kOutput);
+  for (int32 i = 0; i < eventOutputBuses; ++i) {
+    plugin.component->activateBus(kEvent, kOutput, i, false);
   }
   BusInfo busInfo {};
   plugin.component->getBusInfo(kAudio, kOutput, 0, busInfo);
@@ -668,6 +759,17 @@ int cmdRender(const std::vector<std::string>& args) {
     const int32 frames = static_cast<int32>(std::min<int64_t>(blockSize, totalFrames - blockStart));
     EventList blockEvents(256);
     ParameterChanges blockParams(64);
+    if (blockStart == 0) {
+      // Deliver startup parameters through the process call as well. Split-component
+      // plugins (most JUCE VST3s) only apply parameters arriving in ProcessData;
+      // controller->setParamNormalized alone never reaches their DSP.
+      for (const auto& [id, value] : initialParams) {
+        int32 queueIndex = 0;
+        if (IParamValueQueue* queue = blockParams.addParameterData(static_cast<ParamID>(id), queueIndex)) {
+          queue->addPoint(0, value, queueIndex);
+        }
+      }
+    }
     while (eventCursor < events.size() && events[eventCursor].frame < blockStart + frames) {
       const HostEvent& source = events[eventCursor++];
       if (source.frame < blockStart) continue;
@@ -709,6 +811,7 @@ int cmdRender(const std::vector<std::string>& args) {
     outputBus.channelBuffers32 = pointers.data();
     outputBus.silenceFlags = 0;
 
+    ParameterChanges outputParams(64);
     ProcessData data {};
     data.processMode = kOffline;
     data.symbolicSampleSize = kSample32;
@@ -717,9 +820,12 @@ int cmdRender(const std::vector<std::string>& args) {
     data.inputs = nullptr;
     data.numOutputs = 1;
     data.outputs = &outputBus;
-    data.inputEvents = blockEvents.getEventCount() > 0 ? &blockEvents : nullptr;
-    data.inputParameterChanges = blockParams.getParameterCount() > 0 ? &blockParams : nullptr;
-    data.outputParameterChanges = nullptr;
+    // Always hand over (possibly empty) event and parameter-change lists, the way
+    // DAWs do. Some plugins (e.g. sfizz 1.2.x) skip ALL MIDI whenever either
+    // inputParameterChanges or inputEvents is null, even if only notes are sent.
+    data.inputEvents = &blockEvents;
+    data.inputParameterChanges = &blockParams;
+    data.outputParameterChanges = &outputParams;
     data.processContext = nullptr;
 
     const tresult result = plugin.processor->process(data);
@@ -733,6 +839,10 @@ int cmdRender(const std::vector<std::string>& args) {
 
   plugin.processor->setProcessing(false);
   plugin.component->setActive(false);
+  const std::string classNameRender = plugin.classInfo->name();
+  const std::string bundleRender = plugin.bundlePath;
+  plugin = LoadedPlugin{}; // destroy the plugin while stdout is still silenced
+  silence.reset();
 
   double peak = 0.0;
   double sumSquares = 0.0;
@@ -755,9 +865,9 @@ int cmdRender(const std::vector<std::string>& args) {
     return 1;
   }
 
-  const std::string className = plugin.classInfo->name();
+  const std::string& className = classNameRender;
   if (json) {
-    std::string out = "{\"ok\":true,\"plugin\":" + jsonString(className) + ",\"bundle\":" + jsonString(plugin.bundlePath) +
+    std::string out = "{\"ok\":true,\"plugin\":" + jsonString(className) + ",\"bundle\":" + jsonString(bundleRender) +
                       ",\"output\":" + jsonString(outPath) + ",\"sampleRate\":" + std::to_string(sampleRate) +
                       ",\"channels\":" + std::to_string(channels) + ",\"frames\":" + std::to_string(totalFrames) +
                       ",\"seconds\":" + instrum::json::number(static_cast<double>(totalFrames) / sampleRate) +

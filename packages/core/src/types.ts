@@ -118,6 +118,13 @@ export interface Vst3TrackTarget {
   class?: string;
   /** Parameter values keyed by parameter id ("0") or parameter title ("Brightness"); normalized 0..1. */
   params?: Record<string, number>;
+  /**
+   * Optional path to a raw VST3 component state file (the bytes a plugin's
+   * getState/setState exchange, e.g. saved by a host). Sample-based plugins use
+   * it to restore their loaded instrument. Relative paths resolve against the
+   * current working directory.
+   */
+  state?: string;
 }
 
 export interface Track {
