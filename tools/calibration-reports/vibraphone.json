@@ -1,0 +1,56 @@
+{
+  "instrument": "vibraphone",
+  "file": "packages/instruments/src/percussion/vibraphone.ts",
+  "changed": {
+    "hardness": {
+      "from": 0.34,
+      "to": 0
+    },
+    "sustain": {
+      "from": 0.71,
+      "to": 1
+    },
+    "overtone": {
+      "from": 0.5,
+      "to": 0.11
+    }
+  },
+  "fitLoss": {
+    "baseline": 6.5101,
+    "fitted": 6.0155,
+    "improvementPct": 7.6
+  },
+  "validationLoss": {
+    "baseline": 5.1489,
+    "fitted": 4.3524,
+    "improvementPct": 15.47
+  },
+  "validated": true,
+  "references": {
+    "pinned": 6,
+    "additional": 12,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://theremin.music.uiowa.edu/MIS.html",
+      "creator": "University of Iowa MIS (2014 Vibraphone)",
+      "license": "University of Iowa MIS sample library terms (free for research/non-commercial; see site)"
+    },
+    {
+      "url": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Vibraphone",
+      "creator": "Versilian Studios / VCSL contributors",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/vibraphone/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": [],
+    "tsc": "pass"
+  },
+  "notes": "Fit set (11 rows): 4 pinned Iowa (Gbs3/D4/Eb4/Db4) + 7 VCSL vibraphone rows (4 Hard Mallets as articulation 'hard', 3 Soft Mallets as 'soft'). Held-out set (7 rows): 2 pinned Iowa (C3, Eb5) + 5 disjoint VCSL rows. VCSL filenames are one octave below sounding pitch (verified by FFT) and were relabelled to sounding MIDI; VCSL is CC0. Fitted with calibrate.py over suggested keys hardness/sustain/overtone (3 passes); result hardness 0, sustain 1, overtone 0.11 -> loss 6.510 -> 6.015 (-7.6%). Held-out validation (same features/probe as calibrate.py, eval.py): 5.149 -> 4.352 (-15.5%); 6 of 7 held-out rows improved, only pinned low C3 got worse (5.37 -> 6.14). Sensitivity check: hardness 0.1 gives 7.2%/15.3%, overtone 0.2 gives 7.4%/15.5%, so the dominant gain is sustain (0.71 -> 1: +12.4% held-out even with hardness/overtone unchanged); hardness and overtone effects are small and the surface is flat. Caveats: (1) hardness landed on the lower bound 0 and sustain on the upper bound 1 (real bars ring longer than the model's max T60 ~8.4 s at C4), so sustain probably wants a wider mapping in code, which was not touched; (2) all pinned and VCSL recordings are effectively motor-off (no 5 Hz AM peak), so motorRate/tremoloDepth/width were deliberately NOT fitted: lowering tremoloDepth to 0 cut the metric further (fit 10.9% / hold 22.5%) but would turn the default 'natural' Motor On articulation into a copy of no-motor, and width=0 (fit 12.6% / hold 28.0%) would remove the instrument's stereo bar layers - both rejected as metric overfitting to motor-off references; (3) the model's 2nd partial (2*f0) is structurally stronger than in the recordings and likely drives hardness downward as a workaround; (4) only default values in the params array were edited.",
+  "validationDetail": "validation.json (per-row baseline/fitted losses), report1.json (calibrate.py output), blind1/ (RMS-matched A/B pairs + answer-key.json)"
+}

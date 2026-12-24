@@ -1,0 +1,24 @@
+{
+  "instrument": "fm-bass",
+  "file": "packages/instruments/src/electronic/fm-bass.ts",
+  "changed": {},
+  "fitLoss": { "baseline": 13.810551399814615, "fitted": 12.295724881474014, "improvementPct": 10.97 },
+  "validationLoss": { "baseline": 15.839006390919597, "fitted": 17.49034516205827, "improvementPct": -10.43 },
+  "validated": false,
+  "references": { "pinned": 4, "additional": 6, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/FM_doublebass2.mp3", "license": "Tone.js audio sample set (pinned)" },
+    { "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/FM_doublebass.mp3", "license": "Tone.js audio sample set (pinned)" },
+    { "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/FM_doublebass4.mp3", "license": "Tone.js audio sample set (pinned)" },
+    { "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/FM_doublebass3.mp3", "license": "Tone.js audio sample set (pinned)" },
+    { "url": "https://freesound.org/s/49797/", "license": "CC-BY" },
+    { "url": "https://freesound.org/s/13640/", "license": "CC-BY" },
+    { "url": "https://freesound.org/s/427516/", "license": "CC0" },
+    { "url": "https://freesound.org/s/573596/", "license": "CC0" },
+    { "url": "https://freesound.org/s/171708/", "license": "CC0" },
+    { "url": "https://freesound.org/s/445649/", "license": "CC-BY" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/fm-bass/blind_fit",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true },
+  "notes": "No change applied. Fit on 6 references (2 pinned fit + 4 additional FM bass one-shots), keys index/decay/tone: calibrate.py baseline 13.811 -> 12.296 (-10.97%), proposing index 0.66->0.70, decay 0.61->0.22, tone 0.34->0.00. Held-out validation on 4 references (2 pinned check rows + 2 additional) got worse: 15.839 -> 17.490 (+10.43% loss), so validation failed. A 4-key fit (index/decay/tone/drive) improved fit to 12.377 (-10.38%) but also failed held-out validation (15.839 -> 17.970, worse). Pinned-only fit (index=1, decay=0.32, tone=0.28) improved held-out slightly (15.839 -> 15.525) but worsened the expanded fit set (13.811 -> 14.404). Broad sweeps found only marginal, validation-sensitive tradeoffs (best ~3-4% overall with extreme index=0.9, decay=0.2, tone=0.05, drive=0.8 tuned on all rows, not a clean held-out result); evidence was not clearly better. Source file left untouched; check.mts on untouched defaults: deterministic true, gateInvariant true, finite true, outOfRange []. Note: added Freesound 13640 filename says C3 but measured fundamental is C2 (65 Hz), labeled note 36."
+}

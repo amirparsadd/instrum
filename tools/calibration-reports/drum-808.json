@@ -1,0 +1,60 @@
+{
+  "instrument": "drum-808",
+  "file": "packages/instruments/src/percussion/drum-808.ts",
+  "changed": {
+    "kickDecay": { "from": 0.34, "to": 0 },
+    "snareSnap": { "from": 0.55, "to": 0.16 },
+    "hatDecay": { "from": 0.45, "to": 0.06 },
+    "metallic": { "from": 0.7, "to": 0.31 },
+    "drive": { "from": 0.19, "to": 0 }
+  },
+  "fitLoss": {
+    "baseline": 8.66173648500026,
+    "fitted": 5.404315323732698,
+    "improvementPct": 37.61,
+    "scope": "pinned 808bd kick refs, fit split (7 rows), fit keys kickDecay+drive; saved in report_fit.json"
+  },
+  "validationLoss": {
+    "baseline": 11.793338416101673,
+    "fitted": 7.766947298916074,
+    "improvementPct": 34.14,
+    "scope": "held-out pinned 808bd kick refs (5 rows); reverse split (fit on those 5, validate on the 7) also agreed: fit 34.1%, validation 37.6%; saved in validation_check.json"
+  },
+  "additionalGroupCalibration": {
+    "snare": {
+      "fitKeys": ["snareSnap", "drive"],
+      "fit": { "baseline": 10.736, "fitted": 8.204, "improvementPct": 23.6, "n": 5 },
+      "validation": { "baseline": 10.208, "fitted": 7.853, "improvementPct": 23.1, "n": 3, "allRowsImproved": true }
+    },
+    "hats": {
+      "fitKeys": ["hatDecay", "metallic", "drive"],
+      "fit": { "baseline": 18.303, "fitted": 14.653, "improvementPct": 19.9, "n": 4 },
+      "validation": { "baseline": 16.662, "fitted": 12.774, "improvementPct": 23.3, "n": 4, "allRowsImproved": false, "note": "3 of 4 held-out rows improved; HC25 (short closed hat) was flat/slightly worse (9.75 -> 10.09)" }
+    }
+  },
+  "notChanged": {
+    "kickTune": "fit moved only to 0.98 for +0.35% fit / +0.28% validation; kept at 1.0 as marginal",
+    "tune": "tom fits pulled in opposite directions (low tom 0.85, high tom 1.23); skipped since tune is global",
+    "cowbell/rimshot/toms": "only single or 2/1-hit splits available after refs were used; diagnostics with final candidate showed cowbell +14.4%, clap +20.2%, low/high toms +3-5%, rimshot +0.4% (all single-file, not held-out)"
+  },
+  "validated": true,
+  "references": { "pinned": 12, "additional": 17, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/tidalcycles/Dirt-Samples/tree/c74fc80f8db8038f6a33648ffef5ac00a07ad402/808bd", "license": "not specified in repo (community sample set)" },
+    { "url": "https://github.com/tidalcycles/Dirt-Samples/tree/c74fc80f8db8038f6a33648ffef5ac00a07ad402/808sd", "license": "not specified in repo (community sample set)" },
+    { "url": "https://github.com/tidalcycles/Dirt-Samples/tree/c74fc80f8db8038f6a33648ffef5ac00a07ad402/808hc", "license": "not specified in repo (community sample set)" },
+    { "url": "https://github.com/tidalcycles/Dirt-Samples/tree/c74fc80f8db8038f6a33648ffef5ac00a07ad402/808oh", "license": "not specified in repo (community sample set)" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/drum-808/blind1",
+  "additionalBlindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/drum-808/blind_hats",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "heldMaxDiff": 0,
+    "outOfRange": [],
+    "defaults": { "tune": 1, "kickTune": 1, "kickDecay": 0, "snareSnap": 0.16, "hatDecay": 0.06, "metallic": 0.31, "drive": 0 },
+    "tscNoEmit": "passed (exit 0)"
+  },
+  "notes": "Pinned references are all TR-808 kick hits (Dirt-Samples 808bd at mixed decay/tune settings), so the primary calibration targeted kickDecay+drive and validated on a clean 7/5 held-out split and a reversed split. Additional isolated 808 hits (snare, closed/open hats) from the same sample set were calibrated in held-out groups to justify changing snareSnap, hatDecay and metallic; the timbre fit strongly preferred drive=0 across kick, snare and hats. Caveats: (1) the pinned kick set mixes several decay settings, so a single kickDecay=0 default is the best average compromise, not a match to every recording; (2) snareSnap also controls the clap (single CL.WAV diagnostic improved 20%), and metallic also controls the cowbell (single CB.WAV diagnostic improved 14%), but neither had a held-out multi-hit split; (3) one held-out closed hat (HC25) was marginally worse; (4) no synthesis-bug changes were made — only default values in drum-808.ts were edited; (5) only public Dirt-Samples hits were found for additional 808 material; no other reachable 808 sample library was located within the tooling budget."
+}

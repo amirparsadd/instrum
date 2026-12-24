@@ -1,0 +1,213 @@
+{
+ "instrument": "cello",
+ "file": "packages/instruments/src/strings/cello.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.34,
+   "to": 0.5
+  },
+  "rosin": {
+   "from": 0.32,
+   "to": 0.05
+  },
+  "vibratoDepth": {
+   "from": 24,
+   "to": 7
+  },
+  "growl": {
+   "from": 0.22,
+   "to": 0.57
+  }
+ },
+ "fitLoss": {
+  "baseline": 14.9493,
+  "fitted": 13.9023,
+  "improvementPct": 7.0
+ },
+ "validationLoss": {
+  "baseline": 14.0109,
+  "fitted": 12.736,
+  "improvementPct": 9.1
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 16,
+  "additionalDownloaded": 51,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulG.Eb3.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulC.C2.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulC.A3.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulC.D3.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulG.Db4.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulA.D5.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulC.F2.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulD.G4.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulC.Gb2.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Cello/Cello.arco.ff.sulG.F3.stereo.aif",
+   "license": "Iowa MIS free-use (see theremin.music.uiowa.edu/MIS.html)",
+   "creator": "University of Iowa Musical Instrument Samples (MIS 2014), Cello arco ff"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/A2_p_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/A3_p_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/A4_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/C1_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/C1_p_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/C3_mf_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/C4_mf_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/C5_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Eb1_mf_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Eb2_mf_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Eb3_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Eb4_mf_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Gb1_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Gb2_p_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Gb3_f_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/master/Samples/sus/Gb4_p_d.wav",
+   "license": "CC0-1.0",
+   "creator": "Karoryfer Samples & bigcat Instruments (Bigcat Cello, Kamila Borowiak)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/cello/blind_final",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "calibratorFit": {
+  "fit": [
+   "brightness",
+   "rosin",
+   "body",
+   "vibratoRate",
+   "vibratoDepth",
+   "growl"
+  ],
+  "baseline": 14.9493,
+  "loss": 13.8042,
+  "params": {
+   "brightness": 0.55,
+   "rosin": 0,
+   "body": 0.41,
+   "vibratoRate": 5.65,
+   "vibratoDepth": 6.5,
+   "growl": 0.57
+  },
+  "manifest": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/cello/manifest_fit6.json",
+  "report": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/cello/report_fit6.json"
+ },
+ "subsetLoss": {
+  "pinnedOnlyFit": {
+   "baseline": 11.4633,
+   "fitted": 11.1437,
+   "improvementPct": 2.79
+  },
+  "pinnedOnlyValidation": {
+   "baseline": 11.4935,
+   "fitted": 10.7376,
+   "improvementPct": 6.58
+  }
+ },
+ "notes": "Baseline is the pre-existing source defaults (0.34/0.32/0.8), which already came from the older tools/results.json pass (original 0.5/0.48/0.64). Fit set: 6 pinned Iowa MIS ff arco notes + 8 CC0 Karoryfer x bigcat solo-cello sustain notes spanning MIDI 36-84 and p/mf/f. Held-out validation: 4 pinned check notes + 8 different Karoryfer notes/dynamics. Full calibrate.py search over all 6 numeric controls found brightness 0.55, rosin 0, body 0.41, vibratoRate 5.65, vibratoDepth 6.5, growl 0.57 (fit -7.66%); a fine local coordinate search added only 0.05%. Sensitivity showed body (0.41 vs 0.8) and vibratoRate (5.65 vs 5.2) were negligible/negative on validation, so body=0.8 and vibratoRate=5.2 were left unchanged; rosin was kept at conservative 0.05 instead of boundary 0.0 (most of the rosin gain is already captured; fit 13.902 vs 13.804, val 12.736 vs 12.753). brightness 0.5, vibratoDepth 7, growl 0.57, rosin 0.05 give fit -7.00% and validation -9.10%, consistent in direction and positive on 11/12 validation rows. Most gain comes from close dry CC0 Karoryfer samples; the pinned Iowa ff subset improves less (fit -2.79%, validation -6.58%). Residual loss is dominated by envelope/attack and spectral-envelope mismatch not reachable via defaults. check.mts: deterministic, gateInvariant, finite, outOfRange []; tsc --noEmit passed. Only default values for the four changed params were edited."
+}

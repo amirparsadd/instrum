@@ -1,0 +1,55 @@
+{
+  "instrument": "accordion",
+  "file": "packages/instruments/src/keys/accordion.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.55,
+      "to": 0.7
+    },
+    "air": {
+      "from": 0.19,
+      "to": 0.04
+    }
+  },
+  "fitLoss": {
+    "baseline": 11.726,
+    "fitted": 10.541,
+    "improvementPct": 10.1
+  },
+  "validationLoss": {
+    "baseline": 13.501,
+    "fitted": 12.198,
+    "improvementPct": 9.6
+  },
+  "validationLossMusetteArticulation": {
+    "baseline": 12.413,
+    "fitted": 11.074,
+    "improvementPct": 10.8
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 12,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/freepats/button-accordion-HN",
+      "license": "CC0-1.0",
+      "creator": "FreePats / Jeff Stauffer, michael02022"
+    },
+    {
+      "url": "https://freesound.org/people/hammondman/packs/18842/",
+      "license": "CC0-1.0",
+      "creator": "hammondman"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/accordion/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "gateInvariant_outOfRange": []
+  },
+  "notes": "Fit on 12 clean isolated notes (FreePats Button Accordion HN pinned fit rows + 6 CC0 piano-accordion notes from hammondman/Freesound), validated on 10 held-out recordings (4 pinned check rows + 6 hammondman notes) and on both natural and musette articulations. Selftest checked via cal-style probe features. Fit keys [brightness, air] chosen from catalog suggestions; air 0.19->0.04 is the main physical correction: default spectral flatness was ~15% vs ~2-5% in real recordings, so bellows noise was far too strong; brightness 0.55->0.70 improves harmonic balance and every held-out row improved. Attack 0.065 was also found by the 3-param search but validation showed no gain (held-out natural 12.204 vs 12.192 for skipping it), so attack was left at 0.1 per conservative rule. A 7-param fit (16% fit gain) was not adopted because extra parameters risk overfitting 12 references. Additional recordings are lossy HQ MP3 Freesound previews (CC0), converted to 32 kHz mono WAV; check.mts and tsc passed. No synthesis bug found; only the two parameter defaults were changed."
+}

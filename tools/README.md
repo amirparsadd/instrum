@@ -50,6 +50,10 @@ The manifest records estimated MIDI pitches, approximate dynamics, the original 
 Validation influenced selection. It is not an independent listening test. Different takes may share pitches and recording conditions. The snare recordings cover only one part of the kit, the ensemble uses violins, and the banjo and kalimba use related ganjo and mbira sounds. The benchmark does not assess long releases, phrasing, room sound or every articulation.
 
 
+### Per-instrument default calibration (latest pass)
+
+`tools/calibration-reports/` records a later per-instrument pass over all 74 instruments: pinned references plus additional real recordings, a three-to-five-control fit, held-out validation, and defaults applied only when validation confirmed the gain (67 instruments changed, 7 left untouched). See [calibration-reports/SUMMARY.md](calibration-reports/SUMMARY.md) for the table and caveats.
+
 ### Additional sources and limitations
 
 The second pass covers 33 instruments and 360 excerpts. Each Freesound entry includes its creator and sound page in `source`. Multiple guzheng attacks from the same file stay on the same side of the split. Some sources are compressed previews, effects or excerpts of performances. The pitch of a changing sound such as a vocoder voice or theremin glide is approximate. Kick, tabla and taiko results cover a limited set of strokes.

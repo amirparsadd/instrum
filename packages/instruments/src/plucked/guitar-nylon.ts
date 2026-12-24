@@ -10,9 +10,11 @@ export const guitarNylon = defineInstrument({
   tags: ['nylon', 'classical', 'fingerstyle', 'flamenco'],
   params: guitarAcoustic.params?.map((param) => {
     switch (param.key) {
-      case 'brightness': return { ...param, default: 0.46 };
-      case 'body': return { ...param, default: 0.71 };
-      case 'damping': return { ...param, default: 0.58 };
+      case 'brightness': return { ...param, default: 0.07 };
+      case 'sustain': return { ...param, default: 0.34 };
+      case 'body': return { ...param, default: 0.75 };
+      case 'pickNoise': return { ...param, default: 0.16 };
+      case 'damping': return { ...param, default: 0.97 };
       default: return param;
     }
   }),

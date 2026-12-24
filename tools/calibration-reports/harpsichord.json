@@ -1,0 +1,164 @@
+{
+ "instrument": "harpsichord",
+ "file": "packages/instruments/src/keys/harpsichord.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.62,
+   "to": 0.97
+  },
+  "decay": {
+   "from": 0.5,
+   "to": 0.94
+  },
+  "body": {
+   "from": 0.55,
+   "to": 0.94
+  }
+ },
+ "fitLoss": {
+  "baseline": 10.32,
+  "fitted": 8.4586,
+  "improvementPct": 18.04
+ },
+ "validationLoss": {
+  "baseline": 10.4874,
+  "fitted": 8.1968,
+  "improvementPct": 21.84
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 13,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C3_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_D3_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_F%234_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_G%230_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_F%231_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_E2_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C2_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C4_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Italian/Sustains/stop1/Harpsichord_stop1_E2_1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Italian/Sustains/stop1/Harpsichord_stop1_C%234_1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/Low/HarpsiRH_Low_Far_G%231_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/Low/HarpsiRH_Low_Far_D4_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/High/HarpsiRH_High_Far_D5_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Unk/Sustains/Harpsi4_Sus_Main_C3_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C1_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_C2_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_F%233_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20French/Sustains/Harpsi2_Normal_A%233_rr1_Main.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F%232_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_D4_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F%234_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Italian/Sustains/stop1/Harpsichord_stop1_C%232_1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Italian/Sustains/stop1/Harpsichord_stop1_G%233_1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Italian/Sustains/stop1/Harpsichord_stop1_E4_1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/Low/HarpsiRH_Low_Far_G%233_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/High/HarpsiRH_High_Far_F%233_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Flemish/Sustains/High/HarpsiRH_High_Far_C%234_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Unk/Sustains/Harpsi4_Sus_Main_C1_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Unk/Sustains/Harpsi4_Sus_Main_F%233_rr1.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Harpsichord%2C%20Unk/Sustains/Harpsi4_Sus_Main_C5_rr1.wav",
+   "license": "CC0 1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/harpsichord/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit set: 6 pinned VCSL French-harpsichord fit notes + 8 additional VCSL recordings from five different harpsichords (French Harpsi2, English Zuckermann kit, Italian stop1, Flemish Low/High, Unk Harpsi4), 14 rows total. Held-out validation: 4 pinned check notes + 12 additional VCSL notes from the non-French harpsichords, 16 rows, all 16 improved. calibrate.py with suggested fit keys [brightness,quill,decay] gave 10.320->8.693 (15.8%) with brightness 0.97/quill 0.76/decay 0.89; extending fit to body/buzz/width and refining one-at-a-time gave final brightness 0.97, decay 0.94, body 0.94 (fit 18.0%, held-out 21.8%). quill (insensitive: 0.31-0.76 identical loss within 0.001), buzz (0.26 vs 0.30 ~0.1%) and width (mono probe, not identifiable) were left unchanged. blind1 pairs were generated from the 3-key calibrate run (brightness 0.97, quill 0.76, decay 0.89), not the final rounded defaults. Caveat: the VCSL reference files are truncated to 2.43 s (700 kB range download), so 'decay' is fitted only on the first ~2.4 s of each note and the optimiser pushed brightness/decay/body toward the top of their range; values were kept at the fitted 0.94-0.97 rather than clipped to 1.0. renderHarpsichord's internal ctx.p() fallback constants (0.62/0.5/0.45/0.3/0.55/0.5) were intentionally left untouched (not part of the params array; they are only used if a key is absent). check.mts: deterministic/gateInvariant/finite true, outOfRange [], tsc --noEmit clean."
+}

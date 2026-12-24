@@ -1,0 +1,27 @@
+{
+  "instrument": "tabla",
+  "file": "packages/instruments/src/percussion/tabla.ts",
+  "changed": {
+    "ring": { "from": 1, "to": 1.47 },
+    "brightness": { "from": 0.5, "to": 0.61 },
+    "resonance": { "from": 0.55, "to": 0.86 }
+  },
+  "fitLoss": {
+    "baseline": 8.666480066439863,
+    "fitted": 7.3434106282112,
+    "improvementPct": 15.27
+  },
+  "validationLoss": {
+    "baseline": 7.740141169185342,
+    "fitted": 6.937984196732414,
+    "improvementPct": 10.36
+  },
+  "validated": true,
+  "references": { "pinned": 10, "additional": 8, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/tidalcycles/Dirt-Samples/tree/c74fc80f8db8038f6a33648ffef5ac00a07ad402/tabla", "license": "No explicit license published in the repository; pinned references and 8 additional bayan/lower/tun/D# hit samples come from this Dirt-Samples tabla folder." }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/tabla/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Calibrated against real Dirt-Samples tabla recordings: 10 pinned dayan hits relabelled by measured pitch (F4 ~348 Hz -> note 65, D#5 ~623 Hz -> note 75) plus 8 additional bayan ge/tun/D# recordings from the same repo. Fit split: 3 dayan ringing, 1 dry dayan, 3 bayan ge, 1 bayan tun glide; held-out validation: 3 dayan ringing, 2 dry dayan, 2 bayan ge, 1 bayan tun glide, 1 dayan D#5. Calibrator suggested handNoise 0.49 and bayanBend 0.65; handNoise and bayanBend were left unchanged as changes were marginal/unchanged. Combined 17-row loss dropped 8.176 -> 7.142 (12.6%), with 13/17 rows improving; two dayan rows (refs/00 and 07) got worse. Caveat: the model's dayan partials are harmonic (1,2,3...) while real dayan shows inharmonic overtones (~348, 625, 925 Hz), and bayan fundamental is fixed near 92 Hz vs real ~74 Hz; these are synthesis structure limits, not parameter issues. pnpm tsc --noEmit exited 0."
+}

@@ -1,0 +1,168 @@
+{
+ "instrument": "clavinet",
+ "file": "packages/instruments/src/keys/clavinet.ts",
+ "changed": {
+  "decay": {
+   "from": 0.61,
+   "to": 1
+  },
+  "damping": {
+   "from": 0.29,
+   "to": 0
+  },
+  "tone": {
+   "from": 0.6,
+   "to": 0.21
+  }
+ },
+ "fitLoss": {
+  "baseline": 18.854864,
+  "fitted": 15.904482,
+  "improvementPct": 15.65
+ },
+ "validationLoss": {
+  "baseline": 16.50278,
+  "fitted": 13.529141,
+  "improvementPct": 18.02
+ },
+ "validated": true,
+ "references": {
+  "pinned": 16,
+  "additional": 15,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/G3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/A3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/C4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/D4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/E4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/G4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/A4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/C5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/D5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/clavinet-mp3/E5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/F3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/B3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/F4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/B4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/F5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/clavinet-mp3/G5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/A2.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/C3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/D3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/F3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/G3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/A3.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/C4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/D4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/E4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/G4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/A4.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/C5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/D5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/F5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/MusyngKite/clavinet-mp3/A5.mp3",
+   "license": "MIT repo scripts; soundfont sample license per upstream soundfont"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/clavinet/blind_pairs",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit on 10 pinned FatBoy clavinet notes; validated on 6 pinned FluidR3 notes plus 15 additional MusyngKite clavinet notes (all held out). Improvement held on both held-out sets separately: FluidR3 16.757->14.179 (15.4%), MusyngKite 16.401->13.269 (19.1%). Fitted optima sit at boundaries for decay (1.0) and damping (0); interior neighbours remain clearly better than baseline but weaker (e.g. decay .95/damping .05/tone .25: fit -13.4%, val -15.6%). Validation used a private eval-only copy of tools/calibrate.py (eval.py) passing explicit params; all rows velocity 0.7 from pinned soundfont references. Sources are SoundFont clavinet samples, not recordings of the physical Hohner D6 with varied dynamics."
+}

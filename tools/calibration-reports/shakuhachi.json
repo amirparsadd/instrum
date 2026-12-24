@@ -1,0 +1,88 @@
+{
+ "instrument": "shakuhachi",
+ "file": "packages/instruments/src/woodwinds/shakuhachi.ts",
+ "changed": {
+  "breath": {
+   "from": 0.39,
+   "to": 0.04
+  },
+  "brightness": {
+   "from": 0.32,
+   "to": 0.21
+  },
+  "resonance": {
+   "from": 0.39,
+   "to": 0
+  }
+ },
+ "fitLoss": {
+  "baseline": 12.716,
+  "fitted": 9.271,
+  "improvementPct": 27.1,
+  "manifest": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/shakuhachi/manifest_fit_all.json",
+  "report": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/shakuhachi/report_fit_all.json",
+  "rows": 12,
+  "note": "10 pinned FatBoy samples + 2 real recordings (Luftrum C4, Bb3); fit keys breath/brightness/resonance"
+ },
+ "validationLoss": {
+  "baseline": 14.414,
+  "fitted": 9.8,
+  "improvementPct": 32.0,
+  "manifest": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/shakuhachi/manifest_val_all.json",
+  "rows": 8,
+  "note": "6 pinned FluidR3 samples + 2 real recordings (Luftrum B4, Freesound synthtodd A5); all 8 rows improve"
+ },
+ "validationHeldOutReal": {
+  "baseline": 11.825,
+  "fitted": 8.263,
+  "improvementPct": 30.1
+ },
+ "validationHeldOutPinned": {
+  "baseline": 15.277,
+  "fitted": 10.313,
+  "improvementPct": 32.5
+ },
+ "validated": true,
+ "references": {
+  "pinned": 16,
+  "additional": 4,
+  "additionalRecordings": 3,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://luftrum.com/wp/wp-content/uploads/2025/02/Wind-Voices-Free-Samples.zip",
+   "license": "Royalty-free free-sample-pack license (Luftrum License Agreement for Free Samples)",
+   "creator": "Luftrum (Wind Voices free sample pack) - \"Shakuhachi Spirit 2 C4.wav\"",
+   "file": "refs/r_spirit_c4.wav"
+  },
+  {
+   "url": "https://luftrum.com/wp/wp-content/uploads/2025/02/Wind-Voices-Free-Samples.zip",
+   "license": "Royalty-free free-sample-pack license (Luftrum License Agreement for Free Samples)",
+   "creator": "Luftrum (Wind Voices free sample pack) - \"Shakuhachi Windborne 5 A#3.wav\"",
+   "file": "refs/r_wind_bb3.wav"
+  },
+  {
+   "url": "https://luftrum.com/wp/wp-content/uploads/2025/02/Wind-Voices-Free-Samples.zip",
+   "license": "Royalty-free free-sample-pack license (Luftrum License Agreement for Free Samples)",
+   "creator": "Luftrum (Wind Voices free sample pack) - \"Shakuhachi Windborne 5 A#3.wav\"",
+   "file": "refs/r_wind_b4.wav"
+  },
+  {
+   "url": "https://cdn.freesound.org/previews/588/588270_9578513-hq.mp3",
+   "license": "CC0-1.0",
+   "creator": "synthtodd (Freesound 588270, \"Shakuhachi for SBR.wav\", performed on a 1.8 bamboo shakuhachi)",
+   "file": "refs/r_fs_a5.wav"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/shakuhachi/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": [],
+  "peak": 0.4143,
+  "typecheck": "pnpm exec tsc --noEmit -p tsconfig.json -> exit 0"
+ },
+ "notes": "Calibrated on the 10 pinned FatBoy shakuhachi samples plus two isolated real shakuhachi notes (Luftrum Wind Voices free pack: Spirit 2 C4 and the Bb3 note of Windborne 5); held out the 6 pinned FluidR3 samples plus two real notes (Luftrum Windborne first note ~B4, Freesound 588270 sustained ~A5). calibrate.py converged to breath=0.04, brightness=0.21, resonance=0, dropping loss 27.1% on the fit set and 32.0% on the held-out set (30.1% on the held-out real recordings alone, 32.5% on the held-out pinned samples alone); every fit and validation row improved. Caveats: pinned references are GM soundfont samples (synthetic, not real recordings); real recordings are few (3 recordings, 4 excerpts) and two have approximate note labels (-35c, +39c) and room ambience. breath=0.04 and resonance=0 sit on the lower search bound (the target samples are much more tonal than the default render: model spectral flatness at C4 was ~0.32 at default breath 0.39 vs ~0.05 in the real/Luftrum and soundfont targets, ~0.10 at breath 0.04), so the fit is strongly driven by reducing excess air noise; brightness and resonance are less constrained (real-only fit preferred brightness 0; held-out rows slightly prefer resonance ~0.2-0.4), but the joint optimum still validates. Residual timbre mismatch not addressable by these 3 params: the model's 3rd harmonic (~-17 dB) is much stronger than in the real targets (~-29 dB for C4, -8 dB for Bb3), and the real Freesound note's +39c tuning and the Luftrum C4's slow >1 s swell cannot be matched by the fixed pitch/attack model. No synthesis code was changed."
+}

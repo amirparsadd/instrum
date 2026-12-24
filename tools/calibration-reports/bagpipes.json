@@ -1,0 +1,120 @@
+{
+ "instrument": "bagpipes",
+ "file": "packages/instruments/src/woodwinds/bagpipes.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.34,
+   "to": 0.73
+  },
+  "blow": {
+   "from": 0.39,
+   "to": 0
+  }
+ },
+ "fitLoss": {
+  "baseline": 14.596,
+  "fitted": 12.727,
+  "improvementPct": 12.8
+ },
+ "validationLoss": {
+  "baseline": 14.206,
+  "fitted": 12.285,
+  "improvementPct": 13.5
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 6,
+  "listedInSourcesJson": true,
+  "split": "fit: 7 pinned fit rows; held-out validation: 3 pinned check rows + 6 additional FreePats main-branch takes not in pinned set"
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/D5_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/A%234_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/B4_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/F%235_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/G4_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/C%235_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/F5_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/A4_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/G5_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/A4_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/C5_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/D5_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/E5_32.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/F%235_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/F4_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/main/samples/G4_31.flac",
+   "license": "CC0-1.0",
+   "creator": "Gilles Sadowski / FreePats"
+  }
+ ],
+ "blindPairsDir": "./blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true
+ },
+ "notes": "Refs are dry mono chanter-only recordings (no drones). calibrate.py on pinned fit split fitted brightness 0.73, blow 0, chanter 1 (fit loss 14.596->12.671, 13.2%). chanter 0.91->1 was only ~0.4% loss gain on chanter-only refs and is confounded by absent drones, so chanter was left at 0.91. Applied brightness 0.34->0.73 and blow 0.39->0 (min of range/step grid). blow=0 removes the modelled breath noise and lowers reed drive; loss decreased monotonically as blow fell (0.2: 13.58, 0.1: 13.11, 0.05: 12.82, 0: 12.49 on all 10 pinned), so 0 is a real boundary optimum for these dry close-mic samples, but it may sound less airy on drones/marches than a small positive value. Held-out validation (check split 14.29->12.21, 14.5%; additional 6 takes 14.15->12.31, 13.1%) confirms the fit. Note pinned files truncated to 700KB still decoded fully except harmless trailing FLAC frame warnings."
+}

@@ -1,0 +1,26 @@
+{
+  "instrument": "tubular-bells",
+  "file": "packages/instruments/src/percussion/tubular-bells.ts",
+  "changed": {
+    "brightness": { "from": 0.55, "to": 0.94 },
+    "decay": { "from": 0.55, "to": 1.0 },
+    "inharmonic": { "from": 0.5, "to": 0.79 },
+    "strike": { "from": 0.45, "to": 0.06 }
+  },
+  "unchanged": { "beating": 0.5, "width": 0.55 },
+  "fitLoss": { "baseline": 8.2314, "fitted": 7.0334, "improvementPct": 14.55 },
+  "validationLoss": { "baseline": 8.6451, "fitted": 7.089, "improvementPct": 18.0 },
+  "validated": true,
+  "fitRows": 14,
+  "validationRows": 17,
+  "references": { "pinned": 4, "additional": 27, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/sgossner/VSCO-2-CE", "license": "CC0", "note": "4 pinned Percussion/TB_hit_* files (G4 v4, C4 v4, C5 v4, F5 v3)" },
+    { "url": "https://github.com/sgossner/VCSL", "license": "CC0", "note": "Tubular Bells 1 (18 chimes_* notes, f/ff/fff/p/pp) and Tubular Bells 2 (9 additional TB_hit_* notes)" }
+  ],
+  "manifests": { "fit": "manifest.json", "validation": "heldout.json" },
+  "reports": { "initialCalibrate": "report1.json", "final": "report_final.json" },
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/tubular-bells/blind_final",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [], "tscNoEmit": "pass" },
+  "notes": "calibrate.py (fit keys brightness/strike/decay, 14 rows) found brightness 0.86, strike 0.10, decay 0.94 (fit -10.7%, held-out -14.2%). A second calibration including inharmonic pushed to brightness 0.94, strike 0.06, decay 0.94, inharmonic 0.79 (fit -14.0%, held-out -16.9%); local refinement raised decay to 1.0 (fit -14.55%, held-out -18.00%). All four changes help jointly and each is consistent on held-out rows from both libraries. Additional references: VCSL Tubular Bells 1 (independent sample set, filename labels are one octave below sounding pitch, corrected by FFT verification) and VCSL Tubular Bells 2 (= VSCO-2-CE TB_hit set, extra notes/dynamics). Caveats: calibrate.py/probe run against the pre-existing dist build, so validation was done by passing the candidate params explicitly via probe.mjs (source defaults now set to those values; packages were not rebuilt per brief). decay=1.0 is at the upper bound, indicating real chimes ring longer than the model's maximum t60 (~10 s at C4) - a model ceiling, not a tuning error. inharmonic alone is neutral (-0.3% held-out), its gain comes from interaction with brightness/decay. width and beating were not changed: width 0.55->0.2 was fitted only by the mono downmix (not a credible stereo-width measurement) and beating only marginally helped (~0.3%). Recordings are trimmed to 4 s and durationSec 2.5; the model's 0.5 s release fade at the gate is a systematic mismatch vs the long real tails. Blind A/B pairs for the final params are in blind_final/ (initial calibrate pairs in blind1/)."
+}

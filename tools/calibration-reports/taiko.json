@@ -1,0 +1,23 @@
+{
+  "instrument": "taiko",
+  "file": "packages/instruments/src/percussion/taiko.ts",
+  "changed": {
+    "pitch": { "from": 1.0, "to": 0.85 },
+    "skinBright": { "from": 0.66, "to": 0.91 },
+    "resonance": { "from": 0.76, "to": 0.86 }
+  },
+  "fitLoss": { "baseline": 8.3386, "fitted": 5.5198, "improvementPct": 33.8 },
+  "validationLoss": { "baseline": 8.2557, "fitted": 5.3743, "improvementPct": 34.9 },
+  "extendedValidationLoss": { "baseline": 10.361, "fitted": 7.368, "improvementPct": 28.9 },
+  "validated": true,
+  "references": { "pinned": 12, "additional": 6, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/floe-audio/Taiko-Drums", "creator": "S. Christian Collins (SCC Taiko Drums v1.0), packaged by Floe Audio", "license": "CC BY-SA 4.0", "note": "12 pinned references (7 fit, 5 held-out check)" },
+    { "url": "https://freesound.org/s/584131/", "creator": "tarane468", "license": "CC BY 4.0", "note": "Taikodrum (41 hz).wav, one large low hit" },
+    { "url": "https://freesound.org/s/95624/", "creator": "whatsanickname4u", "license": "CC BY 3.0", "note": "taiko1.aif, 4 individual Nagado taiko hits split from multi-hit recording" },
+    { "url": "https://freesound.org/s/441646/", "creator": "xtrgamr", "license": "CC BY 4.0", "note": "TAIKOENS.wav, single bright ensemble hit, held-out validation only" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/taiko/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Fitted on the 7 pinned split=fit rows (calibrate.py, keys pitch/skinBright/decay/resonance after adding pitch to the catalog's suggested keys); pitch 1.0->0.85 was the dominant improvement (real recordings' fundamentals sit around 47-66 Hz vs the model's 68 Hz default), skinBright 0.66->0.91 and resonance 0.76->0.86 were secondary; decay stayed at 1.21, stickAttack/dynamics untouched. Held-out validation: 5 pinned split=check rows dropped 8.256->5.374 (34.9%); adding the untouched freesound #441646 row (6 unseen refs) 10.361->7.368 (28.9%). The 5 additional freesound rows (#95624 x4, #584131) were not used in this fit and also improved 15.04->13.22 (12.1%), so the change generalizes beyond the single pinned library, though those brighter/short Nagado hits would prefer an even higher skinBright and shorter decay. Caveats: all 12 pinned refs come from one library (SCC Taiko Drums, dark low long hits); the loss is the calibrate.py spectral/envelope feature distance (includes a pitch-spread term the model cannot match); additional freesound files were analyzed from 128 kbps mp3 previews; blind1 contains only the 7 fit rows. check.mts (deterministic:true, gateInvariant:true, finite:true, outOfRange:[]) and tsc --noEmit both pass; dist was not rebuilt."
+}

@@ -680,7 +680,7 @@ export const drumKit = defineInstrument({
       label: 'Snare Wires & Tone',
       min: 0,
       max: 1,
-      default: 0.39,
+      default: 0,
       step: 0.01,
       description: 'Balance of snare-wire sizzle and shell body; higher is brighter and more wired',
     },

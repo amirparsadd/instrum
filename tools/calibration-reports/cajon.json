@@ -1,0 +1,93 @@
+{
+  "instrument": "cajon",
+  "file": "packages/instruments/src/percussion/cajon.ts",
+  "changed": {
+    "pitch": {
+      "from": 1.0,
+      "to": 1.12
+    },
+    "snare": {
+      "from": 0.44,
+      "to": 0.34
+    },
+    "decay": {
+      "from": 0.81,
+      "to": 0.69
+    }
+  },
+  "unchanged": {
+    "body": 0.39
+  },
+  "fitLoss": {
+    "baseline": 6.46221,
+    "fitted": 4.81013,
+    "improvementPct": 25.57
+  },
+  "validationLoss": {
+    "baseline": 6.38802,
+    "fitted": 4.81764,
+    "improvementPct": 24.58,
+    "split": {
+      "pinnedCheck4": {
+        "baseline": 5.31525,
+        "fitted": 4.15792,
+        "improvementPct": 21.77
+      },
+      "vcslHeldoutRR2_9": {
+        "baseline": 6.8649,
+        "fitted": 5.11084,
+        "improvementPct": 25.55
+      }
+    }
+  },
+  "robustBenchmarkMetric": {
+    "description": "800 ms 30-band spectral + envelope distance (tools/benchmark.py measure/distance)",
+    "pinnedFit6": {
+      "baseline": 9.1233,
+      "fitted": 8.6814,
+      "improvementPct": 4.84
+    },
+    "pinnedCheck4": {
+      "baseline": 9.5362,
+      "fitted": 9.3881,
+      "improvementPct": 1.55
+    },
+    "vcslHeldoutRR2_9": {
+      "baseline": 4.0607,
+      "fitted": 3.9567,
+      "improvementPct": 2.56
+    }
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 18,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/freepats/world-percussion/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/CajonFlamenco/218.flac",
+      "license": "CC0",
+      "note": "FreePats CajonFlamenco (pinned)"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/world-percussion/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/CajonFlamenco/214.flac",
+      "license": "CC0",
+      "note": "FreePats CajonFlamenco (pinned)"
+    },
+    {
+      "url": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Cajon",
+      "license": "CC0 1.0",
+      "note": "18 WAV hits, hit1 mapped to slap, hit2/hit3 to bass; see sources.json"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/cajon/blind_comb",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": false,
+    "finite": true,
+    "outOfRange": [],
+    "note": "check.mts reports gateInvariant:false / heldMaxDiff:null because the rendered bass note at 16 kHz is shorter (6329 samples) than the harness 7520-sample comparison window; the untouched defaults show the same behavior (pre-existing harness/buffer-length artifact). Direct render comparison over the actual buffers gives diff 0 for gate 0.5 vs 0.9 for all 5 articulations, old and new defaults. tsc --noEmit passes."
+  },
+  "notes": "Combined fit set = 6 pinned fit rows + 9 VCSL round-robin-1 rows; held-out validation = 4 pinned check rows + 9 VCSL round-robin-2 rows. Each corpus alone disagreed on snare/body (pinned wanted low body/higher snare, VCSL wanted higher body/low snare); combined fit kept body at default 0.39 and shifted pitch 1.0->1.12 (box fundamental 73->81.8 Hz, matching real cajon bass ~80-86 Hz), snare 0.44->0.34, decay 0.81->0.69. Gains are concentrated in bass strokes; slap rows are roughly neutral. calibrate.py has discontinuous pitch-spread feature transitions on percussive slap rows, so a smooth benchmark-style metric was also checked: improvement is smaller but positive on every split (1.5-4.8%). Check.mts gateInvariant caveat documented above; untouched instrument also fails that harness check for the same buffer-length reason."
+}

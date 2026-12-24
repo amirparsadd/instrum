@@ -1,0 +1,49 @@
+{
+  "instrument": "drum-kit",
+  "file": "packages/instruments/src/percussion/drum-kit.ts",
+  "changed": {
+    "snareTone": {
+      "from": 0.39,
+      "to": 0
+    }
+  },
+  "fitLoss": {
+    "baseline": 8.743,
+    "fitted": 7.3053,
+    "improvementPct": 16.4
+  },
+  "validationLoss": {
+    "baseline": 12.8038,
+    "fitted": 11.9442,
+    "improvementPct": 6.7
+  },
+  "extraValidationLoss": {
+    "baseline": 10.612,
+    "fitted": 8.7573,
+    "improvementPct": 17.5
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 4,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Snare2-HitSN_v7_rr2_Sum.wav",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Snare2-taps_v1_rr1_Sum.wav",
+      "license": "CC0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/drum-kit/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "All 10 pinned references plus 4 additional VSCO-2-CE snare hits (HitNS, taps) calibrated. Fit moved snareTone 0.39 -> 0 (punch unchanged 0.55); loss fell 16.4% on fit, 6.7% on 4 held-out pinned hits and 17.5% on 4 extra held-out snare hits. Improvement is monotonic as snareTone decreases on all three splits, so the fitted boundary value 0 is applied (within [0,1], step 0.01). References only cover snare; kick/tom/cymbal defaults were not independently calibrated. check.mts passed (deterministic, gateInvariant, finite, outOfRange []) and tsc --noEmit passed."
+}

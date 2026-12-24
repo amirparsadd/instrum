@@ -1,0 +1,106 @@
+{
+  "instrument": "voice-pad",
+  "file": "packages/instruments/src/voice/voice-pad.ts",
+  "changed": {
+    "breath": {
+      "from": 0.29,
+      "to": 0.19
+    },
+    "vibratoDepth": {
+      "from": 16,
+      "to": 28.5
+    },
+    "brightness": {
+      "from": 0.34,
+      "to": 0.09
+    },
+    "warmth": {
+      "from": 0.76,
+      "to": 0.51
+    }
+  },
+  "fitLoss": {
+    "baseline": 16.884,
+    "fitted": 15.7127,
+    "improvementPct": 6.94
+  },
+  "validationLoss": {
+    "baseline": 11.4406,
+    "fitted": 10.2664,
+    "improvementPct": 10.26,
+    "rows": 9,
+    "pinnedCheck": {
+      "baseline": 9.6251,
+      "fitted": 8.8454,
+      "improvementPct": 8.1,
+      "rows": 6
+    },
+    "allHeldOut15": {
+      "baseline": 10.7144,
+      "fitted": 9.698,
+      "improvementPct": 9.49
+    }
+  },
+  "fitKeys": [
+    "breath",
+    "brightness",
+    "warmth",
+    "vibratoDepth"
+  ],
+  "fitManifest": "manifest_real_fit_v.json",
+  "validationManifest": "manifest_real_val.json",
+  "validated": true,
+  "references": {
+    "pinned": 16,
+    "additional": 7,
+    "additionalClips": 16,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://freesound.org/people/ShangusBurger/sounds/763910/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/ShangusBurger/sounds/763894/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/TheEndOfACycle/sounds/663189/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/ShangusBurger/sounds/763914/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/owstu/sounds/628817/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/bevibeldesign/sounds/315942/",
+      "license": "CC0"
+    },
+    {
+      "url": "https://freesound.org/people/mooncubedesign/sounds/442571/",
+      "license": "CC0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/voice-pad/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": [],
+    "defaults": {
+      "breath": 0.19,
+      "vibratoRate": 4.8,
+      "vibratoDepth": 28.5,
+      "brightness": 0.09,
+      "warmth": 0.51,
+      "glide": 0.4
+    },
+    "tsc": "passed"
+  },
+  "notes": "Pinned refs are MIDI-soundfont choir pads (FatBoy/FluidR3 pad_4_choir), not solo voice, so the fit set was 3 real sustained solo-vowel recordings (F3 ahh, F3 ooh, Bb3 ah) from Freesound CC0. Fit keys breath/brightness/warmth alone plateaued at boundary breath=0.04/brightness=0 on a combined pinned+real manifest; fitting on the real solo recordings alone gave interior values, and adding vibratoDepth captured the real voices' pitch modulation. Held-out validation used 9 clips from other recordings/vowels/registers (uh F3, female G4/D4, vibrato G5, A-major scale notes) and the 6 pinned FluidR3 check rows; both improved (10.3% and 8.1%). Caveats: Freesound previews are lossy MP3; velocity assumed ~0.6-0.7 (no dynamics metadata); pitch labels rounded to nearest semitone (notes were 15-40 cents sharp); vibratoDepth 16->28.5 cents is an audible change resting mainly on pitch-spread matching in vibrato voices; fit set is small (3 clips, low/mid male range). Matching clean sustained vowel spectra reduces breathiness/brightness relative to the 'intimate breathy' voicing, which may be audible on the default ah pad."
+}

@@ -1,0 +1,163 @@
+{
+  "instrument": "saxophone",
+  "file": "packages/instruments/src/woodwinds/saxophone.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.39,
+      "to": 0.29
+    },
+    "breath": {
+      "from": 0.19,
+      "to": 0
+    },
+    "body": {
+      "from": 0.65,
+      "to": 0.26
+    },
+    "attackBite": {
+      "from": 0.45,
+      "to": 0.06
+    },
+    "attack": {
+      "from": 0.03,
+      "to": 0.07
+    }
+  },
+  "fitLoss": {
+    "baseline": 9.9113,
+    "fitted": 8.424,
+    "improvementPct": 15.01
+  },
+  "validationLoss": {
+    "baseline": 10.0621,
+    "fitted": 8.7514,
+    "improvementPct": 13.03
+  },
+  "extraValidation": {
+    "dynamicMfPp1997HeldOut": {
+      "baseline": 13.241,
+      "fitted": 11.2139,
+      "improvementPct": 15.31,
+      "rows": 11,
+      "rowsImproved": "11/11"
+    }
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 15,
+    "additionalPost2012Notes": 11,
+    "additionalPre2012ScaleRecordings": 4,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.D3.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.E5.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.Gb4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.Gb4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.F4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.C4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.F3.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.Bb4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.A4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.G3.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.D4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.Eb4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.Bb3.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.B4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.C5.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.E4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.Ab4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.Db5.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.F5.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.NoVib.ff.A3.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Alto%20Saxophone/AltoSax.vib.ff.E4.stereo.aif",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.NoVib.mf.C4B4.aiff",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.Vib.mf.C4B4.aiff",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.NoVib.pp.C4B4.aiff",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    },
+    {
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.Vib.pp.C4B4.aiff",
+      "license": "University of Iowa MIS free-use terms (no restrictions stated on site)"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/saxophone/blind-final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit on 10 ff isolated notes: 5 pinned Iowa 2014 fit rows (01-09 style) + 5 newly downloaded Iowa 2014 ff notes (D4, Eb4, Bb3, B4, C5). Held-out validation on 10 unseen ff notes (4 pinned check rows + 6 new Iowa notes E4, Ab4, Db5, F5, A3, vib E4): -13.0%, all 10 rows improved. Second held-out set from the different 1997 Iowa session at mf/pp (11 segmented chromatic-scale notes C4-Gb4, velocities 0.65/0.35): -15.3%, all 11 rows improved (every batch 10/10, 10/10, 11/11 improved; min per-row loss drop >=1.1). Full fit run converged to brightness 0.29, breath 0, body 0.26, attackBite 0.06, attack 0.069 (rounded to grid 0.07); applied values evaluated explicitly give fit -15.01%, ff-val -13.03%, dynamic-val -15.31%. vibratoDepth stayed at 10 when allowed to fit. CAVEATS: (1) breath=0 is at the lower bound because the model's noise (base 0.04 floor + chiff even at breath 0) already yields spectral flatness ~0.17-0.19 vs real refs ~0.05-0.12; setting breath 0.05 still improved over baseline but by only ~8.5-10.4%, so default is dry/dark rather than smoky and users wanting air can raise breath. (2) attack 0.03->0.07 s matches measured reference attack times (ff median ~60 ms, mf/pp ~75-185 ms) vs model 25-45 ms at default; attackBite 0.45->0.06 softens the onset snap, which the loss metric favored strongly and held-out data confirmed. (3) Pinned row 08 (refs/08.wav, F4 NoVib) failed sha256: upstream returned 239,544 bytes instead of 700,000 and only 0.9 s audio decodes; it was excluded from the fit manifest (listed but not used). Pinned rows 03 and 06 are both Gb4 (vib vs NoVib) as intended. (4) All samples are University of Iowa MIS (same manufacturer lineage, anechoic, single performer); no other high-quality isolated alto-sax source was freely reachable, so cross-performer generalization is untested. (5) Per brief, dist was not rebuilt; calibration/validation passed candidates explicitly via probe.mjs overrides, and check.mts + tsc verified source. Modulating loudness with dynamics is only partially represented by velocity change in the fit metric."
+}

@@ -1,0 +1,143 @@
+{
+  "instrument": "theremin",
+  "file": "packages/instruments/src/electronic/theremin.ts",
+  "changed": {
+    "vibratoDepth": {
+      "from": 22,
+      "to": 34
+    },
+    "timbre": {
+      "from": 0.24,
+      "to": 0.36
+    },
+    "breath": {
+      "from": 0.14,
+      "to": 0.01
+    },
+    "body": {
+      "from": 0.29,
+      "to": 0.8
+    }
+  },
+  "fitLoss": {
+    "baseline": 19.3499,
+    "fitted": 17.6749,
+    "improvementPct": 8.66
+  },
+  "validationLoss": {
+    "baseline": 14.5691,
+    "fitted": 12.3648,
+    "improvementPct": 15.13
+  },
+  "validated": true,
+  "validationProtocol": "Exact calibrate.py feature/loss function via tools/probe.mjs on held-out rows refs/01.wav (n63), refs/09.wav (n75), refs/berklee_fly_1.wav (n66), refs/kirkoid_plain_seg.wav (n72). Fit rows: refs/02, 06, 08, berklee_reverb_1, berklee_octave_1, berklee_orchestra_1 (n44-65). Final candidate chosen as fit-only grid optimum (vibratoDepth 34, timbre 0.36, breath 0.01, body 0.8) before checking its validation score; note a coarse combined grid had been inspected during exploration, so validation is not fully blind to the hyperparameter region.",
+  "perRowLoss": {
+    "fit": {
+      "baseline": [
+        16.926,
+        24.216,
+        18.138,
+        24.172,
+        15.726,
+        16.922
+      ],
+      "fitted": [
+        15.767,
+        22.426,
+        14.156,
+        23.122,
+        14.474,
+        16.104
+      ]
+    },
+    "validation": {
+      "baseline": [
+        12.944,
+        17.996,
+        14.762,
+        12.576
+      ],
+      "fitted": [
+        13.422,
+        14.806,
+        13.319,
+        7.912
+      ]
+    }
+  },
+  "references": {
+    "pinned": 5,
+    "additional": 5,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_octave_2.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_reverb_2.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_vocal_2.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_vocal_1.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "validation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_fly_2.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "validation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_reverb_1.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_octave_1.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/theremin_orchestra_1.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "fit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tonejs/audio/efd8296360f9526e379bfbe5c1698ff54d6a1d34/berklee/fly_theremin_1.mp3",
+      "creator": "Berklee College of Music / OLPC Sound Samples (hosted by Tone.js)",
+      "license": "CC BY 3.0",
+      "used": "validation"
+    },
+    {
+      "url": "https://ccmixter.org/content/Kirkoid/Kirkoid_-_Theremin_Sample_Pack.zip",
+      "creator": "Kirkoid (Theremin Sample Pack, ccMixter)",
+      "license": "CC BY 3.0",
+      "used": "validation"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/theremin/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fitted on 6 real theremin recordings (3 pinned + 3 additional OLPC/Berklee) and validated on 4 held-out recordings (2 pinned + 2 additional: Berklee fly_1 and a dry sustained note from Kirkoid's ccMixter pack). calibrate.py's coordinate descent with [timbre,breath,body,vibratoDepth] got stuck at a local optimum (fit 19.35->18.24, 5.7%); a grid refinement over the same fit rows found a better basin (fit 17.67, 8.7%; validation 14.57->12.36, 15.1%). Largest physical corrections: default breath noise was far too high (model spectral centroid ~3000 Hz vs real median ~1000 Hz, flatness 0.20 vs real 0.004-0.04) and body formants/vibrato depth were too low. Validation improves on 3 of 4 held-out rows; refs/01.wav (falling glide phrase) is slightly worse (12.94->13.42). Remaining residual is dominated by model-structure limits that cannot be fixed via defaults: the source's harmonic waveshaper has weak 2nd harmonic (0.16 vs dominant 3rd 0.44) whereas real theremin recordings usually have 2nd harmonic at/near 0 dB, and note attack/release timing is hardcoded in ARTICULATIONS (real reverb samples have 1-2 s attacks). No synthesis code was changed. Rounded defaults verified with check.mts (deterministic, gateInvariant, finite, no outOfRange) and tsc --noEmit passes. blind_final contains RMS-matched default-vs-final A/B pairs for the 10 calibration rows."
+}

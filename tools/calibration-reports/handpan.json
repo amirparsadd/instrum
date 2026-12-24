@@ -1,0 +1,70 @@
+{
+  "instrument": "handpan",
+  "file": "packages/instruments/src/percussion/handpan.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.34,
+      "to": 0.23
+    },
+    "sustain": {
+      "from": 0.39,
+      "to": 0.08
+    },
+    "overtone": {
+      "from": 0.5,
+      "to": 0.89
+    }
+  },
+  "fitLoss": {
+    "baseline": 4.4625,
+    "fitted": 2.8999,
+    "improvementPct": 35.02
+  },
+  "validationLoss": {
+    "baseline": 5.4157,
+    "fitted": 3.4498,
+    "improvementPct": 36.3
+  },
+  "validationDetail": [
+    {
+      "set": "FreePats held-out takes/notes (9 rows: A4_01,Bb4_03,A3_04,C5_05,A3_01,D4_07,F4_05,G4_06,D5_05)",
+      "baseline": 5.1684,
+      "fitted": 3.0484,
+      "improvementPct": 41.02
+    },
+    {
+      "set": "External Freesound CC0 hits (2 rows: 587418 ~D3, 520472 ~E3)",
+      "baseline": 6.5286,
+      "fitted": 5.2559,
+      "improvementPct": 19.49
+    }
+  ],
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 10,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/freepats/hang-D-minor",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://freesound.org/s/587418/",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://freesound.org/s/520472/",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/handpan/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit with keys [brightness, sustain, overtone] on 9 isolated FreePats Hang (D minor) takes (6 pinned + F4/G4/D5 additional CC0 takes); calibrate.py reports baseline 4.4625 -> 2.8999 (35.02%). Held-out validation with the fitted values: 9 held-out FreePats takes/notes drop 5.1684 -> 3.0484 (41.02%); 2 independent Freesound CC0 handpan hits (different instrument/recording, ~D3 and ~E3) drop 6.5286 -> 5.2559 (19.49%). A 6-key fit that also moved beating (0.45->0.10), slap and width was NOT applied: width is stereo-only and not observable in the mono calibrator, beating=0.10 slightly hurt the external-holdout E3 hit, and the extra gain was small on held-out rows; dedup/rounding drift: none. Caveat: the model's 'ding' articulation was fitted against real tone-field hits (pinned refs carry no articulation label), sustain 0.08 is near the low end (a ~3.6 s T60 for D3), and the external validation set is only 2 hits. check.mts passes (deterministic/gateInvariant/finite, outOfRange empty); tsc --noEmit exit 0."
+}

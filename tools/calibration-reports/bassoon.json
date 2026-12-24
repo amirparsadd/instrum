@@ -1,0 +1,269 @@
+{
+ "instrument": "bassoon",
+ "file": "packages/instruments/src/woodwinds/bassoon.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.29,
+   "to": 0
+  },
+  "reed": {
+   "from": 0.49,
+   "to": 0.88
+  },
+  "breath": {
+   "from": 0.14,
+   "to": 0
+  },
+  "attack": {
+   "from": 0.035,
+   "to": 0.09
+  }
+ },
+ "fitLoss": {
+  "baseline": 12.374920483888824,
+  "fitted": 10.67928390664531,
+  "improvementPct": 13.7
+ },
+ "validationLoss": {
+  "baseline": 10.138,
+  "fitted": 8.376,
+  "improvementPct": 17.4
+ },
+ "validated": true,
+ "fitKeys": [
+  "brightness",
+  "reed",
+  "breath",
+  "attack"
+ ],
+ "fitSet": {
+  "rows": 14,
+  "pinnedFit": 6,
+  "additional": 8
+ },
+ "validationSet": {
+  "rows": 8,
+  "pinnedCheck": 4,
+  "additional": 4
+ },
+ "references": {
+  "pinned": 10,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_D%233_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/05.wav",
+   "note": 63,
+   "velocity": 0.6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_F1_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/04.wav",
+   "note": 41,
+   "velocity": 0.6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/06.wav",
+   "note": 55,
+   "velocity": 0.9
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G%233_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/03.wav",
+   "note": 68,
+   "velocity": 0.6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/08.wav",
+   "note": 60,
+   "velocity": 0.9
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/02.wav",
+   "note": 69,
+   "velocity": 0.9
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C2_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/07.wav",
+   "note": 48,
+   "velocity": 0.6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_D%233_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/09.wav",
+   "note": 63,
+   "velocity": 0.9
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_D%234_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/01.wav",
+   "note": 75,
+   "velocity": 0.9
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%231_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "pinned",
+   "file": "bassoon/00.wav",
+   "note": 46,
+   "velocity": 0.6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%230_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_A#0_v1_1.wav.wav",
+   "note": 34,
+   "velocity": 0.6,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C%231_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_C#1_v2_1.wav.wav",
+   "note": 37,
+   "velocity": 0.9,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_A1_v1_1.wav.wav",
+   "note": 45,
+   "velocity": 0.6,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G%233_v1_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_G#3_v1_1.wav.wav",
+   "note": 68,
+   "velocity": 0.6,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_C4_v2_1.wav.wav",
+   "note": 72,
+   "velocity": 0.9,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%231_v2_1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_A#1_v2_1.wav.wav",
+   "note": 46,
+   "velocity": 0.9,
+   "articulation": "natural",
+   "durationSec": 2.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_A%230_v2_rr1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_A#0_v2_rr1.wav.wav",
+   "note": 34,
+   "velocity": 0.9,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_C3_v1_rr1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_C3_v1_rr1.wav.wav",
+   "note": 60,
+   "velocity": 0.6,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_G2_v2_rr2.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_G2_v2_rr2.wav.wav",
+   "note": 55,
+   "velocity": 0.9,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_C4_v2_rr1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_C4_v2_rr1.wav.wav",
+   "note": 72,
+   "velocity": 0.9,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_F1_v1_rr1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_F1_v1_rr1.wav.wav",
+   "note": 41,
+   "velocity": 0.6,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/stac/PSBassoon_A2_v1_rr1.wav",
+   "license": "CC0 1.0 (VSCO-2-CE)",
+   "origin": "additional",
+   "file": "refs_extra/PSBassoon_A2_v1_rr1.wav.wav",
+   "note": 57,
+   "velocity": 0.6,
+   "articulation": "staccato",
+   "durationSec": 0.5
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/bassoon/blind3",
+ "reports": [
+  "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/bassoon/report1.json",
+  "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/bassoon/report2.json",
+  "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/bassoon/report3.json"
+ ],
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fitted 4 keys (brightness, reed, breath, attack) on 14 isolated VSCO-2-CE bassoon notes (6 pinned sustain from fit split + 8 additional: 4 sustained, 4 staccato) and validated on 8 held-out notes (4 pinned check split + 4 additional: 2 sustained, 2 staccato). Loss improved 13.7% on fit and 17.4% on held-out, with all four metric components (envelope, octave energy, harmonic partials, attack/noise/pitch scalar) improving. Brightness and breath fitted to their lower bound 0 and reed rose to 0.88; sweep checks show the optimum sits at the boundary (breath 0.03/0.06/0.10 and brightness 0.05/0.10 all monotonically worse on fit and validation), so the extremes are real for this model. Caveat: the synth keeps a constant 0.03 noise floor even at breath=0, so its spectral flatness (~0.10-0.20) remains far above real sustained bassoon recordings (~0.005-0.027); the fit is partly compensating for that model limitation rather than making breath physically zero. Reed 0.88 strengthens the 480 Hz/1.05 kHz double-reed formants and attack 0.09 s (from 0.035 s) matches the measured 50-125 ms real note attacks. One pinned reference (conv_05.wav, D#3 v1) has an anomalous ~1.3 s swelling attack; kept but it is the highest-loss row. body/vibrato defaults left untouched. check.mts passes; tsc --noEmit passes."
+}

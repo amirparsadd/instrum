@@ -1,0 +1,59 @@
+{
+  "instrument": "bass-electric",
+  "file": "packages/instruments/src/plucked/bass-electric.ts",
+  "changed": {
+    "tone": {
+      "from": 0.34,
+      "to": 0
+    },
+    "damping": {
+      "from": 0.46,
+      "to": 0.85
+    }
+  },
+  "fitLoss": {
+    "baseline": 10.340694232634878,
+    "fitted": 8.750613199478776,
+    "improvementPct": 15.38
+  },
+  "validationLoss": {
+    "baseline": 10.109,
+    "fitted": 8.6378,
+    "improvementPct": 14.55
+  },
+  "validationBenchmarkDistance": {
+    "baseline": 7.5716,
+    "fitted": 4.5721,
+    "improvementPct": 39.62
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 14,
+    "additionalUsed": 5,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/freepats/electric-bass-YR",
+      "creator": "Andrea Biasior / FreePats (Roberto)",
+      "license": "CC0-1.0",
+      "note": "Finger Bass YR + Picked Bass YR; Yamaha RBX bass; pinned 10 finger samples + 1 extra finger sample (E1/MIDI 28) + 13 pick samples downloaded"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/C.flac",
+      "creator": "Andrea Biasior / FreePats",
+      "license": "CC0-1.0",
+      "note": "example pick sample; all pick note URLs are enumerated in sources.json"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/bass-electric/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": [],
+    "tsc": "exit 0"
+  },
+  "notes": "Fitted on 7 fingerstyle rows (6 pinned fit-split finger notes + additional finger E1/MIDI 28), validated on 8 held-out rows (4 pinned check-split finger notes + 4 pick-articulation samples from the same CC0 bass library). Calibrate fit: 10.34 -> 8.75 (-15.4%); held-out: 10.11 -> 8.64 (-14.6%), every row improved; benchmark-style 800 ms spectral+envelope distance on held-out: 7.57 -> 4.57 (-39.6%). tone converged to its lower bound 0 (very dark/warm, consistent with the mellow recorded samples) and damping to 0.85; a 0.05x0.05 grid confirmed (0, 0.85-0.90) is optimal on both fit and held-out sets. pickup stayed at 0.25 in the fit because fingerstyle has pickupBias -0.25, clamping effective pickup to 0 for any default <=0.25; a probe grid showed slight further held-out gain at pickup 0.05-0.10 (holdout 8.49 vs 8.64) but this is an extrapolation with no fit-set gradient and no slap/pop recordings, so pickup was left unchanged. All recordings come from one Yamaha RBX bass library (CC0); no separate instrument/player was located, so timbre generalization is limited. check.mts: deterministic true, gateInvariant true, finite true, outOfRange []; tsc --noEmit exit 0. No synthesis bugs found; no changes to gate/duration behavior."
+}

@@ -1,0 +1,170 @@
+{
+ "instrument": "synth-pad",
+ "file": "packages/instruments/src/electronic/synth-pad.ts",
+ "changed": {
+  "cutoff": {
+   "from": 1100,
+   "to": 610
+  },
+  "detune": {
+   "from": 20.5,
+   "to": 22
+  },
+  "movement": {
+   "from": 0.45,
+   "to": 0.14
+  },
+  "attack": {
+   "from": 0.65,
+   "to": 0.35
+  },
+  "release": {
+   "from": 1.8,
+   "to": 3.45
+  },
+  "width": {
+   "from": 0.75,
+   "to": 0.89
+  },
+  "resonance": {
+   "from": 1.0,
+   "to": 0.4
+  }
+ },
+ "fitLoss": {
+  "baseline": 7.5498,
+  "fitted": 5.4448,
+  "improvementPct": 27.88
+ },
+ "validationLoss": {
+  "baseline": 9.557,
+  "fitted": 7.8938,
+  "improvementPct": 17.4,
+  "subsets": {
+   "pinnedCheck_FluidR3_GM": {
+    "rows": 6,
+    "baseline": 7.1478,
+    "fitted": 5.591,
+    "improvementPct": 21.78
+   },
+   "additionalNewAge_FreePats": {
+    "rows": 8,
+    "baseline": 11.3638,
+    "fitted": 9.621,
+    "improvementPct": 15.34
+   }
+  }
+ },
+ "validated": true,
+ "references": {
+  "pinned": 16,
+  "additional": 8,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/G3.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/A3.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/C4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/D4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/E4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/G4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/A4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/C5.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/D5.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/pad_2_warm-mp3/E5.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/F3.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/B3.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/F4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/B4.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/F5.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/pad_2_warm-mp3/G5.mp3",
+   "license": "MIT (repo) / GM soundfont samples (see repo)"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+WAV-20190730.7z",
+   "license": "CC0 1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/synth-pad/blind_final",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit: 7 keys fitted on 10 FatBoy pad_2_warm notes (fit rows only). All 7 moved and generalized: held-out FluidR3_GM check rows 7.148->5.591 (21.8%), independent FreePats NewAge CC0 pad samples 11.364->9.621 (15.3%), combined 14-row validation 17.4%. check.mts passed (deterministic/gateInvariant/finite, outOfRange empty), tsc --noEmit clean. Caveats: (1) all sources are synthesizer/soundfont pad renderings (GM pad_2_warm and a ZynAddSubFX pad), not hardware analog recordings; no usable silver-bullet real analog pad single notes found (Freesound/soundspool blocked, SampleLoom samples are chords). (2) references are noticeably noisier/breathier than the 'warm' articulation (spectral flatness ~0.014-0.024 vs ~0.002) and that residual dominates the loss; params cannot fix it. (3) resonance fitted to its lower bound 0.4 (allowed, on grid), so the true optimum may lie below the range. (4) calibration ran against prebuilt dist (unchanged per brief); dist defaults still equal old source defaults and will pick up the new values on next build."
+}

@@ -1,0 +1,152 @@
+{
+ "instrument": "oboe",
+ "file": "packages/instruments/src/woodwinds/oboe.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.39,
+   "to": 0.05
+  },
+  "reed": {
+   "from": 0.49,
+   "to": 0.2
+  },
+  "breath": {
+   "from": 0.14,
+   "to": 0.02
+  },
+  "vibratoDepth": {
+   "from": 16,
+   "to": 9
+  },
+  "attack": {
+   "from": 0.04,
+   "to": 0.09
+  }
+ },
+ "fitLoss": {
+  "baseline": 14.9042,
+  "fitted": 13.2849,
+  "improvementPct": 10.86
+ },
+ "validationLoss": {
+  "baseline": 12.8982,
+  "fitted": 11.3632,
+  "improvementPct": 11.9
+ },
+ "validated": true,
+ "references": {
+  "pinned": 10,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%233_v3_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D3_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F4_v3_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%233_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F5_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%232_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F4_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F3_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D5_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%234_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Vib/Oboe_Vib_F4_v3_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Vib/Oboe_Vib_D4_v1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Stacc/Oboe_Stacc_D4_v1_rr1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Stacc/Oboe_Stacc_F4_v1_rr1_Main.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.C4.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.D4.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.F4.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.A4.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.C5.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.D5.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.F5.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  },
+  {
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Oboe/Oboe.ff.A5.stereo.aif",
+   "license": "Free for non-commercial/research use (University of Iowa MIS terms)"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/oboe/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit set: 6 pinned VSCO-2-CE Sus notes + 3 extra VSCO Sus notes + 1 VSCO Vib note (10 rows). Held-out validation: 4 pinned VSCO check rows + 8 University of Iowa MIS individual ff oboe notes (12 rows, disjoint from fit); every validation row improved (11.9% mean loss drop). calibrate.py with fit=[brightness,reed,breath] landed on bounds (0, 0.2, 0), and adding attack/vibratoDepth found 0.09 s / 9 cents; I applied slightly conservative rounded values (brightness 0.05, breath 0.02) costing <1% of the gain, giving 10.86% fit / 11.90% validation improvement with explicit params. Blind A/B pairs in blind1 are for the automatic 3-key fit (brightness=0, reed=0.2, breath=0). Residual mismatches noted, not fixed: reference attack times are long (mean ~180 ms vs synth ~40 ms even at 0.09 s attack) and reference spectral flatness is lower (~0.05 vs ~0.16) than the additive+noise model; these point at envelope/noise-model design rather than parameter defaults. UIowa samples are ff only and truncated/resampled to 32 kHz mono in add/. tsc --noEmit and check.mts both pass."
+}

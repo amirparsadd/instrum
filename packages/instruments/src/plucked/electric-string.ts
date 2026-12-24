@@ -1,11 +1,11 @@
 import { Biquad, bounded, curve, defineInstrument, TAU, type VoiceContext } from '@instrum/core';
 
 const controls = [
-  ['brightness', 'Brightness', 0.55, 'Level of upper string modes'],
-  ['damping', 'Damping', 0.38, 'How quickly harmonics lose energy'],
-  ['pick', 'Pick', 0.45, 'Contact noise at the start of the note'],
+  ['brightness', 'Brightness', 0.9, 'Level of upper string modes'],
+  ['damping', 'Damping', 0.05, 'How quickly harmonics lose energy'],
+  ['pick', 'Pick', 0.1, 'Contact noise at the start of the note'],
   ['drive', 'Drive', 0.18, 'Pickup saturation'],
-  ['release', 'Release', 0.23, 'Time to mute the vibrating string'],
+  ['release', 'Release', 0.55, 'Time to mute the vibrating string'],
 ] as const;
 
 function render(ctx: VoiceContext) {

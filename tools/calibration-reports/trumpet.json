@@ -1,0 +1,132 @@
+{
+  "instrument": "trumpet",
+  "file": "packages/instruments/src/brass/trumpet.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.44,
+      "to": 0.05
+    },
+    "bloom": {
+      "from": 0.55,
+      "to": 0.2
+    },
+    "breath": {
+      "from": 0.35,
+      "to": 0.29
+    },
+    "vibratoDepth": {
+      "from": 18,
+      "to": 11.5
+    },
+    "vibratoRate": {
+      "from": 5.5,
+      "to": 5.05
+    },
+    "bell": {
+      "from": 0.34,
+      "to": 0.48
+    }
+  },
+  "fitLoss": {
+    "baseline": 8.3392,
+    "fitted": 7.2851,
+    "improvementPct": 12.64
+  },
+  "validationLoss": {
+    "baseline": 11.5828,
+    "fitted": 10.8265,
+    "improvementPct": 6.53
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 9,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A%233_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_F4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_D4_v1_rr1.wav",
+      "license": "CC0-1.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/trumpet/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fitted with tools/calibrate.py on 6 pinned VSCO-2-CE natural/sustain notes using durationSec=3.0 s (the 1.5 s gate left a release tail inside the 0.5 s analysis slack that dominated harmonic error). All 6 numeric params fitted (12.64% fit loss drop). Validated on 13 held-out recordings (4 pinned check notes + 9 extra VSCO-2-CE Trumpet samples: susvib, straightM-sus, stac, harmonM-sus) -> 6.53% loss drop; on the 4 pinned check rows alone -> 14.9% drop; on held-out natural rows alone -> 8.9% drop. Held-out staccato/harmon-mute rows changed only slightly (roughly neutral, slightly better at brighter settings). Caveat: brightness lands on its lower bound 0.05 (monotonic gain toward darker on both fit and held-out rows); the loss is dominated by time-resolved high-partial/tail energy, and single-param attack spectrum comparisons suggest the real fix is upper-harmonic decay, which is not exposed as a param. No synthesis code changed. tsc --noEmit passed."
+}

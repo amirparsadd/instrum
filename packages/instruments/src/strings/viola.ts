@@ -483,7 +483,7 @@ export const viola = defineInstrument({
       label: 'Rosin / Bow Noise',
       min: 0,
       max: 1,
-      default: 0.29,
+      default: 0,
       step: 0.01,
       description: 'Amount of bow-hair hiss and bite riding on the bowed tone',
     },

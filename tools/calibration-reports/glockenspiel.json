@@ -1,0 +1,116 @@
+{
+ "instrument": "glockenspiel",
+ "file": "packages/instruments/src/percussion/glockenspiel.ts",
+ "changed": {
+  "hardness": {
+   "from": 0.71,
+   "to": 1
+  },
+  "decay": {
+   "from": 0.66,
+   "to": 1
+  },
+  "shimmer": {
+   "from": 0.14,
+   "to": 0
+  }
+ },
+ "fitLoss": {
+  "baseline": 7.4273,
+  "fitted": 5.8128,
+  "improvementPct": 21.74
+ },
+ "validationLoss": {
+  "baseline": 7.7776,
+  "fitted": 6.268,
+  "improvementPct": 19.41
+ },
+ "validated": true,
+ "references": {
+  "pinned": 6,
+  "additional": 12,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G5.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G4.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C6.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C5.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C7.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G6.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G4_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G5_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C5_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G#6_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C6_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C7_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_G4_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_G5_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_C6_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_G6_01.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_C5_02.wav",
+   "license": "CC0 1.0"
+  },
+  {
+   "url": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_C7_03.wav",
+   "license": "CC0 1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/glockenspiel/blind1",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "Fit on 4 pinned VSCO-2-CE medium-dynamic glockenspiel notes (G4,G5,C5,C6) using tools/calibrate.py; validated with an exact copy of the calibrate feature-distance metric on 10 held-out recordings (2 pinned check notes C7/G6 + 8 additional VCSL glockenspiel loud/soft notes). All three fitted keys moved to the grid boundary (hardness 1, decay 1, shimmer 0) and every held-out row improved (19.4% mean loss drop). Decay dominates (~16.5% alone) because real glockenspiel bars ring longer than the current default; shimmer 0 reduces artificial detuned-layer beating (real single-note pitch spread is <0.5 cents). A 5-key fit (adding partials/mallet) gave no meaningful extra gain (21.9% vs 21.7% fit) so those were left unchanged. Caveat: fitted values sit at range limits, and in the calibrator's harmonic-band view the synth's inharmonic 2.76x/5.4x bar partials still fall outside the harmonic bands (reported as -60 dB) while real recordings show broadband/upper energy there; that spectral gap is a modelling limitation not addressable via these numeric defaults and is left as-is."
+}

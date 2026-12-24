@@ -1,0 +1,106 @@
+{
+  "instrument": "flute",
+  "file": "packages/instruments/src/woodwinds/flute.ts",
+  "changed": {
+    "breath": {
+      "from": 0.29,
+      "to": 0.05
+    },
+    "brightness": {
+      "from": 0.34,
+      "to": 0.23
+    },
+    "tone": {
+      "from": 0.34,
+      "to": 0.15
+    },
+    "vibratoDepth": {
+      "from": 14,
+      "to": 8
+    },
+    "attack": {
+      "from": 0.055,
+      "to": 0.14
+    }
+  },
+  "fitLoss": {
+    "baseline": 10.4129,
+    "fitted": 8.4825,
+    "improvementPct": 18.54
+  },
+  "validationLoss": {
+    "baseline": 10.8686,
+    "fitted": 9.146,
+    "improvementPct": 15.85
+  },
+  "extraValidation": {
+    "staccatoHeldOut": {
+      "baseline": 5.8201,
+      "fitted": 4.3289,
+      "improvementPct": 25.62
+    }
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 14,
+    "additionalFit": 3,
+    "additionalValidation": 11,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute",
+      "creator": "Versilian Studios (VSCO-2-CE)",
+      "license": "CC0-1.0",
+      "note": "10 pinned susNV (6 fit / 4 check) + 14 additional susvib/stac; full details in sources.json"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/flute/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": [],
+    "tsc": "pass"
+  },
+  "calibratorRuns": {
+    "report_fit.json": {
+      "fit": [
+        "brightness",
+        "breath",
+        "tone"
+      ],
+      "params": {
+        "brightness": 0.23,
+        "breath": 0,
+        "tone": 0.23
+      },
+      "baseline": 10.4129,
+      "loss": 8.757,
+      "improvementPct": 15.9
+    },
+    "report_fit_all.json": {
+      "fit": [
+        "brightness",
+        "breath",
+        "tone",
+        "vibratoDepth",
+        "vibratoRate",
+        "attack"
+      ],
+      "params": {
+        "brightness": 0.23,
+        "breath": 0,
+        "tone": 0.15,
+        "vibratoDepth": 2.5,
+        "vibratoRate": 5.05,
+        "attack": 0.114
+      },
+      "baseline": 10.4129,
+      "loss": 8.3353,
+      "improvementPct": 20.0
+    }
+  },
+  "notes": "Fit set: 6 pinned VSCO susNV notes (60,64,76x2,81x2) + 3 additional VSCO susvib notes (76,81,84). Held-out validation: 4 pinned check notes (69,72,88,96) + 4 additional susvib notes (69,72,88,96), plus 6 held-out VSCO staccato notes scored separately with articulation staccato. Unconstrained calibrate drove breath to its 0 minimum and vibratoDepth to 2.5; sensitivity sweeps showed the loss was nearly flat for vibratoDepth 2.5-8 (validation actually best at 5) and only 0.7-1.2% worse at breath 0.05, so conservative on-grid values were applied: breath 0.05 (not 0), vibratoDepth 8 (half of default, preserving the instrument's delayed vibrato character), attack 0.14 (near the grid optimum; validation improved monotonically up to ~0.15), brightness 0.23, tone 0.15. vibratoRate fit (5.05 vs 5.2) was within noise and slightly worse on validation, so it was left unchanged. Caveat: overall spectral shape prefers a darker, purer, less breathy flute than the old defaults, and the calibrator's flatness term weights breath noise heavily so breath may partly compensate for timbre mismatch; all 3 datasets (fit, held-out sustain, held-out staccato) improved strongly. No synthesis bugs found; check.mts passed and tsc --noEmit passed."
+}

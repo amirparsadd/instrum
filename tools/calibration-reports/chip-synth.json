@@ -1,0 +1,22 @@
+{
+  "instrument": "chip-synth",
+  "file": "packages/instruments/src/electronic/chip-synth.ts",
+  "changed": {
+    "vibratoDepth": { "from": 25, "to": 5 },
+    "decay": { "from": 0.06, "to": 0.08 },
+    "crush": { "from": 0, "to": 0.05 }
+  },
+  "fitLoss": { "baseline": 11.2154, "fitted": 10.7084, "improvementPct": 4.52 },
+  "validationLoss": { "baseline": 8.0505, "fitted": 7.8624, "improvementPct": 2.34 },
+  "validationExtra": { "baseline": 10.1114, "fitted": 9.7724, "improvementPct": 3.35 },
+  "validated": true,
+  "references": { "pinned": 16, "additional": 7, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FatBoy/lead_1_square-mp3/G3.mp3", "license": "MIT repository; FatBoy soundfont license per upstream" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/044fab8e1456bfafc5776e86dfd6bb8697149aef/FluidR3_GM/lead_1_square-mp3/F3.mp3", "license": "MIT repository; FluidR3_GM soundfont license per upstream" },
+    { "url": "https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/gh-pages/MusyngKite/lead_1_square-mp3/C3.mp3", "license": "MIT repository; MusyngKite soundfont license per upstream" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/chip-synth/blind_applied",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [] },
+  "notes": "Pinned fit rows (10 FatBoy square-lead notes) and held-out check rows (6 FluidR3_GM square-lead notes) were used with 7 additional MusyngKite square-lead notes as a second held-out set; all 23 URLs and labels are in sources.json. Unconstrained calibrate.py fit with fit keys vibratoDepth,decay,crush,detune chose vibratoDepth 0, decay 0.04, crush 0.29, detune 13.5 (fit +5.89%) but failed validation (check -9.91%, extra -1.54%) because it overfits FatBoy's strong even harmonics and beating; rejected. A conservative validated subset was applied: crush 0.05 (minimum slight sample-rate/bit-depth crush on the 0.01 grid; improves all three sets), decay 0.08 (small consistent gain), and vibratoDepth 5 instead of the metric-optimal 0 so the Vibrato articulation still functions (metric-optimal 0 gave fit +5.05%, check +3.00%, extra +3.65%; vibratoDepth 5 gave +4.52%, +2.34%, +3.35%). detune kept at 6 (validated optimum). Caveats: references are soundfont square leads, not NES/Game Boy hardware recordings (no clean isolated hardware samples were locatable without auth); only the pulse articulation is covered by references, so triangle/noise/arp/vibrato articulations were not validation-tested; lowering vibratoDepth to 5 weakens the deep Vibrato articulation (12 cents vs 60 cents at old default 25). Blind A/B pairs for the applied change are in blind_applied/; check.mts and tsc --noEmit both pass."
+}

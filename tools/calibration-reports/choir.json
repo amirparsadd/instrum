@@ -1,0 +1,64 @@
+{
+  "instrument": "choir",
+  "file": "packages/instruments/src/voice/choir.ts",
+  "changed": {
+    "detune": {
+      "from": 0.42,
+      "to": 0.52
+    },
+    "breath": {
+      "from": 0.19,
+      "to": 0
+    },
+    "brightness": {
+      "from": 0.34,
+      "to": 0.44
+    }
+  },
+  "fitLoss": {
+    "baseline": 9.8593,
+    "fitted": 8.1586,
+    "improvementPct": 17.25
+  },
+  "validationLoss": {
+    "baseline": 10.8393,
+    "fitted": 9.5751,
+    "improvementPct": 11.66
+  },
+  "validated": true,
+  "references": {
+    "pinned": 16,
+    "additional": 3,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/gleitz/midi-js-soundfonts (FatBoy choir_aahs-mp3, 10 notes)",
+      "license": "see repo / soundfont original"
+    },
+    {
+      "url": "https://github.com/gleitz/midi-js-soundfonts (FluidR3_GM choir_aahs-mp3, 6 notes)",
+      "license": "MIT (FluidR3_GM)"
+    },
+    {
+      "url": "https://freesound.org/people/ShangusBurger/sounds/763909/",
+      "license": "CC0 1.0"
+    },
+    {
+      "url": "https://freesound.org/people/ShangusBurger/sounds/763910/",
+      "license": "CC0 1.0"
+    },
+    {
+      "url": "https://freesound.org/people/HuntersCrossbow/sounds/144842/",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/choir/blind1",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit on 10 pinned FatBoy 'aah' notes (durationSec 2.0): loss 9.8593 -> 8.1586 (17.25%). Independent combined fit on pinned+3 real CC0/CC-BY choir recordings converged to the exact same values (detune 0.52, breath 0, brightness 0.44). Held-out validation: 6 pinned FluidR3 'aah' notes (9.553 -> 8.149, 14.7%) and 3 real recordings (13.411 -> 12.428, 7.33%); combined held-out loss 10.839 -> 9.575 (11.66%). Breath fitted to 0.00 because the breath-noise layer at the old 0.19 overshot the spectral flatness of both soundfont and real choir refs; a conservative 0.05 gave smaller gains on both fit (12.2%) and validation (9.5%). Brightness optimum differed between pinned (+0.10) and real-only (-0.14) sources; the combined optimum 0.44 still improved the real held-out rows. Only parameter defaults edited; dist/ was not rebuilt (probe used explicit fitted params for validation). check.mts passed deterministically, finite, gateInvariant, no out-of-range defaults; tsc --noEmit passed. No synthesis bug found; pinned references are soundfont samples, not acoustic recordings, so real-recording validation weight is limited (n=3)."
+}

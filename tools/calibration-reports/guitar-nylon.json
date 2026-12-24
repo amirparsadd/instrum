@@ -1,0 +1,164 @@
+{
+  "instrument": "guitar-nylon",
+  "file": "packages/instruments/src/plucked/guitar-nylon.ts",
+  "changed": {
+    "brightness": {
+      "from": 0.46,
+      "to": 0.07
+    },
+    "sustain": {
+      "from": 0.55,
+      "to": 0.34
+    },
+    "body": {
+      "from": 0.71,
+      "to": 0.75
+    },
+    "pickNoise": {
+      "from": 0.45,
+      "to": 0.16
+    },
+    "damping": {
+      "from": 0.58,
+      "to": 0.97
+    }
+  },
+  "fitLoss": {
+    "baseline": 6.4161,
+    "fitted": 5.7209,
+    "improvementPct": 10.84
+  },
+  "validationLoss": {
+    "baseline": 4.8533,
+    "fitted": 3.9749,
+    "improvementPct": 18.1
+  },
+  "validated": true,
+  "references": {
+    "pinned": 10,
+    "additional": 18,
+    "listedInSourcesJson": true
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/E5.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/F3.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A1.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/F2.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/D2.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A5.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/F%235.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/B5.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/A%235.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/C4.flac",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel01Finger_E2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel01Finger_G2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel01Finger_B2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_A2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_E3_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_C4_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringD_Vel01Finger_D3_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringD_Vel01Finger_A3_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringG_Vel01Finger_G3_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringG_Vel01Finger_D4_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringB_Vel01Finger_B3_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringB_Vel01Finger_Fs4_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringHighE_Vel01Finger_E4_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringHighE_Vel01Finger_B4_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringHighE_Vel01Finger_G5_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringLowE_Vel02Pick_E2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel03Pick_A2_01.ogg",
+      "license": "CC0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/main/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringHighE_Vel03Pick_B5_01.ogg",
+      "license": "CC0"
+    }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/guitar-nylon/blind_final",
+  "check": {
+    "deterministic": true,
+    "gateInvariant": true,
+    "finite": true,
+    "outOfRange": []
+  },
+  "notes": "Fit set: 6 pinned FreePats finger notes (notes 76,53,45,41,38,81) + 15 additional Meta Nylon Guitar Vel01Finger notes (MIDI 40-79); 6-key greedy fit (brightness,sustain,body,pickPosition,pickNoise,damping) converged to brightness .07/sustain .34/body .75/pickPosition .50/pickNoise .16/damping .97, fit loss 6.4161->5.7209 (10.84%). Held-out validation on 4 pinned check notes (78,83,82,60): baseline 4.8533 -> fitted 3.9749 (18.10%). Additional Meta pick-layer rows (3 held-out, articulation=pick) improved only marginally 7.8103->7.7436 (0.85%; one of three rows worse: Vel03Pick A2 8.757->9.892), so pick-articulation benefit is weak/unproven. Calibrate loss is a feature distance, not listening; brightness and damping sit near parameter bounds (0.07, 0.97) because model needs to be darker than default allows. pickPosition fitted to 0.50 (=default) so not changed. tsc --noEmit passed."
+}

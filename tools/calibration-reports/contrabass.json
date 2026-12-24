@@ -1,0 +1,24 @@
+{
+  "instrument": "contrabass",
+  "file": "packages/instruments/src/strings/contrabass.ts",
+  "changed": {
+    "brightness": { "from": 0.61, "to": 0.52 },
+    "body": { "from": 0.49, "to": 0.7 },
+    "rosin": { "from": 0.24, "to": 0 }
+  },
+  "fitLoss": { "baseline": 10.7916, "fitted": 10.4703, "improvementPct": 2.98 },
+  "validationLoss": { "baseline": 13.298, "fitted": 12.820, "improvementPct": 3.6 },
+  "validationBenchmarkDistance": { "baseline": 9.747, "fitted": 9.004, "improvementPct": 7.62 },
+  "validated": true,
+  "references": { "pinned": 10, "additional": 19, "listedInSourcesJson": true },
+  "sources": [
+    { "url": "https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Contrabass/SusVib", "license": "CC0-1.0", "note": "10 pinned arco SusVib references (sha256 verified)" },
+    { "url": "https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Contrabass/Pizz", "license": "CC0-1.0", "note": "13 pizzicato isolated notes E0(28)..C#2(49), v1/v3 layers" },
+    { "url": "https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Contrabass/SusNV", "license": "CC0-1.0", "note": "3 arco non-vibrato notes (held-out extras)" },
+    { "url": "https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Contrabass/Spic", "license": "CC0-1.0", "note": "2 spiccato notes" },
+    { "url": "https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Contrabass/Trem", "license": "CC0-1.0", "note": "1 tremolo note" }
+  ],
+  "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/contrabass/blind1",
+  "check": { "deterministic": true, "gateInvariant": true, "finite": true, "outOfRange": [], "tsc": "exit 0" },
+  "notes": "Pinned references are all bowed SusVib arco; because the instrument's default articulation is pizzicato I added 13 real VSCO-2-CE Solo Contrabass Pizz notes (fit 7 / held-out 6) plus 3 SusNV, 2 Spic, 1 Trem as out-of-distribution checks (19 additional). Separate calibrate.py fits disagreed between pizz (brightness 0.42-0.46, body 0.88, rosin 0) and arco (brightness 0.76, body 0.45-0.49, rosin 0), and combined calibrate fits were weak (3.3% with 3 keys, 5.6% with 6 keys) and selected conflicting values. Only rosin=0 was consistent across every fit. I therefore applied a conservative 3-key candidate (brightness 0.52, body 0.7, rosin 0) that improves every set: fit 10.7916->10.4703 (-2.98%; pizz fit -2.63%, arco fit -3.28%), held-out 13.298->12.820 (-3.60%; arco check -3.36%, pizz held-out -3.82%, 9 of 10 held-out rows improved), benchmark-style 800ms distance on held-out -7.62%, out-of-distribution extras -1.67% loss / -2.97% distance. decay, growl, vibratoDepth were explored on the combined fit (0.45/0.59/24.5) and on a 6-key pizz fit (which pushed vibratoDepth to 29.5 and hurt extras), but added no reliable held-out gain beyond the 3-key candidate and were left unchanged; slap has no reference recordings. Caveats: all references come from one CC0 library (VSCO-2-CE) and are truncated to 700 kB; improvements are modest (~3-4%); the pizz and arco optima conflict, so 0.52/0.7 is a compromise rather than a global optimum. blind1 contains calibrate.py's default-vs-pizz-fit pairs (pizz3), not the final conservative defaults. check.mts: deterministic true, gateInvariant true, finite true, outOfRange []; tsc --noEmit exit 0."
+}

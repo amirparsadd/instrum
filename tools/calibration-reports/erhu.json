@@ -1,0 +1,197 @@
+{
+ "instrument": "erhu",
+ "file": "packages/instruments/src/strings/erhu.ts",
+ "changed": {
+  "brightness": {
+   "from": 0.34,
+   "to": 0.09
+  },
+  "vibratoRate": {
+   "from": 6,
+   "to": 6.45
+  },
+  "vibratoDepth": {
+   "from": 28,
+   "to": 18
+  },
+  "bowNoise": {
+   "from": 0.24,
+   "to": 0
+  },
+  "resonance": {
+   "from": 0.76,
+   "to": 0.41
+  }
+ },
+ "fitLoss": {
+  "baseline": 8.175746869333341,
+  "fitted": 7.098204693221537,
+  "improvementPct": 13.18
+ },
+ "validationLoss": {
+  "baseline": 10.626600326036819,
+  "fitted": 9.641,
+  "improvementPct": 9.27
+ },
+ "validationSubsets": {
+  "pinnedCheck5": {
+   "baseline": 8.189069306013165,
+   "fitted": 7.039,
+   "improvementPct": 14.04
+  },
+  "aliexpressHeldOut8": {
+   "baseline": 11.113410303949294,
+   "fitted": 10.443,
+   "improvementPct": 6.03
+  },
+  "freesoundIndependent12": {
+   "baseline": 11.31769826577169,
+   "fitted": 10.19,
+   "improvementPct": 9.96
+  }
+ },
+ "validated": true,
+ "references": {
+  "pinned": 12,
+  "additional": 20,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_gb5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_a5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_ab6_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_c6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_bb5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_gb5_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_d6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_bb5_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_g6_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_db6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_ab5_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_eb5_sus_rr2.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_d5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_e5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_f5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_g5_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_e6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_f6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_gb6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sfzinstruments/aliexpress-erhu/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/sus/erhu_a6_sus_rr1.wav",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467476/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467477/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467478/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467479/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467480/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467481/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467482/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/467483/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/569838/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/569839/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/569840/",
+   "license": "CC0-1.0"
+  },
+  {
+   "url": "https://freesound.org/people/tarane468/sounds/569841/",
+   "license": "CC0-1.0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/erhu/blind2",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "notes": "5 of 6 numeric params fitted (slideTime untouched: only affects slide articulations, not exercised by sustained note references). Fit used 7 pinned sustained natural notes (gb5/bb5/a5/c6/d6/g6 register) from Karoryfer AliExpress Erhu (CC0); validation used 25 held-out recordings: 5 pinned check-split notes, 8 unseen AliExpress sus notes (d5/e5/f5/g5/e6/f6/gb6/a6), and 12 independent Freesound tarane468 CC0 erhu single notes. All subsets improved. Data note: pinned reference erhu_ab5_sus_rr2.wav is labelled note 80 but sounds 68 (filename ab5, sfz pitch_keycenter 56 shifted +12, measured f0 416 Hz with dominant 2nd harmonic 833 Hz); I used note 68 for that row in validation. bowNoise fitted to the boundary 0 on its 0.01 step grid; brightness 0.09 is near the low end; a slightly softer alternative (brightness 0.15, bowNoise 0.1, resonance 0.45, vibratoDepth 18, vibratoRate 6.45) still validated at 7.6% on val-all and 7.7% on fit. All changes are parameter defaults only; no synthesis bug identified. tsc --noEmit passes."
+}

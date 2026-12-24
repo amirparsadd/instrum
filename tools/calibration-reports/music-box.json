@@ -1,0 +1,153 @@
+{
+ "instrument": "music-box",
+ "file": "packages/instruments/src/experimental/music-box.ts",
+ "changed": {
+  "decay": {
+   "from": 0.5,
+   "to": 0.47
+  },
+  "wobble": {
+   "from": 0.15,
+   "to": 0.05
+  }
+ },
+ "fitLoss": {
+  "baseline": 3.8276,
+  "fitted": 3.642,
+  "improvementPct": 4.85
+ },
+ "validationLoss": {
+  "baseline": 3.823,
+  "fitted": 3.6272,
+  "improvementPct": 5.12
+ },
+ "validated": true,
+ "references": {
+  "pinned": 7,
+  "additional": 16,
+  "additionalUsedClean": 9,
+  "listedInSourcesJson": true
+ },
+ "sources": [
+  {
+   "url": "https://freesound.org/people/xtrgamr/sounds/441630/",
+   "license": "CC-BY 4.0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832392/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732950/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732941/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732942/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732943/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/thomasjaunism/sounds/218459/",
+   "license": "CC0 (Freesound)"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732949/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732948/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732947/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732946/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732945/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/732944/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832342/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832341/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832339/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832338/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832337/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832336/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832335/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832334/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832333/",
+   "license": "CC0"
+  },
+  {
+   "url": "https://freesound.org/people/moodyfingers/sounds/832332/",
+   "license": "CC0"
+  }
+ ],
+ "blindPairsDir": "/Users/amirparsa/.t3/scratch/2026-12-24-i-want-you-to-work-e60251c7/calibration/music-box/blind_final",
+ "check": {
+  "deterministic": true,
+  "gateInvariant": true,
+  "finite": true,
+  "outOfRange": []
+ },
+ "secondaryChecks": {
+  "pinnedFitSplit": {
+   "baseline": 3.5048,
+   "fitted": 3.3439,
+   "improvementPct": 4.59
+  },
+  "pinnedCheckSplit": {
+   "baseline": 5.3721,
+   "fitted": 5.3478,
+   "improvementPct": 0.45
+  },
+  "benchmark800msAll23": {
+   "baseline": 5.715,
+   "candidate": 5.6,
+   "improvementPct": 2.0,
+   "pinned": 4.456,
+   "pinnedCandidate": 4.453
+  },
+  "rowsImproved": "13/16 clean reference rows; 15/16 plain wobble/decay trend"
+ },
+ "notes": "Added 16 CC0 Freesound notes from moodyfingers Hand Crank Music Box B and Wind Up Music Box packs (9 clean single-pitch notes kept; 7 click-like/weak-fundamental phone clips excluded). Broad unconstrained fits wanted brightness~0.94 and decay~0.19-0.25 (15-18% loss drop) but improved only the added phone-box notes and worsened every pinned held-out row (pinned check split +23%, benchmark.py rejected), so rejected as source-overfit and brightness/inharmonicity/mechanism left unchanged (mechanism/inharmonicity had negligible (<0.1%) loss effect). Applied only the robust conservative pair: decay 0.5->0.47 (slightly shorter ring; median real notes ring shorter than default while two long-ring pinned notes prefer >=0.5) and wobble 0.15->0.05 (measured pitch spread of real isolated notes is mostly 0.1-0.6 cents vs ~1.9 cents model at 0.15). Both shifts improve every aggregate (clean train/val/all, pinned fit, pinned check, benchmark 800ms), though wobble alone is marginal (~0.7-2%). 3 long/high pinned rows (32,30,20) worsen <2% each. Calibrate fit-only keys decay+wobble on clean train picked more aggressive .25/.06 which fails pinned holdout, so conservative values were chosen instead."
+}
