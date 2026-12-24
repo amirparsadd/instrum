@@ -298,8 +298,8 @@ function renderHarmonica(ctx: VoiceContext): void {
 
   // ---- Breath / reed air noise ---------------------------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBreath = clamp(1500 + f * 2.4, 1700, 5200);
   const fThroat = clamp(380 + f * 0.6, 380, 900);
   const bpBreath = new SVF(sr, 'bp');

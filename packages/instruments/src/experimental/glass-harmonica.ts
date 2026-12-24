@@ -310,7 +310,7 @@ function renderGlass(ctx: VoiceContext): void {
       8000,
     );
     const bp = new Biquad(sr, 'bandpass', nf, 0.85);
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const nTau = art.struck ? 0.01 + 0.022 * (1 - 0.5 * vel) : 0.035 + att * 0.6;
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;

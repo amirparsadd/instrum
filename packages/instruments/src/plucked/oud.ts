@@ -103,7 +103,7 @@ function addRishaClick(
   const sr = ctx.sampleRate;
   const len = Math.min(ctx.samples - offset, Math.floor(0.024 * sr));
   if (len <= 2) return;
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1700 + brightness * 2900, 800, sr * 0.4), 0.85);
   const tau = 0.0013 + 0.0012 * (1 - brightness);
   const tockF = 540 + brightness * 260;

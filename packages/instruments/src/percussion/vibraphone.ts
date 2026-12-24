@@ -268,7 +268,7 @@ function renderVibraphone(ctx: VoiceContext): void {
   const clickLevel = mallet * (0.25 + 0.75 * Math.pow(vel, 1.3)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.035 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(900 + effHard * 3300 + f0 * 0.5, 450, 8500), 0.7);
     const tau = 0.0064 - 0.0032 * effHard;
     const click = new Float32Array(clickLen);

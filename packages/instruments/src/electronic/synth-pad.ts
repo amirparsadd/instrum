@@ -254,8 +254,8 @@ function renderPad(ctx: VoiceContext): void {
 
   // ---- Optional colour processors (only allocated when used) ----
   const airOn = art.airMix > 0;
-  const noiseL = airOn ? new Noise('pink', ctx.rng) : null;
-  const noiseR = airOn ? new Noise('pink', ctx.rng) : null;
+  const noiseL = airOn ? new Noise('pink', ctx.rng.fork()) : null;
+  const noiseR = airOn ? new Noise('pink', ctx.rng.fork()) : null;
   const airFL = airOn ? new SVF(sr, 'bp') : null;
   const airFR = airOn ? new SVF(sr, 'bp') : null;
   const airGain = art.airMix * 0.95;

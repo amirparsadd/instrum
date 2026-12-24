@@ -249,8 +249,8 @@ function renderRecorder(ctx: VoiceContext): void {
 
   // ---- Breath noise + contact chiff ---------------------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fAir = clamp(f * 3.2, 1500, 5200);
   const fChiff = clamp(1700 + f * 1.9, 1700, 5600);
   const bpAir = new SVF(sr, 'bp');

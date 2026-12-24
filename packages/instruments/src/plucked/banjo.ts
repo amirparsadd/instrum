@@ -271,7 +271,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const clickLevel = pickNoise * art.noiseMul * (0.05 + 0.16 * Math.pow(vel, 1.2));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.016 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2300 + bright * 2600, 1200, 8000), 0.85);
     const tau = 0.0007 + 0.0013 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -285,7 +285,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const snapLevel = art.snap * 0.13 * Math.pow(vel, 1.3);
   if (snapLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.012 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(3600 + bright * 1800, 2400, 7500), 1.1);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;
@@ -298,7 +298,7 @@ function renderBanjo(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.34 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 460, 1.0);
     const thumpHz = 190 + 80 * body;
     for (let i = 0; i < burstLen; i++) {

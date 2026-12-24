@@ -240,8 +240,8 @@ function renderTheremin(ctx: VoiceContext): void {
   // ---- Breath noise (two decorrelated band-passed pink streams) ----
   const breathAmt = breath * art.breathMul;
   const noiseGain = breathAmt * (0.45 + 0.55 * vel) * 1.15;
-  const noiseL = new Noise('pink', ctx.rng);
-  const noiseR = new Noise('pink', ctx.rng);
+  const noiseL = new Noise('pink', ctx.rng.fork());
+  const noiseR = new Noise('pink', ctx.rng.fork());
   const nbpL = new SVF(sr, 'bp');
   const nbpR = new SVF(sr, 'bp');
   const nCutL = clamp(2400 + tEff * 2200, 900, maxCut * 0.8);

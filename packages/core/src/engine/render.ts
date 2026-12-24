@@ -42,10 +42,10 @@ export function normalizeComposition(input: CompositionInput): Composition {
     if (input.tracks.length === 0) throw new Error('Composition has no tracks');
     for (let i = 0; i < input.tracks.length; i++) {
       const t = input.tracks[i]!;
-      if (!t || typeof t.instrument !== 'string') {
-        throw new Error(`Track ${i} is missing an "instrument" id`);
+      if (!t || (typeof t.instrument !== 'string' && t.vst3 === undefined)) {
+        throw new Error(`Track ${i} is missing an "instrument" id (or a "vst3" plugin reference)`);
       }
-      if (!Array.isArray(t.events)) throw new Error(`Track ${i} (${t.instrument}) needs an "events" array`);
+      if (!Array.isArray(t.events)) throw new Error(`Track ${i} (${t.instrument ?? 'vst3'}) needs an "events" array`);
     }
     return input;
   }
@@ -136,6 +136,13 @@ function prepareTrack(
   spb: number,
   sampleRate: number,
 ): { prepared: PreparedTrack; musicEnd: number } {
+  if (track.vst3 !== undefined) {
+    const plugin = typeof track.vst3 === 'string' ? track.vst3 : track.vst3.plugin;
+    throw new Error(
+      `Track ${trackIndex} uses the VST3 plugin "${plugin}". VST3 tracks are rendered by the CLI ("instrum render song.json -o song.wav"), which loads the plugin through instrum-host; remove "vst3" or use a built-in instrument id here.`,
+    );
+  }
+  if (typeof track.instrument !== 'string') throw new Error(`Track ${trackIndex} is missing an "instrument" id`);
   const def = getInstrument(track.instrument);
   const articulationIds = new Set(def.articulations.map((a) => a.id));
   const defaultArticulation =

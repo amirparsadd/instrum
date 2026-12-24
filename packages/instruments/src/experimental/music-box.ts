@@ -228,7 +228,7 @@ function renderMusicBox(ctx: VoiceContext): void {
   const tickLevel = mechanism * art.tickMul * (0.07 + 0.24 * Math.pow(vel, 1.2));
   if (tickLevel > 0.0005) {
     const tickLen = Math.min(samples, Math.floor(0.03 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2400 + brightness * 3400, 1200, 9000), 1.0);
     const hp = new Biquad(sr, 'highpass', 900, 0.7);
     const tau = 0.0012 + 0.0016 * (1 - brightness);
@@ -245,7 +245,7 @@ function renderMusicBox(ctx: VoiceContext): void {
     const d = Math.floor((0.021 + wobEff * 0.007) * sr);
     const len2 = Math.min(samples - d, Math.floor(0.03 * sr));
     if (len2 > 0) {
-      const noise2 = new Noise('white', ctx.rng);
+      const noise2 = new Noise('white', ctx.rng.fork());
       const bp2 = new Biquad(sr, 'bandpass', 1050 + brightness * 950, 1.5);
       for (let i = 0; i < len2; i++) {
         const t = i / sr;

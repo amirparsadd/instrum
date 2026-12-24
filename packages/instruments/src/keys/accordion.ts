@@ -238,7 +238,7 @@ function renderAccordion(ctx: VoiceContext): void {
   const gateSample = Math.min(usable, Math.floor(ctx.gate * sr));
   const stacDecay = Math.exp(-1 / ((0.08 + 0.05 * (1 - vel)) * sr));
   const swellLen = Math.max(0.2, ctx.gate * 0.92);
-  const noise = new Noise('pink', ctx.rng);
+  const noise = new Noise('pink', ctx.rng.fork());
   const airBp = new Biquad(sr, 'bandpass', 1500 + 700 * bright, 0.85);
   const airLevel = air * art.airMul * 0.42;
   const lfoStart = ctx.rng.range(0, TAU);

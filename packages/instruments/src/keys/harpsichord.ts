@@ -260,7 +260,7 @@ function renderHarpsichord(ctx: VoiceContext): void {
   const clickLevel = quill * art.quillMul * (0.06 + 0.3 * Math.pow(vel, 1.3));
   if (clickLevel > 0.0015) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const hp = new Biquad(sr, 'highpass', clamp(1700 + 1400 * bright, 800, 7000), 0.8);
     const bp = new Biquad(sr, 'bandpass', clamp(3200 + 2400 * bright, 1200, 8000), 1.15);
     const thunkLp = new Biquad(sr, 'lowpass', 420, 0.9);

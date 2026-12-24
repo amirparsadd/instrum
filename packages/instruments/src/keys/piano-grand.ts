@@ -175,7 +175,7 @@ function renderPiano(ctx: VoiceContext): void {
   // combinations of the same wooden case modes. Short filtered impacts
   // drive the case rather than adding a fixed bass oscillator to every note.
   if (hammerAmt > .001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const pressure = new Biquad(sr, 'lowpass', .84 / contact.duration, .71);
     const caseModes = [93, 147, 226, 319, 468, 671, 988, 1710].map((freq, i) =>
       new Biquad(sr, 'bandpass', freq, 5 + i * 1.4));

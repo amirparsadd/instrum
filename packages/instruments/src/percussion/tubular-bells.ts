@@ -227,7 +227,7 @@ function renderTubularBells(ctx: VoiceContext): void {
   const strikeLevel = strike * (0.25 + 0.75 * Math.pow(vel, 1.25)) * art.strikeMul;
   const strikeLen = Math.min(ctx.samples, Math.floor(0.06 * sr));
   if (strikeLevel > 0.002 && strikeLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1500 + 3300 * effBright + f0 * 0.7, 900, 9000), 0.85);
     const bpLow = new Biquad(sr, 'bandpass', clamp(160 + f0 * 1.1, 120, 800), 1.2);
     const tau = 0.0098 - 0.0042 * effBright;

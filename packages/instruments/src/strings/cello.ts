@@ -317,7 +317,7 @@ function renderCelloPizz(ctx: VoiceContext, vel: number, brightness: number, bod
   ctx.mix(work, { gain: velGain, pan, length: n });
 
   const clickLen = Math.min(ctx.samples, Math.floor(0.035 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(800 + brightness * 1400, 350, 6000), 0.95);
   for (let i = 0; i < clickLen; i++) {
     const t = i / sr;
@@ -394,7 +394,7 @@ function renderCello(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.02 + 0.085 * rosin * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1600 + effBright * 1800 + (art.noiseAdd ?? 0), 600, 6500), 0.85);
 
   // Growl: tanh saturation that grows with bow force (velocity); hard bowing drives it into a resonant rasp.

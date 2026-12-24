@@ -50,6 +50,12 @@ is accepted; `notes` is accepted as an alias for `events` by the CLI.
 
 ## Composition model
 
+A track normally names a built-in `instrument`. Tracks with a `vst3` field
+(`{ vst3: "Instrum-piano-grand" }` or `{ vst3: { plugin, class?, params? } }`)
+are rendered by the CLI (`instrum render`), which loads them through the native
+`instrum-host` helper and mixes the stems; `renderComposition` itself rejects
+them with a message pointing to the CLI.
+
 - **Beats, not seconds.** `at` and `duration` are in beats at the song's `bpm`
   (default 120). `time` / `durationSec` override with absolute seconds.
 - **Notes.** `note` is a MIDI number or name (`C4` = 60, `A4` = 69, `F#3`, `Bb2`).

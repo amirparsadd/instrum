@@ -171,8 +171,8 @@ function renderDidgeridoo(ctx: VoiceContext): void {
 
   // ---- Sources, formants, envelope -------------------------------------------
   const out = ctx.work;
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const svfLow = new SVF(sr, 'lp');
   const svfF1 = new SVF(sr, 'bp');
   const svfF2 = new SVF(sr, 'bp');

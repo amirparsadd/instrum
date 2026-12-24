@@ -50,11 +50,19 @@ Instrum makes sounds on your device. You can use the studio and command line wit
 
 The local audition keyboard follows the instrument register. Adjust Touch or use pen pressure, hold several keys for up to four seconds, and toggle Room independently of the exported mix. Drum kits in Auto mode map successive keys to different pieces. Key release fades the preview. Render a score to hear the full modeled release and transitions.
 
-## Native VST3 plugins & host
+## VST3 plugins, custom VSTis and the agent DAW
 
 - **Every built-in instrument as a VST3 plugin (macOS, C++).** `pnpm native:vst3:build` produces 74 `Instrum-<id>.vst3` bundles — the original JS engine embedded in a native VST3 wrapper, one plugin per instrument, with host-automatable parameters and an articulation selector.
-- **Headless VST3 host helper.** `instrum-host` (`pnpm native:host:build`) scans installed VST3s, inspects their parameters and renders any third-party VST3 offline to a float WAV.
-- See [native/README.md](native/README.md) for build steps, architecture, verification and limitations. Wiring `instrum-host` into `instrum render` for third-party VST3 tracks is the next step.
+- **Use any VST3 in a song.** `instrum plugins scan` lists installed plugins, `instrum plugins inspect <name>` shows parameters and ids, and an `instrum render` score can put a `"vst3"` field on any track instead of `"instrument"`. Built-in tracks render with the TypeScript engine, VST3 tracks render offline through the native `instrum-host` helper, and the stems are mixed into one WAV.
+- See [native/README.md](native/README.md) for build steps, architecture, verification and limitations.
+
+```json
+{ "title": "Piano + engine bass", "bpm": 100, "environment": "studio", "tracks": [
+  { "instrument": "bass-electric", "events": [{ "note": "E1", "at": 0, "duration": 1 }] },
+  { "vst3": { "plugin": "Instrum-piano-grand", "params": { "Brightness": 0.7 } },
+    "events": [{ "note": 60, "at": 0, "duration": 1, "velocity": 0.8 }] }
+] }
+```
 
 ## Go further
 

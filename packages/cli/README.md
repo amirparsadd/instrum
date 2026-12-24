@@ -73,10 +73,45 @@ tempo, time signature, timing mode, tracks, events, output, warnings) for agents
 
 See [`@instrum/imports`](../imports/README.md) for the mapping tables and API.
 
+## VST3 plugins and custom instruments
+
+`instrum` can drive the native `instrum-host` helper (built with
+`pnpm native:host:build`, found via `$INSTRUM_HOST`, `native/host/build/instrum-host`
+or `PATH`) to use installed VST3 plugins in a song.
+
+```bash
+npx instrum plugins scan                  # installed VST3s (add --json or --path <dir>)
+npx instrum plugins inspect Instrum-piano-grand --json
+npx instrum plugins host                  # resolved path of instrum-host
+```
+
+Give a track a `vst3` field instead of `instrument` and render as usual:
+
+```json
+{ "vst3": "Instrum-piano-grand", "gain": 0.9, "pan": -0.15, "events": [ ... ] }
+{ "vst3": { "plugin": "Instrum-drum-kit", "params": { "4096": 0.077 } }, "events": [ ... ] }
+```
+
+- `plugin` is a bundle path, a bundle name (`Instrum-piano-grand`), or a
+  substring of an installed plugin / class name; `class` filters the class
+  inside a bundle; `params` maps a parameter id (`"4096"`) or title
+  (`"Brightness"`) to a normalized 0..1 value. For Instrum plugins id `4096`
+  selects the articulation (`index / (articulationCount - 1)`).
+- Built-in tracks are rendered by the TypeScript engine (with the composition's
+  environment); VST3 tracks are rendered offline by `instrum-host` and mixed in
+  with their `gain`/`pan`. `--sample-rate`, `--bit-depth`, `--no-normalize`,
+  `--master-gain`, `--tail`, `--no-dither`, `--stats` and `-o -` work as usual.
+- `--env` / the composition environment apply to the built-in part; VST3 stems
+  are mixed dry. VST3 tracks need the native helper (macOS today); plain
+  `renderComposition` in `@instrum/core` rejects tracks with `vst3` and points
+  to the CLI.
+
 ## Commands
 
 | Command | Description |
 | --- | --- |
+| `npx instrum plugins scan [--json]` | List installed VST3 plugins (through `instrum-host`) |
+| `npx instrum plugins inspect <plugin> [--json]` | Show a VST3 plugin's parameters and ids |
 | `npx instrum import <file> [flags]` | Import MIDI / Guitar Pro / MusicXML into an editable score JSON |
 | `npx instrum list [--family f] [--search q] [--json]` | List instruments grouped by family (or structured JSON for agents) |
 | `npx instrum inspect <id> [--json]` | Variables (ranges, defaults, descriptions), movements and demos for one instrument |

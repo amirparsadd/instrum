@@ -110,10 +110,26 @@ export interface NoteEvent {
   detune?: number;
 }
 
+/** Reference to a VST3 plugin rendered by the native `instrum-host` helper (used by the CLI). */
+export interface Vst3TrackTarget {
+  /** Bundle path, plugin display-name substring or bundle name, e.g. "Instrum-piano-grand" or "u-he Diva". */
+  plugin: string;
+  /** Optional class-name filter when the bundle exposes several audio classes. */
+  class?: string;
+  /** Parameter values keyed by parameter id ("0") or parameter title ("Brightness"); normalized 0..1. */
+  params?: Record<string, number>;
+}
+
 export interface Track {
   effects?: Effect[];
-  /** Instrument id, e.g. "piano-grand". */
-  instrument: string;
+  /** Built-in instrument id, e.g. "piano-grand". Required unless `vst3` is set. */
+  instrument?: string;
+  /**
+   * Render this track with a VST3 plugin instead of a built-in instrument.
+   * Only the CLI (`instrum render`) can render VST3 tracks: it calls the native
+   * `instrum-host` helper and mixes the stem with the built-in tracks.
+   */
+  vst3?: string | Vst3TrackTarget;
   name?: string;
   events: NoteEvent[];
   /** Instrument variables applied to every note in the track (notes can override). */
@@ -349,4 +365,10 @@ export interface Rng {
   pick<T>(items: readonly T[]): T;
   sign(): number;
   gaussian(): number;
+  /**
+   * Derive an independent stream from this one (consumes two draws). Use it for
+   * helpers whose number of draws depends on the buffer length, so they cannot
+   * shift the main stream and break gate invariance.
+   */
+  fork(): Rng;
 }

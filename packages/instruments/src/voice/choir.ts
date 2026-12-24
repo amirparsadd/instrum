@@ -281,8 +281,8 @@ function renderChoir(ctx: VoiceContext): void {
     const bpR = new Biquad(sr, 'bandpass', noiseF * 1.07, 0.62);
     const hpL = new Biquad(sr, 'highpass', 420, 0.7);
     const hpR = new Biquad(sr, 'highpass', 420, 0.7);
-    const nzL = new Noise('white', ctx.rng);
-    const nzR = new Noise('white', ctx.rng);
+    const nzL = new Noise('white', ctx.rng.fork());
+    const nzR = new Noise('white', ctx.rng.fork());
     const cross = 0.16 + 0.24 * width;
     const direct = 1 - cross * 0.5;
 

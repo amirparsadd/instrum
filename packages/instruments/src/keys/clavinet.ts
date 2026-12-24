@@ -297,7 +297,7 @@ function renderClavinet(ctx: VoiceContext): void {
   const clickLevel = (0.05 + 0.24 * Math.pow(vel, 1.3)) * art.clickMul * (0.5 + 0.65 * driveAmt + 0.35 * pickup);
   if (clickLevel > 0.0015) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.02 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const hp = new Biquad(sr, 'highpass', 900, 0.8);
     const bp = new Biquad(sr, 'bandpass', clamp(2000 + 1700 * pickup, 1000, 6500), 1.0);
     const click = new Float32Array(clickLen);

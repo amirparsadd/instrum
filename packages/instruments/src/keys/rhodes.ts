@@ -233,7 +233,7 @@ function renderRhodes(ctx: VoiceContext): void {
   const clickLevel = (0.05 + 0.2 * Math.pow(vel, 1.4)) * (0.45 + 0.75 * driveAmt) * bell * art.clickMul;
   if (clickLevel > 0.002) {
     const clickLen = Math.min(usable, Math.floor(0.026 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(
       sr,
       'bandpass',

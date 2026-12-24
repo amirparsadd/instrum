@@ -242,8 +242,8 @@ function renderVocoder(ctx: VoiceContext): void {
   const g3 = (0.26 + 0.3 * carrier) * (art.g3Mul ?? 1);
   const srcNoiseAmp = art.noiseMix * 0.9;
 
-  const nzIn = new Noise('white', ctx.rng);
-  const nzSib = [new Noise('white', ctx.rng), new Noise('white', ctx.rng)];
+  const nzIn = new Noise('white', ctx.rng.fork());
+  const nzSib = [new Noise('white', ctx.rng.fork()), new Noise('white', ctx.rng.fork())];
   const sibF = clamp(4300 + carrier * 2300, 3000, 8500);
   const sibBp = [
     new Biquad(sr, 'bandpass', sibF, 1.15),

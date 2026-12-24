@@ -339,7 +339,7 @@ function renderEnsemblePizz(ctx: VoiceContext, vel: number, brightness: number, 
 
   // Section snap: a soft, slightly wider pluck noise.
   const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1200 + brightness * 1500, 400, 6000), 0.9);
   const work = ctx.work;
   for (let i = 0; i < clickLen; i++) {
@@ -418,7 +418,7 @@ function renderEnsemble(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.015 + 0.07 * bowNoise * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(1900 + effBright * 2000, 700, 7000), 0.75);
   const outL = ctx.out.left;
   const outR = ctx.out.right;

@@ -240,7 +240,7 @@ function renderBowl(ctx: VoiceContext): void {
       const nf = clamp(210 + f * 0.55 + brightness * 900, 180, 3800);
       const bp = new Biquad(sr, 'bandpass', nf, 0.85);
       const lp = new Biquad(sr, 'lowpass', nf * 2.4, 0.7);
-      const noise = new Noise('white', ctx.rng);
+      const noise = new Noise('white', ctx.rng.fork());
       const tau = 0.007 + 0.014 * (1 - vel);
       for (let i = 0; i < burstLen; i++) {
         const t = i / sr;

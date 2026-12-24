@@ -278,7 +278,7 @@ function renderClarinet(ctx: VoiceContext): void {
 
   // ---- breath + tongue noise -----------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp((2200 + brightness * 1100 + (1 - hollowness) * 600) * art.noiseCenterMul, 600, Math.min(8000, nyq * 0.85));
   const bp = new Biquad(sr, 'bandpass', center, 0.92);
   const chiffTau = Math.max(0.005, art.chiffTau);

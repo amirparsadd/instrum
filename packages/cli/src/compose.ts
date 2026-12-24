@@ -374,7 +374,7 @@ export function arrange(brief: Brief) {
   });
   for (const track of tracks) {
     track.events.sort((a, b) => a.at! - b.at!);
-    if (track.name === 'Melody') phraseTrack(track, getInstrument(track.instrument), bpm, longNote >= .8);
+    if (track.name === 'Melody') phraseTrack(track, getInstrument(track.instrument!), bpm, longNote >= .8);
   }
   const title = mood + ' ' + style;
   const score: Composition = { title, bpm, tracks, environment: airy ? 'hall' : preset.room };
@@ -390,7 +390,7 @@ export function arrange(brief: Brief) {
       musicSeconds: +((bars * 240) / bpm).toFixed(2),
       form,
       environment: score.environment,
-      tracks: tracks.map((t) => ({ instrument: t.instrument, role: t.name, notes: t.events.length })),
+      tracks: tracks.map((t) => ({ instrument: t.instrument ?? '', role: t.name, notes: t.events.length })),
     },
   };
 }

@@ -177,9 +177,9 @@ function renderVoicePad(ctx: VoiceContext): void {
   const baseInc = f0 / sr;
 
   // Noise sources: one mono stream for the formants, two for stereo air.
-  const nzIn = new Noise('white', ctx.rng);
-  const nzL = new Noise('white', ctx.rng);
-  const nzR = new Noise('white', ctx.rng);
+  const nzIn = new Noise('white', ctx.rng.fork());
+  const nzL = new Noise('white', ctx.rng.fork());
+  const nzR = new Noise('white', ctx.rng.fork());
   const noiseAmp = art.whispered ? art.noiseIn + breath * 1.3 : breath * art.noiseIn;
   const airLevel = breath * art.airMul * 0.06 * (0.55 + 0.45 * vel);
   const airF = clamp(2200 + brightness * 3800, 1500, 9500);

@@ -266,7 +266,7 @@ function renderBassoon(ctx: VoiceContext): void {
 
   // ---- reed breath + tongue noise ------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp(
     (950 + brightness * 1150 + reed * 550 + body * 180) * art.noiseCenterMul,
     450,

@@ -296,7 +296,7 @@ function renderSax(ctx: VoiceContext): void {
 
   // ---- breath noise, onset bite and slap-tongue burst ----------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const lowReg = 1 - smoothstep(140, 320, f);
   const center = clamp(
     (1900 + brightness * 1200 + body * 700) * art.noiseCenterMul * (1 - 0.18 * lowReg) * (0.9 + 0.25 * bite),

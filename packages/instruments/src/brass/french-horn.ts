@@ -399,7 +399,7 @@ function renderHorn(ctx: VoiceContext): void {
   ctx.mix(tone, { gain: velGain, pan: centerPan });
 
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(950 + effBright * 1400 + (art.specMul ? 500 : 0), 350, 6000);
     const bp = new Biquad(sr, 'bandpass', center, 0.62);
     const chiffDecay = Math.exp(-invSr / (0.026 + 0.016 * (1 - effBright)));

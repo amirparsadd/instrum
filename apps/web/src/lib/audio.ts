@@ -203,7 +203,7 @@ export function auditionKey(
   queue.set(id, score);
   onChange(true);
   dispatch();
-  const oneShot = ['drum-kit', 'drum-808'].includes(score.tracks[0].instrument);
+  const oneShot = ['drum-kit', 'drum-808'].includes(score.tracks[0].instrument ?? '');
   return () => {
     if (oneShot) return;
     released = true;

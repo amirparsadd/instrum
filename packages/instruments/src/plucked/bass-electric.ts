@@ -344,7 +344,7 @@ function renderElectricBass(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.04 + 0.12 * Math.pow(vel, 1.3));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.022 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1300 + bright * 1900 + pickup * 700, 700, 6000), 0.9);
     const tau = 0.0012 + 0.002 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -358,7 +358,7 @@ function renderElectricBass(ctx: VoiceContext): void {
   const snapLevel = art.snap * 0.13 * Math.pow(vel, 1.4);
   if (snapLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.014 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2900 + bright * 1600, 1800, 6500), 1.1);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;
@@ -371,7 +371,7 @@ function renderElectricBass(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.42 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.09 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 300, 1.0);
     const thumpHz = 72 + 10 * sub;
     for (let i = 0; i < burstLen; i++) {

@@ -75,6 +75,16 @@ Instrum-piano-grand.vst3/
     while it is held, crossfading between renders. At note-off it re-renders
     with the exact held time and continues at the same position (later
     realtime renders are crossfaded over ~10 ms).
+  - **Gate invariance:** for 68–70 of the 74 instruments the held part of a
+    voice is now sample-identical whatever the gate is, so the hold/extend/
+    release splice reproduces a single `renderNote(gate = heldTime)` exactly.
+    This came from two fixes in the instruments: shared helpers and noise
+    generators draw from forked RNG streams (`rng.fork()`) instead of shifting
+    the main stream by buffer-length-dependent amounts, and the two string
+    pressure curves that were normalised to the note length
+    (`t / gate`) now use absolute time. Remaining gate-dependent gestures are
+    the release-time articulations (falls, drops, swells, rolls, tremolo,
+    grace birls) and six voices whose held phase still differs by ≤ 5 %.
 - `src/js_context.cpp` wraps a JavaScriptCore global context (system framework,
   no third-party runtime). `src/render_worker.*` is the worker thread with an
   async queue for realtime and a blocking call for offline rendering.
@@ -87,19 +97,19 @@ Instrum-piano-grand.vst3/
   notes take seconds to appear. `instrum-host` is signed with these
   entitlements; DAW plug-in host processes normally allow JIT too, but if a host
   does not, the plugin still works — just with long note latency.
-- **Sustained / gate-normalised instruments are approximate in realtime VST3
-  playback.** 72 of the 74 instruments size parts of their voice from
-  `ctx.samples` / `ctx.duration` (envelopes, swells, vibrato normalised to the
-  note length). Because the real gate is unknown until note-off, held-phase
-  audio differs from a single render at the final gate; `pnpm native:verify`
-  reports 44 sample-exact instruments, 30 "gate-length-dependent" approximations
-  (worst: brass-section, french-horn, saxophone). Offline rendering through
-  `instrum render` / `renderNote` is exact for all of them. A streaming voice
-  API in `@instrum/core` would remove this limitation.
+- **Realtime exactness:** `pnpm native:verify` (see below) reports 68/74
+  sample-exact plugins at a 0.4 s note, 70/74 at 0.9 s and 1.6 s. The
+  approximate ones (voice-pad, electric-string, choir, glass-harmonica,
+  guitar-acoustic, guitar-nylon; ≤ 5 % relative RMS, same length) use
+  gate-normalised gestures internally. Release-time articulations (e.g. a
+  saxophone `fall`, a didgeridoo `drop`, a brass `swell`) are length-aware by
+  design — like a pitch-bend gesture that happens just before note-off — and
+  are approximate in realtime; the offline `renderNote` is exact for all of them.
 - Not yet done: CLAP/AU/AUv3 targets, Windows/Linux builds (the VST3 SDK part is
   portable; the JavaScriptCore choice is not), a custom editor (hosts show the
-  generic slider view), MIDI CC mapping, sample-accurate parameter automation
-  within a block (parameter changes apply to notes started afterwards).
+  generic slider view), MIDI CC mapping, sample-accurate parameter changes
+  inside a block (changes apply to notes that start after them in the next
+  block, not to notes already sounding).
 
 ## 2. Headless host helper (`native/host/`)
 
@@ -142,28 +152,71 @@ instrum-host render  <bundle.vst3 | name> --events <events.json> --out <out.wav>
 - Building: `pnpm native:host:build` (CMake fetches the same pinned VST3 SDK
   into `native/host/build/_deps`).
 
-### Not wired into `instrum` yet
+### Wired into the CLI
 
-The TS CLI does not call `instrum-host` yet. The planned integration:
-`instrum plugins scan|list` wraps `scan`/`inspect`, and a score track may carry
-`{ "vst3": { "id": "...", "params": { ... } } }`; `instrum render` then renders
-built-in tracks with the TS engine and VST3 tracks through `instrum-host render`
-and mixes the stems with the existing core mixer/environment/WAV encoder.
+`instrum plugins` and `instrum render` use `instrum-host` (found through
+`$INSTRUM_HOST`, the repo build at `native/host/build/instrum-host`, or `PATH`):
+
+```sh
+npx instrum plugins scan [--json] [--path dir]        # installed VST3s
+npx instrum plugins inspect Instrum-piano-grand       # parameters + ids
+npx instrum plugins host                              # path of the helper
+
+npx instrum render song.json -o song.wav
+```
+
+A composition track renders through a VST3 plugin when it has a `vst3` field
+instead of `instrument`:
+
+```json
+{
+  "title": "My song", "bpm": 100, "environment": "studio",
+  "tracks": [
+    { "instrument": "bass-electric", "events": [ ... ] },
+    { "name": "Piano", "vst3": "Instrum-piano-grand", "gain": 0.9, "pan": -0.15,
+      "events": [ { "note": 60, "at": 0, "duration": 1, "velocity": 0.8 } ] },
+    { "vst3": { "plugin": "Instrum-drum-kit", "params": { "4096": 0.077 } },
+      "events": [ { "note": 60, "at": 0, "duration": 0.25, "velocity": 0.95 } ] }
+  ]
+}
+```
+
+- `vst3` is either a string (`plugin`) or `{ plugin, class?, params? }`.
+  `plugin` is a bundle path, a bundle name like `Instrum-piano-grand`, or any
+  substring of an installed plugin/class name (resolved by `instrum-host`).
+- `params` maps a parameter id (`"4096"`) or title (`"Brightness"`) to a
+  normalized 0..1 value. For Instrum plugins id `4096` is the articulation
+  selector and its value is `articulationIndex / (articulationCount - 1)`.
+- Track `gain` and `pan` follow the engine's balance law. Events accept note
+  numbers or names, `velocity` 0..1 (or 0..127) and beat (`at`/`duration`) or
+  second (`time`/`durationSec`) timing.
+- `instrum render` renders built-in tracks with the TypeScript engine (with the
+  composition's environment), renders each VST3 track offline through
+  `instrum-host`, mixes the stems, trims trailing silence, peak-normalizes and
+  encodes the WAV. `--sample-rate`, `--bit-depth`, `--no-normalize`,
+  `--master-gain`, `--tail`, `--no-dither` and `-o -` work as usual.
+- The environment applies to the built-in part only; VST3 stems are mixed dry.
+  Mixing VST3 tracks requires the native helper (macOS today); the pure library
+  `renderComposition` rejects tracks with `vst3` and points to the CLI.
+- Typed in `@instrum/core` as `Track.vst3?: string | Vst3TrackTarget`.
 
 ## Verification
 
-`native/vst3/scripts/verify.mjs` (`pnpm native:verify`) renders one 0.4 s note
-through every built `.vst3` using `instrum-host render` and compares the WAV
-against `renderNote()` from `@instrum/core`:
+`native/vst3/scripts/verify.mjs` (`pnpm native:verify`) renders a note through
+every built `.vst3` using `instrum-host render` and compares the WAV against
+`renderNote()` from `@instrum/core`. `--gate <seconds>` (default 0.4) and
+`--only id,id` are supported:
 
 ```
-VST3 wrapper verification: 44/74 plugins are sample-exact with renderNote() …
+VST3 wrapper verification: 68/74 plugins are sample-exact with renderNote() (within 1e-5); 6 gate-length-dependent voices are approximate; 0 failed
+  approximate (held-phase render differs from final-gate render): voice-pad 5%, electric-string 2%, guitar-acoustic 1%, glass-harmonica 1%, guitar-nylon 1%, choir 1%
 ```
 
-Piano, synths, drums, mallets, plucked instruments and most keys are
-bit-identical (max diff ≤ 1 float32 ulp from velocity conversion). The 30
-approximate ones are listed with their relative RMS difference; the release
-region of those is verified to match exactly.
+At `--gate=0.9` and `--gate=1.6` the counts are 70/74 sample-exact with four
+voices within 5 %. Before the gate-invariance fixes the same check reported
+44–46/74 exact and errors up to 93 % (brass-section), 35 % (french-horn),
+31 % (saxophone). Piano, synths, drums, mallets, plucked instruments and most
+keys remain bit-identical (max diff ≤ 1 float32 ulp from velocity conversion).
 
 The Steinberg `validator` also runs automatically after each plugin links
 (47/47 checks pass for every bundle, including 64-bit processing, state

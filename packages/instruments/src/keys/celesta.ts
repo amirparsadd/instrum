@@ -237,7 +237,7 @@ function renderCelesta(ctx: VoiceContext): void {
   const hammerLevel = hammer * art.hammerMul * (0.06 + 0.26 * Math.pow(vel, 1.3));
   if (hammerLevel > 0.0015) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.04 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1900 + 2800 * hard, 900, 7000), 0.95);
     const knockF = clamp(f * 0.5, 150, 620);
     const work = ctx.work;

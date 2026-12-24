@@ -440,7 +440,7 @@ function renderTrumpet(ctx: VoiceContext): void {
 
   // Breath: attack "chiff"/sizzle plus a steady airy bed following the brass envelope.
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1900 + effBright * 2200 + (art.mute ? 700 : 0), 500, 9000);
     const bp = new Biquad(sr, 'bandpass', center, 0.65);
     const chiffDecay = Math.exp(-invSr / (0.016 + 0.012 * (1 - effBright)));

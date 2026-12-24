@@ -345,7 +345,7 @@ function renderErhu(ctx: VoiceContext): void {
   const gL = pg[0];
   const gR = pg[1];
   const noiseGain = (0.016 + 0.085 * bowNoise * art.bowNoiseMul) * (0.45 + 0.55 * vel);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const bp = new Biquad(sr, 'bandpass', clamp(2400 + effBright * 2200 + (art.noiseAdd ?? 0), 800, 7500), 0.8);
   const outL = ctx.out.left;
   const outR = ctx.out.right;

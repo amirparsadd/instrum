@@ -377,7 +377,7 @@ function renderTuba(ctx: VoiceContext): void {
   ctx.mix(tone, { gain: velGain, pan: centerPan });
 
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(620 + effBright * 950, 250, 4500);
     const bp = new Biquad(sr, 'bandpass', center, 0.6);
     const chiffDecay = Math.exp(-invSr / (0.03 + 0.02 * (1 - effBright)));

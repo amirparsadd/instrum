@@ -88,7 +88,7 @@ function renderWobble(ctx: VoiceContext): void {
   const resComp = 1 / (0.8 + 0.13 * q);
 
   const svf = new SVF(sr, 'lp');
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
 
   const attackN = Math.max(1, Math.floor(art.attack * sr));
   const invAttack = 1 / attackN;

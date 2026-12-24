@@ -442,7 +442,7 @@ function renderTrombone(ctx: VoiceContext): void {
   ctx.mix(tone, { gain: velGain, pan: centerPan });
 
   if (breath > 0.001) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1200 + effBright * 1700 + (hasWah ? -150 : 0), 400, 7000);
     const bp = new Biquad(sr, 'bandpass', center, 0.65);
     const chiffDecay = Math.exp(-invSr / (0.02 + 0.014 * (1 - effBright)));

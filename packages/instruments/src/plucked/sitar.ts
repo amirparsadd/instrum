@@ -362,7 +362,7 @@ function renderSitar(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.04 + 0.13 * Math.pow(vel, 1.2));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.018 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2200 + bright * 2400, 1200, 8000), 0.9);
     const tau = 0.0008 + 0.0014 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -376,7 +376,7 @@ function renderSitar(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.32 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.08 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 380, 1.0);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;

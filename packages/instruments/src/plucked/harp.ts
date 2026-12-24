@@ -317,7 +317,7 @@ function renderHarp(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.035 + 0.095 * Math.pow(vel, 1.25));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.024 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1500 + bright * 2300, 800, 6500), 0.75);
     const tau = 0.0016 + 0.0022 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -331,7 +331,7 @@ function renderHarp(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.32 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.09 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 340, 1.0);
     const thumpHz = 105 + 45 * bodyAmt;
     for (let i = 0; i < burstLen; i++) {

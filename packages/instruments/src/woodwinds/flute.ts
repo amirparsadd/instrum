@@ -269,7 +269,7 @@ function renderFlute(ctx: VoiceContext): void {
 
   // ---- shaped breath noise with onset chiff ---------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const registerAir = 0.78 + 0.22 * clamp(f / 440, 0.35, 1.2);
   const center = clamp(
     (1400 + tone * 2300 + brightness * 1000) * registerAir * art.noiseCenterMul,

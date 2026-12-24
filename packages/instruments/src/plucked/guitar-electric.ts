@@ -369,7 +369,7 @@ function renderElectricGuitar(ctx: VoiceContext): void {
   const clickLevel = art.noiseMul * (0.035 + 0.12 * Math.pow(vel, 1.25));
   if (clickLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.02 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1700 + bright * 2300 + pickup * 700, 900, 7000), 0.85);
     const tau = 0.0011 + 0.0018 * (1 - bright);
     for (let i = 0; i < burstLen; i++) {
@@ -383,7 +383,7 @@ function renderElectricGuitar(ctx: VoiceContext): void {
   const thumpLevel = art.thump * 0.36 * Math.pow(vel, 1.5);
   if (thumpLevel > 0.002) {
     const burstLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const lp = new Biquad(sr, 'lowpass', 380, 1.0);
     for (let i = 0; i < burstLen; i++) {
       const t = i / sr;

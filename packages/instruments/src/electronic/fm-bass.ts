@@ -99,7 +99,7 @@ function renderBass(ctx: VoiceContext): void {
   const outGain = 0.66 * (0.15 + 0.85 * Math.pow(vel, 1.15));
 
   const noiseAmt = art.noise * (0.45 + 0.75 * vel);
-  const noise = noiseAmt > 0 ? new Noise('white', ctx.rng) : null;
+  const noise = noiseAmt > 0 ? new Noise('white', ctx.rng.fork()) : null;
 
   const gateSample = Math.max(1, Math.floor(ctx.gate * sr));
   const total = ctx.samples;

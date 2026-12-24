@@ -312,7 +312,7 @@ function renderTimpani(ctx: VoiceContext): void {
   const malletLevel = mallet * (0.25 + 0.75 * Math.pow(vel, 1.25)) * art.malletMul;
   const thudLen = Math.min(ctx.samples, Math.floor(0.08 * sr));
   if (malletLevel > 0.003 && thudLen > 8) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(130 + f0 * 1.4 + effHard * 520, 90, 1400), 0.75);
     const tau = 0.032 - 0.013 * effHard;
     const thud = new Float32Array(thudLen);
@@ -326,7 +326,7 @@ function renderTimpani(ctx: VoiceContext): void {
   // Hard stick / wooden click for the hard-mallet technique.
   if (art.click > 0.001) {
     const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1100 + 1800 * effHard + f0 * 2, 800, 5000), 1.1);
     const click = new Float32Array(clickLen);
     for (let i = 0; i < clickLen; i++) {

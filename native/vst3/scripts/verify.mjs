@@ -27,6 +27,7 @@ const only = onlyArg ? onlyArg.split('=')[1].split(',').filter(Boolean) : undefi
 const limitArg = args.find((a) => a.startsWith('--limit=')) ?? (args.includes('--limit') ? `--limit=${args[args.indexOf('--limit') + 1]}` : undefined);
 const limit = limitArg ? Number(limitArg.split('=')[1]) : Infinity;
 const verbose = args.includes('--verbose');
+const gateArg = args.find((a) => a.startsWith('--gate=')) ?? (args.includes('--gate') ? `--gate=${args[args.indexOf('--gate') + 1]}` : undefined);
 
 const host = join(nativeRoot, 'host/build/instrum-host');
 const releaseDir = join(vst3Root, 'build/VST3/Release');
@@ -37,7 +38,8 @@ const manifest = JSON.parse(readFileSync(join(vst3Root, 'generated/manifest.json
 const plugins = manifest.plugins.filter((p) => !only || only.includes(p.id)).slice(0, limit);
 
 const SAMPLE_RATE = 48000;
-const GATE = 0.4;
+const GATE = gateArg ? Number(gateArg.split('=')[1]) : 0.4;
+if (!(GATE > 0.02)) throw new Error('--gate must be > 0.02 seconds');
 const NOTE = 60;
 const VELOCITY = 0.8;
 

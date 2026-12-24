@@ -255,7 +255,7 @@ function renderHandpan(ctx: VoiceContext): void {
   const slapLevel = slap * (0.28 + 0.72 * Math.pow(vel, 1.2)) * art.slapMul;
   const slapLen = Math.min(ctx.samples, Math.floor(0.07 * sr));
   if (slapLevel > 0.002 && slapLen > 8) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bpLow = new Biquad(sr, 'bandpass', clamp(160 + f0 * 0.5, 120, 460), 0.85);
     const bpMid = new Biquad(sr, 'bandpass', clamp(640 + 560 * effBright, 450, 1800), 1.0);
     const thumpF = clamp(108 + f0 * 0.36, 95, 250);
@@ -274,7 +274,7 @@ function renderHandpan(ctx: VoiceContext): void {
   // Edge stroke: brighter metallic tick.
   if (art.edgeClick > 0.001) {
     const edgeLen = Math.min(ctx.samples, Math.floor(0.04 * sr));
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2400 + 1600 * effBright + f0 * 1.8, 1800, 8500), 1.3);
     const edge = new Float32Array(edgeLen);
     for (let i = 0; i < edgeLen; i++) {

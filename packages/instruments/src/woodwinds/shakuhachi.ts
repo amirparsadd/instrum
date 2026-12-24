@@ -250,8 +250,8 @@ function renderShakuhachi(ctx: VoiceContext): void {
 
   // ---- Breath: body air + low utaguchi + high hiss --------------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBody = clamp(f * 2.15 * art.noiseShift, 900, 4200);
   const fLow = clamp(f * 0.95, 520, 1500);
   const fHiss = clamp(3600 * art.noiseShift + f * 1.2, 2800, 5800);

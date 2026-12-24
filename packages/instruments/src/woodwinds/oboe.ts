@@ -246,7 +246,7 @@ function renderOboe(ctx: VoiceContext): void {
 
   // ---- reed noise + onset burst --------------------------------------------
   const work = ctx.work.subarray(0, active);
-  const noise = new Noise('white', ctx.rng);
+  const noise = new Noise('white', ctx.rng.fork());
   const center = clamp((2500 + brightness * 1100 + reed * 800) * art.noiseCenterMul, 600, Math.min(8000, nyq * 0.85));
   const bp = new Biquad(sr, 'bandpass', center, 0.95);
   const chiffTau = Math.max(0.005, art.chiffTau);

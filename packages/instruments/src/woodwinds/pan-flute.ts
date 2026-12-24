@@ -245,8 +245,8 @@ function renderPanFlute(ctx: VoiceContext): void {
 
   // ---- Air: broad breath noise, jet hiss and onset chuff -------------------
   const airBuf = new Float32Array(n);
-  const pink = new Noise('pink', ctx.rng);
-  const white = new Noise('white', ctx.rng);
+  const pink = new Noise('pink', ctx.rng.fork());
+  const white = new Noise('white', ctx.rng.fork());
   const fBody = clamp(f * 1.7, 650, 3600);
   const fJet = clamp(2400 + f * 2.2, 2400, 5600);
   const fChiff = clamp(900 + f * 1.4, 1200, 4200);

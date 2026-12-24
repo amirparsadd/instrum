@@ -520,7 +520,7 @@ function renderBrassSection(ctx: VoiceContext): void {
   // Ensemble breath / air layer (single centered noise bed).
   if (breath > 0.001 && noiseTabA !== null && noiseTabB !== null) {
     const effBright = clamp01(brightness + (vel - 0.6) * 0.34 + art.brightAdd);
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const center = clamp(1500 + effBright * 1800, 450, 7000);
     const bp = new Biquad(sr, 'bandpass', center, 0.62);
     const chiffDecay = Math.exp(-invSr / (0.02 + 0.014 * (1 - effBright)));

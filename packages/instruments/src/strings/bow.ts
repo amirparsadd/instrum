@@ -14,10 +14,16 @@ export function bowStroke(ctx: VoiceContext, left: Float32Array, right: Float32A
   const friction = new Biquad(sr, 'lowpass', 32, 0.7);
   const drag = new Biquad(sr, 'bandpass', 1700, 1.3);
   const strike = 1 - Math.exp(-1 / (sr * (0.048 - 0.033 * ctx.velocity)));
+  // One friction draw per sample of the whole buffer: keep it on a forked stream so the
+  // caller's main RNG (and the performance model that runs after synthesis) does not
+  // depend on the note's total length.
+  const roughRng = ctx.rng.fork();
   for (let i = 0; i < left.length; i++) {
     const t = i / sr;
-    const rough = ctx.rng.range(-1, 1);
-    const target = 0.72 + friction.process(rough) * 1.6 + 0.43 * ctx.velocity - 0.18 * Math.min(1, t / ctx.gate);
+    const rough = roughRng.range(-1, 1);
+    // Pressure relaxes over the first ~0.9 s of the stroke (absolute time, not a
+    // fraction of the gate) so a held note sounds the same however long it is held.
+    const target = 0.72 + friction.process(rough) * 1.6 + 0.43 * ctx.velocity - 0.18 * Math.min(1, t / 0.9);
     if (t < ctx.gate) pressure += (target - pressure) * strike;
     else pressure *= close;
     const a = l.process(left[i]),

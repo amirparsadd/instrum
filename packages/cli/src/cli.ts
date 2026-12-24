@@ -39,6 +39,7 @@ import {
 import '@instrum/instruments';
 import { GM_DRUM_KITS, importScore } from '@instrum/imports';
 import { arrange, moods, type Brief } from './compose';
+import { findHostBinary, hasVst3Tracks, hostInspect, hostScan, renderCompositionWithVst3 } from './vst3';
 import { wizard, catalog } from './wizard';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
@@ -197,7 +198,9 @@ function summarize(input: CompositionInput): SongSummary {
   const instruments: string[] = [];
   let events = 0;
   for (const t of comp.tracks) {
-    if (!instruments.includes(t.instrument)) instruments.push(t.instrument);
+    const name =
+      t.vst3 !== undefined ? `vst3:${typeof t.vst3 === 'string' ? t.vst3 : t.vst3.plugin}` : t.instrument;
+    if (name && !instruments.includes(name)) instruments.push(name);
     events += t.events.length;
   }
   return {
@@ -463,7 +466,11 @@ function cmdRender(inputPath: string, opts: RenderCliOptions): void {
     if (opts.env !== 'none' && opts.env !== 'dry') getEnvironment(opts.env);
   }
   const outPath = opts.out ?? defaultOutPath(inputPath);
-  const outcome = renderToTarget(overridden, outPath, opts);
+  // Compositions with VST3 tracks are rendered by the native host helper; everything else
+  // stays on the pure TypeScript engine path.
+  const outcome = hasVst3Tracks(overridden)
+    ? renderCompositionWithVst3(overridden, outPath, opts)
+    : renderToTarget(overridden, outPath, opts);
   printRenderSummary(outcome, opts, opts.bitDepth ?? 16);
   if (opts.stats) printStats(outcome, opts);
 }
@@ -933,6 +940,76 @@ function addSongCommands(program: Command) {
     .action(cmdImport);
 }
 
+// ---------------------------------------------------------------------------
+// plugins (VST3 via instrum-host)
+// ---------------------------------------------------------------------------
+
+function collectPaths(value: string, previous: string[]): string[] {
+  return previous.concat([value]);
+}
+
+function addPluginCommands(program: Command): void {
+  const plugins = program
+    .command('plugins')
+    .description('Scan and inspect VST3 plugins through the native instrum-host helper');
+
+  plugins
+    .command('scan', { isDefault: true })
+    .description('List installed VST3 plugins (standard VST3 folders + any --path)')
+    .option('--path <dir>', 'additional VST3 folder to scan (repeatable)', collectPaths, [])
+    .option('--json', 'output machine-readable JSON')
+    .action((opts: { path: string[]; json?: boolean }) => {
+      const result = hostScan(opts.path);
+      if (opts.json) {
+        console.log(JSON.stringify(result));
+        return;
+      }
+      for (const plugin of result.plugins) {
+        console.log(bold(plugin.name) + (plugin.vendor.name ? dim(`  ${plugin.vendor.name}`) : ''));
+        console.log(`  ${dim(plugin.path)}`);
+        for (const cls of plugin.classes) {
+          console.log(
+            `    ${cls.isInstrument ? green('[instrument]') : dim('[audio]     ')} ${cls.name}${cls.subCategories ? dim(`  ${cls.subCategories}`) : ''}${cls.version ? dim(`  v${cls.version}`) : ''}`,
+          );
+        }
+      }
+      for (const problem of result.errors) console.log(yellow('! ') + `${problem.path}: ${problem.error}`);
+      console.log(`\n${result.plugins.length} VST3 bundle${result.plugins.length === 1 ? '' : 's'} found`);
+      if (result.plugins.length === 0) {
+        console.log(dim('Searched: $INSTRUM_VST3_PATH, ~/Library/Audio/Plug-Ins/VST3, /Library/Audio/Plug-Ins/VST3 (+ --path). Build the Instrum plugins with "pnpm native:vst3:build".'));
+      }
+    });
+
+  plugins
+    .command('inspect <plugin>')
+    .description('Instantiate a VST3 plugin (bundle path or name substring) and list its parameters')
+    .option('--class <name>', 'class-name filter when a bundle exposes several audio classes')
+    .option('--path <dir>', 'additional VST3 folder to search (repeatable)', collectPaths, [])
+    .option('--json', 'output machine-readable JSON')
+    .action((plugin: string, opts: { class?: string; path: string[]; json?: boolean }) => {
+      const info = hostInspect(plugin, { class: opts.class, paths: opts.path });
+      if (opts.json) {
+        console.log(JSON.stringify(info));
+        return;
+      }
+      console.log(`${bold(info.name)}${info.vendor ? dim(`  ${info.vendor}`) : ''}`);
+      console.log(`  ${dim(info.path)}`);
+      console.log(`  ${info.subCategories || '(no sub-categories)'}  ·  v${info.version}  ·  cid ${info.cid}`);
+      console.log(`  audio out ${info.audioOutputChannels} ch  ·  event inputs ${info.eventInputs}  ·  ${info.parameters.length} parameter(s)`);
+      for (const p of info.parameters) {
+        console.log(
+          `  ${cyan(`[${String(p.id).padStart(4)}]`)} ${p.title.padEnd(22)} ${dim(p.units.padEnd(6))} default ${p.defaultNormalized.toFixed(3)}  now ${p.normalized.toFixed(3)}`,
+        );
+      }
+      console.log(dim(`\nUse parameters in a score track as: "vst3": { "plugin": ${JSON.stringify(plugin)}, "params": { "3": 0.5 } }`));
+    });
+
+  plugins
+    .command('host')
+    .description('Print the resolved instrum-host helper path')
+    .action(() => console.log(findHostBinary()));
+}
+
 export function createProgram(): Command {
   const program = new Command();
   program
@@ -944,6 +1021,7 @@ export function createProgram(): Command {
     .helpOption('-h, --help', 'display help');
 
   addSongCommands(program);
+  addPluginCommands(program);
   program
     .command('list')
     .description('List every available instrument (grouped by family)')
@@ -982,7 +1060,7 @@ export function createProgram(): Command {
   renderOpts(
     program
       .command('render <song>')
-      .description('Render a JSON composition (or "-" for stdin) to a WAV file'),
+      .description('Render a JSON composition (or "-" for stdin) to a WAV file; tracks with "vst3" use instrum-host'),
   ).action(cmdRender);
 
   renderOpts(

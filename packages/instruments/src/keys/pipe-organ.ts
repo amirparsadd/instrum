@@ -226,10 +226,10 @@ function renderPipeOrgan(ctx: VoiceContext): void {
   const airHpR = new Biquad(sr, 'highpass', 220, 0.7);
   const airBpL = new Biquad(sr, 'bandpass', airCenter, 0.7);
   const airBpR = new Biquad(sr, 'bandpass', airCenter * 1.12, 0.7);
-  const noiseL = new Noise('white', ctx.rng);
-  const noiseR = new Noise('white', ctx.rng);
-  const airNoiseL = new Noise('pink', ctx.rng);
-  const airNoiseR = new Noise('pink', ctx.rng);
+  const noiseL = new Noise('white', ctx.rng.fork());
+  const noiseR = new Noise('white', ctx.rng.fork());
+  const airNoiseL = new Noise('pink', ctx.rng.fork());
+  const airNoiseR = new Noise('pink', ctx.rng.fork());
 
   const chiffLevel = chiff * art.chiffMul * 3.3;
   const airLevel = air * art.airMul * 0.3;

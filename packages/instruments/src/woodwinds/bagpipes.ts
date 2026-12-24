@@ -288,10 +288,10 @@ function renderBagpipes(ctx: VoiceContext): void {
 
   // ---- Blow noise: chanter reed air + a breath of air around the drones -----
   const airAmt = blow * (0.4 + 0.6 * vel);
-  const white = new Noise('white', ctx.rng);
+  const white = new Noise('white', ctx.rng.fork());
   if (airAmt > 0.001 && (chanterActive || dronesLvl > 0.0005)) {
     const airBuf = new Float32Array(n);
-    const pink = new Noise('pink', ctx.rng);
+    const pink = new Noise('pink', ctx.rng.fork());
     const bpReed = new SVF(sr, 'bp');
     const bpDrone = new SVF(sr, 'bp');
     const gReed = chanterActive ? chanterLvl * airAmt * 0.34 : 0;

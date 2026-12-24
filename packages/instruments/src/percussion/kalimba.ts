@@ -233,7 +233,7 @@ function renderKalimba(ctx: VoiceContext): void {
   const clickLevel = clickAmt * (0.28 + 0.72 * Math.pow(vel, 1.25)) * art.clickMul;
   const clickLen = Math.min(ctx.samples, Math.floor(0.03 * sr));
   if (clickLevel > 0.002 && clickLen > 4) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(2100 + 2600 * effTine + f0 * 1.6, 1200, 9500), 0.75);
     const tau = 0.0044 - 0.0022 * effTine;
     const tickF = clamp(f0 * 4.9 + 600, 900, 11000);
@@ -252,7 +252,7 @@ function renderKalimba(ctx: VoiceContext): void {
   const buzzLevel = effBuzz * (0.35 + 0.65 * Math.pow(vel, 1.15));
   const buzzLen = Math.min(ctx.samples, Math.floor(Math.min(ringSeconds, t60 * 1.15 + 0.05) * sr));
   if (buzzLevel > 0.004 && buzzLen > 16) {
-    const noise = new Noise('white', ctx.rng);
+    const noise = new Noise('white', ctx.rng.fork());
     const bp = new Biquad(sr, 'bandpass', clamp(1500 + f0 * 5.5 + 1800 * effTine, 1600, 7000), 1.1);
     const buzzHz = 54 + 18 * (1 - inharm) + f0 * 0.04;
     const wBuzz = (TAU * buzzHz) / sr;
