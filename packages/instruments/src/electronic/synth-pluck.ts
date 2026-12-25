@@ -10,7 +10,7 @@ import {
   softClip,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Synth Pluck.

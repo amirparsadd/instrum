@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.25)
 #
 # Prerequisites (run from the repo root first):
 #   pnpm install
-#   pnpm --filter @instrum/core build
+#   pnpm --filter @instrum-music/core build
 #   node native/vst3/scripts/generate.mjs
 #
 # Then:

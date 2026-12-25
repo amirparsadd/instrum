@@ -48,14 +48,14 @@ packages/instruments/scripts/verify.ts   quality harness
 3. **Export and register it in the family barrel** `src/families/<family>.ts`
    (append to the existing `InstrumentDefinition[]`; `src/index.ts` already
    imports every barrel — only edit it if you add a brand-new barrel).
-4. **Add/refresh a test**: `pnpm --filter @instrum/instruments test` renders all
+4. **Add/refresh a test**: `pnpm --filter @instrum-music/instruments test` renders all
    registered instruments (see `test/instruments.test.ts`); no separate test
    file is needed for ordinary instruments.
 5. **Verify:**
    ```bash
-   pnpm --filter @instrum/core build            # only if you changed core
-   pnpm --filter @instrum/instruments typecheck
-   pnpm --filter @instrum/instruments verify src/families/<family>.ts
+   pnpm --filter @instrum-music/core build            # only if you changed core
+   pnpm --filter @instrum-music/instruments typecheck
+   pnpm --filter @instrum-music/instruments verify src/families/<family>.ts
    ```
    `verify` renders every articulation, a chord, every demo, and sweeps every
    variable at min/max/options. It fails on unknown params/articulations, NaN
@@ -84,7 +84,7 @@ packages/instruments/scripts/verify.ts   quality harness
   normalizes and mixes. Don't rely on master normalization to fix internal
   balance between layers.
 
-## DSP quick reference (all exported from `@instrum/core`)
+## DSP quick reference (all exported from `@instrum-music/core`)
 
 - **Oscillators:** `oscSine(phase)`, `oscSaw(phase, inc)`, `oscSquare(phase, inc)`,
   `oscPulse(phase, inc, width)`, `oscTriangle(phase)`, `advancePhase(phase, inc)`.
@@ -115,8 +115,8 @@ packages/instruments/scripts/verify.ts   quality harness
   with `defineEnvironment({ id, name, description, params, tail, process(buffer, ctx) })`.
   `process` mutates the full stereo mix (including its tail) in place; `tail`
   appends seconds to the bus. Add to `BUILTIN_ENVIRONMENTS`.
-- After any core change: `pnpm --filter @instrum/core build` and
-  `pnpm --filter @instrum/core test` (core tests cover primitive behaviour and
+- After any core change: `pnpm --filter @instrum-music/core build` and
+  `pnpm --filter @instrum-music/core test` (core tests cover primitive behaviour and
   engine semantics — extend them when you change engine behaviour).
 - Engine rendering semantics: `renderComposition(input, options)` is documented
   in `packages/core/src/engine/render.ts`; deterministic per-voice seed is
@@ -135,7 +135,7 @@ packages/instruments/scripts/verify.ts   quality harness
 ## Quality bar for PRs
 
 - New instrument passes full `verify` with zero failures and (ideally) zero
-  warnings; typecheck is clean; `pnpm --filter @instrum/instruments test` passes.
+  warnings; typecheck is clean; `pnpm --filter @instrum-music/instruments test` passes.
 - No edits to reference instruments or unrelated files; keep the diff focused.
 - Public names/articulations are musical, consistent and documented; demos are
   tasteful and demonstrate the instrument's range.

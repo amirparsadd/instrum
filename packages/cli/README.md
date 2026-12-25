@@ -71,7 +71,7 @@ tempo, time signature, timing mode, tracks, events, output, warnings) for agents
 - Warnings (ignored stray note-offs, hanging notes, baked tempo changes) go to
   stderr and are also included in the `--json` result.
 
-See [`@instrum/imports`](../imports/README.md) for the mapping tables and API.
+See [`@instrum-music/imports`](../imports/README.md) for the mapping tables and API.
 
 ## VST3 plugins and custom instruments
 
@@ -103,7 +103,7 @@ Give a track a `vst3` field instead of `instrument` and render as usual:
   `--master-gain`, `--tail`, `--no-dither`, `--stats` and `-o -` work as usual.
 - `--env` / the composition environment is applied to the complete mix (built-in
   tracks and VST3 stems together, appending the space's tail). VST3 tracks need
-  the native helper (macOS today); plain `renderComposition` in `@instrum/core`
+  the native helper (macOS today); plain `renderComposition` in `@instrum-music/core`
   rejects tracks with `vst3` and points to the CLI.
 
 ## Commands
@@ -211,7 +211,7 @@ node packages/cli/dist/index.js list
 
 Layout: `src/index.ts` (entry), `src/cli.ts` (Commander program, commands,
 rendering, skills installer), `test/cli.test.ts`, `scripts/copy-skills.mjs`.
-Runtime dependencies: `@instrum/core`, `@instrum/instruments`, `commander`.
+Runtime dependencies: `@instrum-music/core`, `@instrum-music/instruments`, `commander`.
 
 ### Expressive strings and analysis
 

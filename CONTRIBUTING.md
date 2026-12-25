@@ -36,9 +36,9 @@ this in `pnpm-workspace.yaml` (`allowBuilds: esbuild: true`).
 
 1. Edit `packages/core/src/...`
 2. Add or update tests in `packages/core/test/core.test.ts`.
-3. `pnpm --filter @instrum/core test && pnpm --filter @instrum/core typecheck && pnpm --filter @instrum/core build`
+3. `pnpm --filter @instrum-music/core test && pnpm --filter @instrum-music/core typecheck && pnpm --filter @instrum-music/core build`
 4. `pnpm verify:instruments` (instrument behaviour depends on core — rerun after core changes).
-5. Website typecheck/build (`pnpm --filter @instrum/web build`).
+5. Website typecheck/build (`pnpm --filter @instrum-music/web build`).
 
 ### Add or fix an instrument
 
@@ -48,9 +48,9 @@ Follow `packages/instruments/AUTHORING.md` (or the `instrum-instrument-dev` skil
    `defineInstrument({ ... })`: metadata, 5+ variables, 4+ clearly distinct
    articulations, 1–2 demos, and `render(ctx)`.
 2. Add it to the family barrel's `InstrumentDefinition[]`.
-3. `pnpm --filter @instrum/instruments verify src/families/<family>.ts` until
+3. `pnpm --filter @instrum-music/instruments verify src/families/<family>.ts` until
    all PASS (ideally zero warnings). Use `--quick` while iterating.
-4. `pnpm --filter @instrum/instruments typecheck && pnpm --filter @instrum/instruments test`.
+4. `pnpm --filter @instrum-music/instruments typecheck && pnpm --filter @instrum-music/instruments test`.
 
 Quality bar enforced by tests/verify: unique kebab-case ids, descriptions ≥ 60
 chars, ≥ 3 lowercase tags, every variable labelled + described with valid
@@ -61,7 +61,7 @@ silent at velocity 0, no excessive raw peaks, reasonable render time.
 
 ### Change the importer
 
-`packages/imports/src/` → `pnpm --filter @instrum/imports test && pnpm --filter @instrum/imports typecheck && pnpm --filter @instrum/imports build`.
+`packages/imports/src/` → `pnpm --filter @instrum-music/imports test && pnpm --filter @instrum-music/imports typecheck && pnpm --filter @instrum-music/imports build`.
 The General MIDI map is validated against the real instrument registry in
 `test/gm.test.ts`, so adding/removing instruments or articulations may require
 a map update. Rebuild the CLI after changing imports (`pnpm --filter instrum build`).
@@ -74,8 +74,8 @@ Tests invoke `src/index.ts` through `tsx`, so build only matters for the bundled
 
 ### Change the website
 
-`pnpm --filter @instrum/web dev` (or `pnpm dev`) → http://localhost:5173.
-Before opening a PR: `pnpm --filter @instrum/web build` (runs `tsc --noEmit`).
+`pnpm --filter @instrum-music/web dev` (or `pnpm dev`) → http://localhost:5173.
+Before opening a PR: `pnpm --filter @instrum-music/web build` (runs `tsc --noEmit`).
 The Studio must keep generated scripts in sync with the previewed composition
 (`src/lib/patterns.ts` `buildSong` is the single source of truth).
 
@@ -89,7 +89,7 @@ skills should tell agents to discover them with `inspect`.
 
 ## Style & conventions
 
-- Pure ESM TypeScript, strict mode. No runtime dependencies in `@instrum/core`;
+- Pure ESM TypeScript, strict mode. No runtime dependencies in `@instrum-music/core`;
   keep the engine browser-safe (Node-only code goes in `src/node.ts`).
 - Determinism: engine and instruments must never use `Math.random()`, `Date`,
   or shared mutable module state. Use `ctx.rng` / seeded `createRng`.

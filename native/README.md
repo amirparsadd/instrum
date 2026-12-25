@@ -15,7 +15,7 @@ packages and `pnpm build` / `pnpm test` do not build anything here.
 
 ```sh
 pnpm install
-pnpm --filter @instrum/core build && pnpm --filter @instrum/instruments build
+pnpm --filter @instrum-music/core build && pnpm --filter @instrum-music/instruments build
 pnpm native:vst3:build     # generate 74 JS bundles + metadata, fetch VST3 SDK, build 74 .vst3
 pnpm native:host:build     # build instrum-host
 pnpm native:verify         # render every plugin through instrum-host and diff against renderNote()
@@ -41,13 +41,13 @@ JavaScriptCore.**
 ```
 Instrum-piano-grand.vst3/
   Contents/MacOS/Instrum-piano-grand      # generic C++ runtime + this plugin's entry
-  Contents/Resources/piano-grand.js       # @instrum/core + piano-grand + performance model + bridge
+  Contents/Resources/piano-grand.js       # @instrum-music/core + piano-grand + performance model + bridge
   Contents/Resources/moduleinfo.json
   Contents/Info.plist
 ```
 
 - `scripts/generate.mjs` (Node + esbuild) bundles
-  `bridge/entry.ts` + `@instrum/core` + one instrument (sources) into a ~35 KB
+  `bridge/entry.ts` + `@instrum-music/core` + one instrument (sources) into a ~35 KB
   script exposing `globalThis.__instrum.renderNote(requestJson)`. It mirrors
   `packages/instruments/src/index.ts`, including the `withPerformance` wrapper,
   so the plugin matches the published instrument exactly. It also emits
@@ -198,16 +198,16 @@ instead of `instrument`:
   `--master-gain`, `--tail`, `--no-dither` and `-o -` work as usual.
 - The composition's environment (`--env` / `environment`) is applied to the
   complete mix — built-in tracks and VST3 stems together — via
-  `applyEnvironment()` from `@instrum/core`, appending the space's tail.
+  `applyEnvironment()` from `@instrum-music/core`, appending the space's tail.
   Mixing VST3 tracks requires the native helper (macOS today); the pure library
   `renderComposition` rejects tracks with `vst3` and points to the CLI.
-- Typed in `@instrum/core` as `Track.vst3?: string | Vst3TrackTarget`.
+- Typed in `@instrum-music/core` as `Track.vst3?: string | Vst3TrackTarget`.
 
 ## Verification
 
 `native/vst3/scripts/verify.mjs` (`pnpm native:verify`) renders a note through
 every built `.vst3` using `instrum-host render` and compares the WAV against
-`renderNote()` from `@instrum/core`. `--gate <seconds>` (default 0.4) and
+`renderNote()` from `@instrum-music/core`. `--gate <seconds>` (default 0.4) and
 `--only id,id` are supported:
 
 ```

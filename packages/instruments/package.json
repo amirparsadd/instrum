@@ -1,5 +1,5 @@
 {
-  "name": "@instrum/instruments",
+  "name": "@instrum-music/instruments",
   "version": "0.3.0",
   "description": "The Instrum instrument library: synthesised pianos, guitars, strings, brass, winds, drums, mallets, synths and more — every one with articulations, variables and demo riffs.",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "verify": "tsx scripts/verify.ts"
   },
   "dependencies": {
-    "@instrum/core": "workspace:*"
+    "@instrum-music/core": "workspace:*"
   },
   "keywords": [
     "instrum",

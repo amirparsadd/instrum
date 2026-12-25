@@ -1,6 +1,6 @@
 import { electricString } from '../plucked/electric-string';
 import { guitarNylon } from '../plucked/guitar-nylon';
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { guitarElectric } from '../plucked/guitar-electric';
 import { bassElectric } from '../plucked/bass-electric';
 import { ukulele } from '../plucked/ukulele';

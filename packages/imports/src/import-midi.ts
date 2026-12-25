@@ -1,4 +1,4 @@
-import type { Composition, NoteEvent, Track } from '@instrum/core';
+import type { Composition, NoteEvent, Track } from '@instrum-music/core';
 import { gmDrumArticulation, gmInstrument, gmProgramName } from './gm';
 import { parseMidi, type MidiEvent, type MidiTrackData, type ParsedMidi } from './midi/parse';
 

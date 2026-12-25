@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { choir } from '../voice/choir';
 import { voicePad } from '../voice/voice-pad';
 import { vocoder } from '../voice/vocoder';

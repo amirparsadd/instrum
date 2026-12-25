@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { bagpipes } from '../woodwinds/bagpipes';
 import { didgeridoo } from '../woodwinds/didgeridoo';
 import { harmonica } from '../woodwinds/harmonica';

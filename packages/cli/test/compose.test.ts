@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { renderComposition } from '@instrum/core';
-import '@instrum/instruments';
+import { renderComposition } from '@instrum-music/core';
+import '@instrum-music/instruments';
 import { arrange, styles, moods } from '../src/compose';
 
 describe('song generation', () => {

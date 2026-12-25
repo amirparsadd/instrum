@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { renderComposition, analyzeReference, type NoteEvent } from '@instrum/core';
+import { renderComposition, analyzeReference, type NoteEvent } from '@instrum-music/core';
 import '../src/index';
 function play(event: Partial<NoteEvent>) {
   return renderComposition(

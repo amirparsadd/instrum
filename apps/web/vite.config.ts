@@ -8,8 +8,8 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: {
-      '@instrum/core': fileURLToPath(new URL('../../packages/core/src/index.ts', import.meta.url)),
-      '@instrum/instruments': fileURLToPath(
+      '@instrum-music/core': fileURLToPath(new URL('../../packages/core/src/index.ts', import.meta.url)),
+      '@instrum-music/instruments': fileURLToPath(
         new URL('../../packages/instruments/src/index.ts', import.meta.url),
       ),
     },

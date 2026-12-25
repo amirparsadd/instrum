@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getInstrument, renderComposition, renderNote } from '@instrum/core';
+import { getInstrument, renderComposition, renderNote } from '@instrum-music/core';
 import '../src/index';
 
 describe('renderNote', () => {

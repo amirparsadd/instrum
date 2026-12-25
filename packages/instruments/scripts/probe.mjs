@@ -1,6 +1,6 @@
 // Analysis-only bridge. One isolated measurement per line, never a sequence.
 import { createInterface } from 'node:readline';
-import { getInstrument, renderComposition } from '@instrum/core';
+import { getInstrument, renderComposition } from '@instrum-music/core';
 import '../dist/index.js';
 
 for await (const line of createInterface({ input: process.stdin })) {

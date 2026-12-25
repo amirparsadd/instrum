@@ -2,7 +2,7 @@
 
 Complete field-by-field reference for the JSON accepted by
 `instrum render song.json -o song.wav`. Also valid as the object passed to
-`renderComposition()` from `@instrum/core`.
+`renderComposition()` from `@instrum-music/core`.
 
 ## Three equivalent shapes
 

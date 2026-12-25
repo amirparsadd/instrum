@@ -7,7 +7,7 @@
  *   generated/plugins.cmake       instrument id list for CMake
  *   generated/manifest.json       machine-readable list for tests and tooling
  *
- * Usage (from the repo root, after `pnpm --filter @instrum/core build`):
+ * Usage (from the repo root, after `pnpm --filter @instrum-music/core build`):
  *   node native/vst3/scripts/generate.mjs [--only piano-grand,rhodes]
  */
 import { createHash } from 'node:crypto';
@@ -15,8 +15,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { listInstruments } from '@instrum/core';
-import '@instrum/instruments';
+import { listInstruments } from '@instrum-music/core';
+import '@instrum-music/instruments';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const nativeRoot = resolve(here, '..');
@@ -167,7 +167,7 @@ async function bundleInstrument(def, sourcePath) {
 }
 
 const all = listInstruments();
-if (all.length === 0) throw new Error('No instruments registered — build @instrum/instruments first (pnpm --filter @instrum/instruments build)');
+if (all.length === 0) throw new Error('No instruments registered — build @instrum-music/instruments first (pnpm --filter @instrum-music/instruments build)');
 const sources = findInstrumentSources();
 const missing = all.filter((d) => !sources.has(d.id));
 if (missing.length) throw new Error(`No source file found for instruments: ${missing.map((d) => d.id).join(', ')}`);

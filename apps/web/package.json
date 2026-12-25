@@ -1,5 +1,5 @@
 {
-  "name": "@instrum/web",
+  "name": "@instrum-music/web",
   "version": "0.1.0",
   "private": true,
   "description": "Instrum website — instrument studio, script generator and agent skills hub.",
@@ -19,8 +19,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@instrum/core": "workspace:*",
-    "@instrum/instruments": "workspace:*",
+    "@instrum-music/core": "workspace:*",
+    "@instrum-music/instruments": "workspace:*",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.4.0",

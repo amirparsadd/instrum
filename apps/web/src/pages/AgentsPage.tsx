@@ -83,7 +83,7 @@ const stats = JSON.parse(
 if (stats.nonFinite > 0 || stats.silent) throw new Error('Render was broken: ' + JSON.stringify(stats));
 
 // 3. Or skip the CLI entirely and call the engine in-process:
-//    npm install @instrum/core @instrum/instruments
+//    npm install @instrum-music/core @instrum-music/instruments
 //    renderComposition(song) -> { left, right, sampleRate, duration, peak }`;
 
 const SKILL_ICONS: Record<string, 'wave' | 'keys' | 'electronic' | 'sparkle'> = {

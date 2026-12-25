@@ -1,4 +1,4 @@
-import { defineInstrument, type NoteEvent } from '@instrum/core';
+import { defineInstrument, type NoteEvent } from '@instrum-music/core';
 import { renderString } from './guitar-string';
 
 // Chord strums: each string enters 0.03 beats after the previous one.

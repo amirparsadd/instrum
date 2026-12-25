@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { drumKit } from '../percussion/drum-kit';
 import { drum808 } from '../percussion/drum-808';
 import { djembe } from '../percussion/djembe';

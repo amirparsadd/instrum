@@ -8,7 +8,7 @@ import {
   oscSquare,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * TR-808-style analog drum machine.

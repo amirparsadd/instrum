@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { fmBell } from '../electronic/fm-bell';
 import { fmBass } from '../electronic/fm-bass';
 import { fmKeys } from '../electronic/fm-keys';

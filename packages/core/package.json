@@ -1,5 +1,5 @@
 {
-  "name": "@instrum/core",
+  "name": "@instrum-music/core",
   "version": "0.3.0",
   "description": "Deterministic offline synthesis engine, DSP toolkit and composition renderer that powers Instrum.",
   "license": "MIT",

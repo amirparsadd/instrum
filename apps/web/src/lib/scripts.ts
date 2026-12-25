@@ -24,11 +24,11 @@ export function compositionJson(composition: Composition): string {
 export function compositionTypeScript(composition: Composition, def: InstrumentDefinition): string {
   const wav = wavFileName(def);
   return `import { writeFileSync } from 'node:fs';
-import { encodeWav, renderComposition, type Composition } from '@instrum/core';
-import '@instrum/instruments';
+import { encodeWav, renderComposition, type Composition } from '@instrum-music/core';
+import '@instrum-music/instruments';
 
 // Instrum song script for "${composition.title ?? def.name}".
-// Setup:  npm install @instrum/core @instrum/instruments
+// Setup:  npm install @instrum-music/core @instrum-music/instruments
 // Run:    npx tsx ${def.id}-song.ts
 const song: Composition = ${JSON.stringify(composition, null, 2)};
 

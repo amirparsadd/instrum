@@ -1,4 +1,4 @@
-import { Biquad, type InstrumentDefinition, type InstrumentFamily, type VoiceContext } from '@instrum/core';
+import { Biquad, type InstrumentDefinition, type InstrumentFamily, type VoiceContext } from '@instrum-music/core';
 
 // Pitch scatter (cents), pressure fluctuation, spectral pivot (Hz),
 // soft-to-hard shelf range (dB), and additional velocity exponent.

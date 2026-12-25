@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { flute } from '../woodwinds/flute';
 import { oboe } from '../woodwinds/oboe';
 import { clarinet } from '../woodwinds/clarinet';

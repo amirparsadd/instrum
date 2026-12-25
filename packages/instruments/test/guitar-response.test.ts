@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderComposition } from '@instrum/core';
+import { renderComposition } from '@instrum-music/core';
 import '../src/index';
 
 describe('acoustic string response', () => {

@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { pianoGrand } from '../keys/piano-grand';
 import { guitarAcoustic } from '../plucked/guitar-acoustic';
 import { violin } from '../strings/violin';

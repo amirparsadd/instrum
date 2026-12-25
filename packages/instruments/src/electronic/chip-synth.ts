@@ -8,7 +8,7 @@ import {
   smoothstep,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * 8-Bit Chip Synth.

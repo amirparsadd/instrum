@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { synthLead } from '../electronic/synth-lead';
 import { synthBass } from '../electronic/synth-bass';
 import { synthPad } from '../electronic/synth-pad';

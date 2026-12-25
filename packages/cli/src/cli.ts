@@ -35,9 +35,9 @@ import {
   type RenderedAudio,
   type Score,
   type WavEncodeOptions,
-} from '@instrum/core';
-import '@instrum/instruments';
-import { GM_DRUM_KITS, importScore } from '@instrum/imports';
+} from '@instrum-music/core';
+import '@instrum-music/instruments';
+import { GM_DRUM_KITS, importScore } from '@instrum-music/imports';
 import { arrange, moods, type Brief } from './compose';
 import { findHostBinary, hasVst3Tracks, hostInspect, hostScan, renderCompositionWithVst3 } from './vst3';
 import { wizard, catalog } from './wizard';
@@ -605,8 +605,8 @@ function cmdInit(name: string | undefined, opts: { instrument?: string; out?: st
   if (opts.ts) {
     const wavName = outFile.replace(/\.ts$/, '') + '.wav';
     content = `import { writeFileSync } from 'node:fs';
-import { encodeWav, renderComposition, type Composition } from '@instrum/core';
-import '@instrum/instruments';
+import { encodeWav, renderComposition, type Composition } from '@instrum-music/core';
+import '@instrum-music/instruments';
 
 // Edit the composition below, then run:  npx tsx ${outFile}
 const song: Composition = ${JSON.stringify(composition, null, 2)};
@@ -623,7 +623,7 @@ console.log(\`Rendered "\${song.title}" — \${audio.duration.toFixed(2)}s → $
   writeFileSync(target, content);
   console.log(`${green('✓')} Created ${cyan(outFile)} ${dim(`(${def.id} starter sketch)`)}`);
   if (opts.ts) {
-    console.log(`  Next: ${cyan(`npx tsx ${outFile}`)} ${dim('(requires @instrum/core and @instrum/instruments installed)')}`);
+    console.log(`  Next: ${cyan(`npx tsx ${outFile}`)} ${dim('(requires @instrum-music/core and @instrum-music/instruments installed)')}`);
   } else {
     console.log(`  Next: ${cyan(`npx instrum render ${outFile} -o ${outFile.replace(/\.json$/, '')}.wav`)}`);
     console.log(`  Or:   ${cyan(`npx instrum play ${outFile}`)}`);

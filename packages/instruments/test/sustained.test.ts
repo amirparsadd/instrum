@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderComposition, type VoiceContext } from '@instrum/core';
+import { renderComposition, type VoiceContext } from '@instrum-music/core';
 import { connection } from '../src/air-column';
 import '../src/index';
 

@@ -1,7 +1,7 @@
 import { pianoBoard, sharedStrings } from './resonance';
 import { withPerformance } from './performance';
-import '@instrum/core';
-import type { InstrumentDefinition } from '@instrum/core';
+import '@instrum-music/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { referenceInstruments } from './families/reference';
 import { keysInstruments } from './families/keys';
 import { stringsInstruments } from './families/strings';

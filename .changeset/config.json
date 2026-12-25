@@ -2,10 +2,10 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["instrum", "@instrum/core", "@instrum/instruments"]],
+  "fixed": [["instrum", "@instrum-music/core", "@instrum-music/instruments"]],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@instrum/web"]
+  "ignore": ["@instrum-music/web"]
 }

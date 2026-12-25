@@ -1,4 +1,4 @@
-import { defineInstrument } from '@instrum/core';
+import { defineInstrument } from '@instrum-music/core';
 import { guitarAcoustic } from './guitar-acoustic';
 import { renderString } from './guitar-string';
 

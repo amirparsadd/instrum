@@ -10,7 +10,7 @@ import {
   panGains,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Erhu (Chinese two-string spike fiddle).

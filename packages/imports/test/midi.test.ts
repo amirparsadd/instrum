@@ -365,8 +365,8 @@ describe('importMidi', () => {
   });
 
   it('produces a composition the Instrum engine can render', async () => {
-    const { renderComposition } = await import('@instrum/core');
-    await import('@instrum/instruments');
+    const { renderComposition } = await import('@instrum-music/core');
+    await import('@instrum-music/instruments');
     const bytes = encodeMidi({
       tpq: 480,
       tracks: [

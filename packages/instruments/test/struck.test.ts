@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createRng, renderComposition } from '@instrum/core';
+import { createRng, renderComposition } from '@instrum-music/core';
 import '../src/index';
 import { impact } from '../src/percussion/impact';
 

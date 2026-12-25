@@ -266,8 +266,8 @@ describe('instrum CLI', () => {
     const ts = run(['init', 'code-song', '--instrument', 'violin', '--ts'], { cwd: work });
     expect(ts.status).toBe(0);
     const tsFile = readFileSync(join(work, 'code-song.ts'), 'utf8');
-    expect(tsFile).toContain("from '@instrum/core'");
-    expect(tsFile).toContain("import '@instrum/instruments'");
+    expect(tsFile).toContain("from '@instrum-music/core'");
+    expect(tsFile).toContain("import '@instrum-music/instruments'");
     expect(tsFile).toContain('renderComposition');
     expect(tsFile).toContain('"instrument": "violin"');
   });

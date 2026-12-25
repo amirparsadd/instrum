@@ -224,8 +224,8 @@ examples in the **instrum-compose** skill (install with
 ## Library usage (TypeScript / Node / browser)
 
 ```ts
-import { renderComposition, encodeWav, type Composition } from '@instrum/core';
-import '@instrum/instruments'; // registers every instrument
+import { renderComposition, encodeWav, type Composition } from '@instrum-music/core';
+import '@instrum-music/instruments'; // registers every instrument
 import { writeFileSync } from 'node:fs';
 
 const song: Composition = { bpm: 90, environment: 'hall', tracks: [ /* ... */ ] };
@@ -234,7 +234,7 @@ writeFileSync('song.wav', encodeWav(audio, { bitDepth: 16 }));
 ```
 
 `renderComposition` returns `{ left, right, sampleRate, duration, peak }` —
-usable with Web Audio, or write it with `@instrum/core/node` (`writeWavFile`,
+usable with Web Audio, or write it with `@instrum-music/core/node` (`writeWavFile`,
 `renderToWavFile`).
 
 ## Do / don't

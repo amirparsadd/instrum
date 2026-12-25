@@ -8,7 +8,7 @@ import {
   defineInstrument,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Taiko — huge Japanese ensemble drums (odaiko / chu-daiko).

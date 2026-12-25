@@ -1,4 +1,4 @@
-import { clamp, type VoiceContext } from '@instrum/core';
+import { clamp, type VoiceContext } from '@instrum-music/core';
 
 /** Approximate the force spectrum of a finite, rounded hammer or mallet pulse.
  * Contact shortens as felt compresses. On a quick restrike the shorter travel

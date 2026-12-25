@@ -5,7 +5,7 @@ export default defineConfig({
   format: ['esm'],
   // The imports package and alphaTab (used for Guitar Pro / MusicXML) are bundled
   // and split into a lazy chunk so `instrum make` / `render` start without loading them.
-  noExternal: ['@instrum/core', '@instrum/instruments', '@instrum/imports', '@coderline/alphatab'],
+  noExternal: ['@instrum-music/core', '@instrum-music/instruments', '@instrum-music/imports', '@coderline/alphatab'],
   splitting: true,
   dts: false,
   clean: true,

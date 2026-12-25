@@ -22,7 +22,7 @@ import {
   type InstrumentDefinition,
   type NoteEvent,
   type ParamOverrides,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');

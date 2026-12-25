@@ -1,4 +1,4 @@
-import type { InstrumentDefinition, ResonanceEvent } from '@instrum/core';
+import type { InstrumentDefinition, ResonanceEvent } from '@instrum-music/core';
 
 type Coupling = NonNullable<InstrumentDefinition['resonate']>;
 type Contact = { frame: number; held: boolean };

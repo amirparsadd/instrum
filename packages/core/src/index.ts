@@ -1,5 +1,5 @@
 /**
- * @instrum/core — deterministic music synthesis engine, DSP toolkit and
+ * @instrum-music/core — deterministic music synthesis engine, DSP toolkit and
  * composition renderer.
  */
 

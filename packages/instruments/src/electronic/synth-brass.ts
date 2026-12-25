@@ -8,7 +8,7 @@ import {
   smoothstep,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Synth Brass Stack — classic polyphonic analog brass.

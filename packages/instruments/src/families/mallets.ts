@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { marimba } from '../percussion/marimba';
 import { vibraphone } from '../percussion/vibraphone';
 import { glockenspiel } from '../percussion/glockenspiel';

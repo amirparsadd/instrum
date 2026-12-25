@@ -1,7 +1,7 @@
 // Run after building core and instruments. Render without normalization to expose
 // gain and velocity problems, then level-match each example for listening.
 import { instruments } from '../dist/index.js';
-import { renderComposition, encodeWav, noteToMidi } from '@instrum/core';
+import { renderComposition, encodeWav, noteToMidi } from '@instrum-music/core';
 import { writeFileSync } from 'node:fs';
 const sampleRate = 32000;
 const output = process.argv[2] ?? 'audition';

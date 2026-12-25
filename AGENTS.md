@@ -8,9 +8,9 @@ Instrum itself, MIDI, Guitar Pro or MusicXML. Tagline: *The DAW for your agents.
 ## Repository layout
 
 ```
-packages/core          @instrum/core        — DSP toolkit, composition renderer, WAV encoder, environments
-packages/instruments   @instrum/instruments — 74 synthesized instruments (side-effect registers them on import)
-packages/imports       @instrum/imports     — MIDI / Guitar Pro (GP3–GP7) / MusicXML import, GM instrument map
+packages/core          @instrum-music/core        — DSP toolkit, composition renderer, WAV encoder, environments
+packages/instruments   @instrum-music/instruments — 74 synthesized instruments (side-effect registers them on import)
+packages/imports       @instrum-music/imports     — MIDI / Guitar Pro (GP3–GP7) / MusicXML import, GM instrument map
 packages/cli           instrum              — `npx instrum` CLI (make, import, render, list, inspect, play, skills, ...)
 apps/web                                    — marketing site + instrument studio + script generator (Vite + React)
 skills/                                     — agentic skills (SKILL.md files) bundled into the CLI
@@ -29,11 +29,11 @@ Key docs:
 ## Conventions
 
 - Pure TypeScript ESM, strict mode, Node >= 20, pnpm workspaces, tsup builds, vitest tests.
-- Core is runtime-agnostic (browser + Node). Node-only helpers live in `@instrum/core/node`.
+- Core is runtime-agnostic (browser + Node). Node-only helpers live in `@instrum-music/core/node`.
 - Determinism: never use `Math.random()` in engine/instrument code — use the seeded RNG.
 - Instruments live one-per-file under `packages/instruments/src/<folder>/` and are
   collected in a family barrel under `src/families/`; `src/index.ts` composes all barrels.
-- `@instrum/imports` converts any score to a plain `Composition` from `@instrum/core`.
+- `@instrum-music/imports` converts any score to a plain `Composition` from `@instrum-music/core`.
   MIDI parsing is dependency-free; Guitar Pro / MusicXML use `@coderline/alphatab`
   (lazy, dynamic import) and feed the generated Standard MIDI Files through the same
   MIDI importer. The GM map (`src/gm.ts`) is validated against the real instrument
@@ -41,9 +41,9 @@ Key docs:
 - The CLI bundles `core`, `instruments`, `imports` and alphaTab; alphaTab is split
   into a lazy chunk (`dist/alphaTab-*.js`), so keep `splitting: true` in
   `packages/cli/tsup.config.ts`.
-- After changing core, rebuild it (`pnpm --filter @instrum/core build`) before running
+- After changing core, rebuild it (`pnpm --filter @instrum-music/core build`) before running
   instrument verification or CLI work.
-- Verify instruments with `pnpm --filter @instrum/instruments verify [barrel] [--quick]`.
+- Verify instruments with `pnpm --filter @instrum-music/instruments verify [barrel] [--quick]`.
 - Build everything with `pnpm build`; test with `pnpm test`.
 
 ## Native (VST3) tooling — `native/`
@@ -61,9 +61,9 @@ Key docs:
   float WAV, offline). Build: `pnpm native:host:build`.
 - `packages/cli/src/vst3.ts` bridges the CLI to `instrum-host`: `instrum plugins
   scan|inspect|host`, and `instrum render` mixes built-in tracks with tracks
-  that carry `vst3` (`Track.vst3` in `@instrum/core`). `renderComposition`
+  that carry `vst3` (`Track.vst3` in `@instrum-music/core`). `renderComposition`
   rejects VST3 tracks with a pointer to the CLI; the composition's environment is
-  applied to the full mix through `applyEnvironment()` in `@instrum/core`.
+  applied to the full mix through `applyEnvironment()` in `@instrum-music/core`.
   `packages/cli/test/vst3.test.ts`
   skips the native tests when the host/plugins are not built.
 - Instrument gate invariance: per-sample noise loops and length-proportional

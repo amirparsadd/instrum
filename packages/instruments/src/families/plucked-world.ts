@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { koto } from '../plucked/koto';
 import { guzheng } from '../plucked/guzheng';
 import { oud } from '../plucked/oud';

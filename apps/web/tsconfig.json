@@ -8,8 +8,8 @@
     "declaration": false,
     "sourceMap": false,
     "paths": {
-      "@instrum/core": ["../../packages/core/src/index.ts"],
-      "@instrum/instruments": ["../../packages/instruments/src/index.ts"]
+      "@instrum-music/core": ["../../packages/core/src/index.ts"],
+      "@instrum-music/instruments": ["../../packages/instruments/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

@@ -11,7 +11,7 @@ import {
   smoothstep,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Analog Lead Synth.

@@ -1,4 +1,4 @@
-import { Biquad, bounded, curve, defineInstrument, TAU, type VoiceContext } from '@instrum/core';
+import { Biquad, bounded, curve, defineInstrument, TAU, type VoiceContext } from '@instrum-music/core';
 
 const controls = [
   ['brightness', 'Brightness', 0.9, 'Level of upper string modes'],

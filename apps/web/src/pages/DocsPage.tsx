@@ -41,8 +41,8 @@ const SONG_EXAMPLE = `{
   ]
 }`;
 
-const LIBRARY_CODE = `import { encodeWav, renderComposition, type Composition } from '@instrum/core';
-import '@instrum/instruments'; // registers every instrument
+const LIBRARY_CODE = `import { encodeWav, renderComposition, type Composition } from '@instrum-music/core';
+import '@instrum-music/instruments'; // registers every instrument
 
 const song: Composition = {
   bpm: 90,
@@ -64,8 +64,8 @@ const audio = renderComposition(song, { sampleRate: 48000 });
 // audio: { left, right, sampleRate, duration, peak, channels: 2 }
 const wavBytes = encodeWav(audio, { bitDepth: 16 });`;
 
-const NODE_CODE = `import { renderToWavFile } from '@instrum/core/node';
-import '@instrum/instruments';
+const NODE_CODE = `import { renderToWavFile } from '@instrum-music/core/node';
+import '@instrum-music/instruments';
 
 const audio = renderToWavFile('song.wav', song, { sampleRate: 48000 }, { bitDepth: 24 });
 console.log(\`Wrote song.wav — \${audio.duration.toFixed(1)}s, peak \${audio.peak.toFixed(3)}\`);`;
@@ -250,7 +250,7 @@ npx instrum demo rhodes -o rhodes.wav
 
 # Start from an instrument's demo as a runnable TypeScript script
 npx instrum init my-track --instrument violin --ts
-npx tsx my-track.ts   # needs: npm i @instrum/core @instrum/instruments tsx`}
+npx tsx my-track.ts   # needs: npm i @instrum-music/core @instrum-music/instruments tsx`}
               scroll={false}
             />
           </section>
@@ -310,8 +310,8 @@ npx tsx my-track.ts   # needs: npm i @instrum/core @instrum/instruments tsx`}
               Use the engine from TypeScript
             </H>
             <p>
-              <code>@instrum/core</code> is runtime-agnostic (browser and Node): it holds the DSP toolkit, the
-              composition renderer, environments and the WAV encoder. <code>@instrum/instruments</code> registers the
+              <code>@instrum-music/core</code> is runtime-agnostic (browser and Node): it holds the DSP toolkit, the
+              composition renderer, environments and the WAV encoder. <code>@instrum-music/instruments</code> registers the
               instrument library when imported. Rendering is synchronous and deterministic.
             </p>
             <CodeBlock title="compose.ts" code={LIBRARY_CODE} scroll={false} />
@@ -335,7 +335,7 @@ npx tsx my-track.ts   # needs: npm i @instrum/core @instrum/instruments tsx`}
                     <td>Encodes stereo audio to a WAV <code>Uint8Array</code> (16/24-bit PCM, 32-bit float).</td>
                   </tr>
                   <tr>
-                    <td><code>@instrum/core/node</code></td>
+                    <td><code>@instrum-music/core/node</code></td>
                     <td><code>writeWavFile(path, audio)</code> and <code>renderToWavFile(path, song, renderOptions, wavOptions)</code>.</td>
                   </tr>
                   <tr>

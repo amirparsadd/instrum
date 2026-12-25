@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { trumpet } from '../brass/trumpet';
 import { trombone } from '../brass/trombone';
 import { frenchHorn } from '../brass/french-horn';

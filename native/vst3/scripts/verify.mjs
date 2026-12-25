@@ -14,8 +14,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderNote } from '@instrum/core';
-import '@instrum/instruments';
+import { renderNote } from '@instrum-music/core';
+import '@instrum-music/instruments';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const vst3Root = resolve(here, '..');

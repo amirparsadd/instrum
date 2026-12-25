@@ -1,4 +1,4 @@
-import { Biquad, clamp, type VoiceContext } from '@instrum/core';
+import { Biquad, clamp, type VoiceContext } from '@instrum-music/core';
 
 // The previous note supplies energy only across a short, connected gesture.
 // A long overlap is a separate polyphonic voice. Detached attacks reset it.

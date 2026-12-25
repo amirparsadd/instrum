@@ -8,7 +8,7 @@ import {
   softClip,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * FM Bass — punchy digital FM bass with a sine sub layer.

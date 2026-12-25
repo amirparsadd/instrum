@@ -785,7 +785,7 @@ export function StudioPage({ query }: { query: URLSearchParams }) {
                   <code>npx -y instrum render song.json -o {scripts.wavName}</code>.
                 </li>
                 <li>
-                  <strong>TypeScript</strong> — install <code>@instrum/core</code> + <code>@instrum/instruments</code>,
+                  <strong>TypeScript</strong> — install <code>@instrum-music/core</code> + <code>@instrum-music/instruments</code>,
                   save as <code>{scripts.tsName}</code> and run <code>npx tsx {scripts.tsName}</code>.
                 </li>
                 <li>

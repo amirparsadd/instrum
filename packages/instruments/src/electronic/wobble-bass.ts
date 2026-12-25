@@ -9,7 +9,7 @@ import {
   oscSaw,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Wobble Bass — dubstep / riddim wobble bass.

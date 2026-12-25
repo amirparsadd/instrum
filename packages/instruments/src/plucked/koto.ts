@@ -10,7 +10,7 @@ import {
   smoothstep,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Koto — Japanese 13-string zither.

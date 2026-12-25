@@ -1,4 +1,4 @@
-# @instrum/instruments
+# @instrum-music/instruments
 
 **73 synthesized instruments** for [Instrum](../core) — every one computed from
 math (modal synthesis, Karplus–Strong, additive/formant voices, FM, subtractive
@@ -8,8 +8,8 @@ and built-in demo grooves. No samples, no external assets, no native modules.
 Importing the package registers every instrument in the core registry:
 
 ```ts
-import { renderComposition, encodeWav } from '@instrum/core';
-import '@instrum/instruments';
+import { renderComposition, encodeWav } from '@instrum-music/core';
+import '@instrum-music/instruments';
 
 const audio = renderComposition({
   instrument: 'rhodes',
@@ -130,10 +130,10 @@ Every instrument is checked by a harness that renders every articulation, a
 four-note chord, every demo and every variable extreme / enum option / boolean:
 
 ```bash
-pnpm --filter @instrum/instruments verify                              # all instruments
-pnpm --filter @instrum/instruments verify src/families/keys.ts         # one family
-pnpm --filter @instrum/instruments verify src/families/keys.ts --quick # skip variable sweep
-pnpm --filter @instrum/instruments test                                # vitest: metadata + render smoke tests
+pnpm --filter @instrum-music/instruments verify                              # all instruments
+pnpm --filter @instrum-music/instruments verify src/families/keys.ts         # one family
+pnpm --filter @instrum-music/instruments verify src/families/keys.ts --quick # skip variable sweep
+pnpm --filter @instrum-music/instruments test                                # vitest: metadata + render smoke tests
 ```
 
 Current status: **72 / 72 PASS, 0 failures, 0 warnings** — 1,525 renders in ~55 s

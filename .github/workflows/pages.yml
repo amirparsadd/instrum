@@ -41,7 +41,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Build website
-        run: pnpm --filter @instrum/web build
+        run: pnpm --filter @instrum-music/web build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

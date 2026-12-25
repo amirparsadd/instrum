@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getInstrument } from '@instrum/core';
-import '@instrum/instruments';
+import { getInstrument } from '@instrum-music/core';
+import '@instrum-music/instruments';
 import {
   GM_DRUM_808,
   GM_DRUM_KIT,

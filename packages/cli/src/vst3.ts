@@ -18,7 +18,7 @@ import {
   type Track,
   type Vst3TrackTarget,
   type WavEncodeOptions,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 // ---------------------------------------------------------------------------
 // instrum-host bridge

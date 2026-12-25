@@ -1,4 +1,4 @@
-import { Biquad, TAU, clamp, clamp01, type VoiceContext } from '@instrum/core';
+import { Biquad, TAU, clamp, clamp01, type VoiceContext } from '@instrum-music/core';
 
 // Damped normal modes. A triangular displacement at the pluck point gives
 // sin(n*pi*x)/n²; the bridge senses slope, contributing another factor n.

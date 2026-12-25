@@ -6,7 +6,7 @@ import {
   panGains,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * FM Bell — classic 2-op / 4-op phase-modulation bells and chimes.

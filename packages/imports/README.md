@@ -1,12 +1,12 @@
-# @instrum/imports
+# @instrum-music/imports
 
 Import **MIDI**, **Guitar Pro** (GP3–GP7) and **MusicXML** into editable Instrum
-scores. Everything becomes a plain `Composition` from `@instrum/core`, so an
+scores. Everything becomes a plain `Composition` from `@instrum-music/core`, so an
 imported file renders with `renderComposition`, the `instrum render` CLI, or the
 browser studio without any extra step.
 
 ```ts
-import { importScore, importMidi, importGuitarPro, importMusicXml } from '@instrum/imports';
+import { importScore, importMidi, importGuitarPro, importMusicXml } from '@instrum-music/imports';
 
 const result = await importScore(bytes, 'song.gp5');
 result.composition; // Composition — pass to renderComposition()
@@ -122,9 +122,9 @@ Existing output files are protected unless `--force` is passed.
 ## Development
 
 ```sh
-pnpm --filter @instrum/imports test
-pnpm --filter @instrum/imports typecheck
-pnpm --filter @instrum/imports build
+pnpm --filter @instrum-music/imports test
+pnpm --filter @instrum-music/imports typecheck
+pnpm --filter @instrum-music/imports build
 ```
 
 Test fixtures live in `test/fixtures/` (see the README there for provenance).

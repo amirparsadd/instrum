@@ -1,4 +1,4 @@
-# @instrum/core
+# @instrum-music/core
 
 The deterministic, sample-free music engine behind [Instrum](../../README.md):
 a composition renderer, an environment/effects rack, a WAV encoder and the DSP
@@ -6,14 +6,14 @@ toolkit that every instrument is built from. Runs in Node 20+ and the browser;
 zero runtime dependencies.
 
 ```bash
-npm install @instrum/core @instrum/instruments
+npm install @instrum-music/core @instrum-music/instruments
 ```
 
 ## Render a song
 
 ```ts
-import { encodeWav, renderComposition, type Composition } from '@instrum/core';
-import '@instrum/instruments'; // registers all instruments
+import { encodeWav, renderComposition, type Composition } from '@instrum-music/core';
+import '@instrum-music/instruments'; // registers all instruments
 
 const song: Composition = {
   title: 'First light',
@@ -37,10 +37,10 @@ const audio = renderComposition(song, { sampleRate: 48000 });
 const wav = encodeWav(audio, { bitDepth: 24 }); // Uint8Array
 ```
 
-Node helpers (`@instrum/core/node`):
+Node helpers (`@instrum-music/core/node`):
 
 ```ts
-import { renderToWavFile, writeWavFile } from '@instrum/core/node';
+import { renderToWavFile, writeWavFile } from '@instrum-music/core/node';
 renderToWavFile('song.wav', song, { sampleRate: 48000 }, { bitDepth: 16 });
 ```
 
@@ -107,8 +107,8 @@ resonators or track effects. The VST3 wrapper, live previews and audio tools use
 it to stream notes.
 
 ```ts
-import { renderNote } from '@instrum/core';
-import '@instrum/instruments'; // registers the instruments
+import { renderNote } from '@instrum-music/core';
+import '@instrum-music/instruments'; // registers the instruments
 
 const note = renderNote({
   instrument: 'piano-grand',
@@ -158,13 +158,13 @@ import {
   defineInstrument, registerInstrument, getInstrument, hasInstrument,
   listInstruments, listInstrumentIds,
   defineEnvironment, getEnvironment, listEnvironments, listEnvironmentIds,
-} from '@instrum/core';
+} from '@instrum-music/core';
 ```
 
 - `defineInstrument(def)` validates the definition and registers it by `id`
   (duplicate ids with a different object throw; the same object is idempotent).
   `validateInstrument(def)` is available separately.
-- Import `@instrum/instruments` (or your own instrument modules) to register
+- Import `@instrum-music/instruments` (or your own instrument modules) to register
   instruments. The core package itself registers only the 14 built-in
   environments when imported.
 - `getInstrument(id)` / `getEnvironment(id)` throw with suggestions/available
@@ -242,7 +242,7 @@ The reverb is a stereo Freeverb-topology network (8 damped feedback combs +
 4 all-pass diffusers per channel) with RT60-derived feedback, pre-delay, input
 filtering, optional tail modulation and width control — see `reverb()` below.
 
-## DSP toolkit (all exported from `@instrum/core`)
+## DSP toolkit (all exported from `@instrum-music/core`)
 
 **Math & pitch:** `clamp`, `clamp01`, `lerp`, `mapRange`, `smoothstep`, `TAU`,
 `dbToGain`, `gainToDb`, `mtof`/`midiToFreq`, `freqToMidi`, `centsToRatio`,
@@ -290,8 +290,8 @@ rmsDb, crestDb, dcOffset, nonFinite, silent }`.
 
 ```
 src/
-  index.ts            public entry (@instrum/core)
-  node.ts             Node helpers (@instrum/core/node)
+  index.ts            public entry (@instrum-music/core)
+  node.ts             Node helpers (@instrum-music/core/node)
   types.ts            data model + VoiceContext / InstrumentDefinition
   notes.ts            note names ↔ MIDI ↔ frequency
   params.ts           variable resolution / validation
@@ -305,7 +305,7 @@ test/core.test.ts     25 tests covering DSP, WAV and engine semantics
 ## Tests & build
 
 ```bash
-pnpm --filter @instrum/core test        # vitest (25 tests)
-pnpm --filter @instrum/core typecheck
-pnpm --filter @instrum/core build       # tsup → dist/index.js + dist/node.js + d.ts
+pnpm --filter @instrum-music/core test        # vitest (25 tests)
+pnpm --filter @instrum-music/core typecheck
+pnpm --filter @instrum-music/core build       # tsup → dist/index.js + dist/node.js + d.ts
 ```

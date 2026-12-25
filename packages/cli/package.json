@@ -28,9 +28,9 @@
   },
   "devDependencies": {
     "tsx": "^4.23.16",
-    "@instrum/core": "workspace:*",
-    "@instrum/instruments": "workspace:*",
-    "@instrum/imports": "workspace:*"
+    "@instrum-music/core": "workspace:*",
+    "@instrum-music/instruments": "workspace:*",
+    "@instrum-music/imports": "workspace:*"
   },
   "keywords": [
     "instrum",

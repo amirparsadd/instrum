@@ -1,4 +1,4 @@
-import { inRegister, phraseTrack, createRng, getInstrument, type Composition, type Track } from '@instrum/core';
+import { inRegister, phraseTrack, createRng, getInstrument, type Composition, type Track } from '@instrum-music/core';
 
 export const moods = ['warm', 'bright', 'dreamy', 'dark', 'energetic'] as const;
 type Style = {

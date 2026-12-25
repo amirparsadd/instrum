@@ -9,7 +9,7 @@
  * evaluates it with QuickJS and calls globalThis.__instrum.renderNote(json).
  */
 import '__INSTRUM_INSTRUMENT__';
-import { getInstrument, renderNote } from '@instrum/core';
+import { getInstrument, renderNote } from '@instrum-music/core';
 import { withPerformance } from '__INSTRUM_PERFORMANCE__';
 
 declare const __INSTRUM_INSTRUMENT_ID__: string;

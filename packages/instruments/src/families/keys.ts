@@ -1,4 +1,4 @@
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { rhodes } from '../keys/rhodes';
 import { harpsichord } from '../keys/harpsichord';
 import { pipeOrgan } from '../keys/pipe-organ';

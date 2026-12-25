@@ -1,5 +1,5 @@
 {
-  "name": "@instrum/imports",
+  "name": "@instrum-music/imports",
   "version": "0.1.0",
   "description": "Import MIDI, Guitar Pro (GP3–GP7) and MusicXML into Instrum — General MIDI instrument mapping, drum-kit articulation mapping and tempo handling.",
   "license": "MIT",
@@ -29,10 +29,10 @@
   },
   "dependencies": {
     "@coderline/alphatab": "^1.9.0",
-    "@instrum/core": "workspace:*"
+    "@instrum-music/core": "workspace:*"
   },
   "devDependencies": {
-    "@instrum/instruments": "workspace:*"
+    "@instrum-music/instruments": "workspace:*"
   },
   "keywords": [
     "instrum",

@@ -1,4 +1,4 @@
-import { Biquad, type VoiceContext } from '@instrum/core';
+import { Biquad, type VoiceContext } from '@instrum-music/core';
 import { connection } from '../air-column';
 
 // A moving bow changes the balance of the slip pulse against the slower

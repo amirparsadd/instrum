@@ -1,14 +1,14 @@
-# @instrum/web
+# @instrum-music/web
 
 The Instrum website and studio — a Vite + React + TypeScript single-page app
-that imports the engine (`@instrum/core` + `@instrum/instruments`) directly via
+that imports the engine (`@instrum-music/core` + `@instrum-music/instruments`) directly via
 source aliases, so the whole instrument library runs in the browser.
 
 ```bash
-pnpm --filter @instrum/web dev        # local dev server (Vite)
-pnpm --filter @instrum/web build      # typecheck + production build → apps/web/dist
-pnpm --filter @instrum/web preview    # serve the production build
-pnpm --filter @instrum/web typecheck
+pnpm --filter @instrum-music/web dev        # local dev server (Vite)
+pnpm --filter @instrum-music/web build      # typecheck + production build → apps/web/dist
+pnpm --filter @instrum-music/web preview    # serve the production build
+pnpm --filter @instrum-music/web typecheck
 ```
 
 No backend, no API keys, no audio assets. Rendering, playback (Web Audio),
@@ -56,7 +56,7 @@ src/
   App.tsx                hash router + header/footer shell
   hooks/useHashRoute.ts  hash parsing (`#/path?query`), navigate()
   lib/
-    instrum.ts           imports @instrum/instruments, re-exports @instrum/core
+    instrum.ts           imports @instrum-music/instruments, re-exports @instrum-music/core
     families.ts          family labels, blurbs, accent colours, order
     audio.ts             Web Audio playback handle, progress, helpers
     patterns.ts          Studio state → Composition builder, patterns, env refs
@@ -80,7 +80,7 @@ reads style and mood presets from the CLI.
 
 - Vite `base: './'` so `dist/` can be served from any sub-path (e.g. GitHub
   Pages). Hash routing means no server rewrites are needed.
-- `resolve.alias` maps `@instrum/core` and `@instrum/instruments` to workspace
+- `resolve.alias` maps `@instrum-music/core` and `@instrum-music/instruments` to workspace
   source (`../../packages/*/src/index.ts`); web `tsconfig.json` mirrors this with
   `paths`. Building the site does not require pre-built packages.
 - Skills markdown is imported from the repo root with `?raw` (`../../../../skills/...`).

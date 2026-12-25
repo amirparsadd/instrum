@@ -7,7 +7,7 @@ import {
   smoothstep,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Ambient Drone Pad — slow, evolving cinematic soundscape.

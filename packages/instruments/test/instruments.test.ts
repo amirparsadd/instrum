@@ -5,7 +5,7 @@ import {
   hasInstrument,
   listInstruments,
   renderComposition,
-} from '@instrum/core';
+} from '@instrum-music/core';
 import { instruments } from '../src/index';
 
 const SR = 24000;

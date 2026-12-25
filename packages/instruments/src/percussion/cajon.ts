@@ -8,7 +8,7 @@ import {
   defineInstrument,
   type NoteEvent,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Cajon — the wooden box drum played from a seated position.

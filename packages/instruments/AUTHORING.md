@@ -1,7 +1,7 @@
 # Building instruments for Instrum
 
 An Instrum instrument is a pure TypeScript module that renders one note at a
-time into a stereo buffer using the DSP toolkit in `@instrum/core`. No samples,
+time into a stereo buffer using the DSP toolkit in `@instrum-music/core`. No samples,
 no external assets, no native code — every sound is computed from math with a
 deterministic RNG.
 
@@ -25,7 +25,7 @@ Reference implementations (read these first):
 
 ```ts
 // src/keys/rhodes.ts
-import { defineInstrument } from '@instrum/core';
+import { defineInstrument } from '@instrum-music/core';
 
 export const rhodes = defineInstrument({
   id: 'rhodes',
@@ -35,7 +35,7 @@ export const rhodes = defineInstrument({
 });
 
 // src/families/keys.ts
-import type { InstrumentDefinition } from '@instrum/core';
+import type { InstrumentDefinition } from '@instrum-music/core';
 import { rhodes } from '../keys/rhodes';
 import { harpsichord } from '../keys/harpsichord';
 
@@ -190,10 +190,10 @@ Guard divisions: `Math.max(1e-4, …)`, clamp filter cutoffs to `[10, sampleRate
   tables, use multiplicative recurrences, break early when envelopes decay.
 - For additive loops, keep harmonic counts ≤ 32 and stop when amplitudes are
   negligible. For long tails, consider rendering only `min(ctx.samples, needed)`.
-- Run `pnpm --filter @instrum/instruments verify src/families/<yours>.ts` and
+- Run `pnpm --filter @instrum-music/instruments verify src/families/<yours>.ts` and
   watch the per-instrument render time; fix warnings about slow demos.
 
-## 4. Core API cheat sheet (`import { ... } from '@instrum/core'`)
+## 4. Core API cheat sheet (`import { ... } from '@instrum-music/core'`)
 
 ### Math / helpers
 `clamp(x,min,max)`, `clamp01(x)`, `lerp(a,b,t)`, `mapRange(x,inMin,inMax,outMin,outMax)`,
@@ -315,10 +315,10 @@ Low notes ring long, high notes short: scale decay by pitch, e.g.
 From the repo root:
 
 ```bash
-pnpm --filter @instrum/instruments typecheck
-pnpm --filter @instrum/instruments verify src/families/<your-barrel>.ts
+pnpm --filter @instrum-music/instruments typecheck
+pnpm --filter @instrum-music/instruments verify src/families/<your-barrel>.ts
 # fast iteration (skips variable sweep):
-pnpm --filter @instrum/instruments verify src/families/<your-barrel>.ts --quick
+pnpm --filter @instrum-music/instruments verify src/families/<your-barrel>.ts --quick
 ```
 
 `verify` renders every articulation, a chord, every demo, and (full mode) every

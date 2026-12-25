@@ -142,7 +142,7 @@ export function getInstrument(id: string): InstrumentDefinition {
     const known = [...registry.keys()].sort();
     throw new Error(
       `Unknown instrument "${id}".${hint ? ` Did you mean "${hint}"?` : ''} ` +
-        (known.length ? `Available: ${known.join(', ')}` : 'No instruments are registered — import "@instrum/instruments" first.'),
+        (known.length ? `Available: ${known.join(', ')}` : 'No instruments are registered — import "@instrum-music/instruments" first.'),
     );
   }
   return def;

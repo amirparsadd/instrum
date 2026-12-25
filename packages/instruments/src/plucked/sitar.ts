@@ -11,7 +11,7 @@ import {
   type NoteEvent,
   type Rng,
   type VoiceContext,
-} from '@instrum/core';
+} from '@instrum-music/core';
 
 /**
  * Sitar.
