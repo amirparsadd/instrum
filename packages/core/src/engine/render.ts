@@ -399,7 +399,7 @@ export function renderComposition(
       throw new Error(`Track ${pt.trackIndex} (${def.id}): gain must be a finite number`);
     }
 
-    const isolated = def.resonate || track.effects !== undefined;
+    const isolated = def.resonate || def.processOutput || track.effects !== undefined;
     const trackL = isolated ? new Float32Array(masterSamples) : bufferL;
     const trackR = isolated ? new Float32Array(masterSamples) : bufferR;
     for (const event of pt.events) {
@@ -467,6 +467,7 @@ export function renderComposition(
     if (isolated) {
       const bus = { left: trackL, right: trackR };
       def.resonate?.(bus, sr, a4, pt.events);
+      def.processOutput?.(bus, sr, pt.events, trackGain * (def.gain ?? 1), createRng(`${seed}:${pt.trackIndex}:output`));
       if (track.effects !== undefined) processChain(bus, sr, track.effects);
       for (let i = 0; i < masterSamples; i++) {
         if (!Number.isFinite(trackL[i]) || !Number.isFinite(trackR[i])) {
@@ -744,6 +745,8 @@ export function renderNote(request: NoteRenderRequest): RenderedAudio {
   });
   try {
     def.render(ctx);
+    // Standalone gain and balance are applied below, after the electronics.
+    def.processOutput?.(out, sr, [{ ...event, gain: 1, pan: 0 }], 1, createRng(`${request.seed ?? 1}:0:output`));
   } catch (err) {
     throw new Error(
       `Instrument "${def.id}" failed on note ${event.note}, articulation "${event.articulation}": ${(err as Error).message}`,

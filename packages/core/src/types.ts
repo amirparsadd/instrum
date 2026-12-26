@@ -291,6 +291,10 @@ export interface InstrumentDefinition {
   demos?: Demo[];
   /** Render one note into `ctx.out` (or via `ctx.mix`). Must be deterministic for a given ctx. */
   render(ctx: VoiceContext): void;
+  /** Output electronics shared by the voices of a track, or one standalone voice.
+   * The bus already includes outputGain and each event's gain and balance. */
+  processOutput?(audio: StereoBuffer, sampleRate: number, events: readonly (ResonanceEvent & { pan: number })[],
+    outputGain: number, rng: Rng): void;
   /** Shared physical resonators, applied once to this track before room processing. */
   resonate?(audio: StereoBuffer, sampleRate: number, a4: number, events: readonly ResonanceEvent[]): void;
 }
